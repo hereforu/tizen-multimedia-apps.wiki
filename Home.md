@@ -20,31 +20,20 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 <syntaxhighlight lang="cpp"> 
-/*
- * source.h
- *
- *  Created on: June 09, 2016
- *      Author: Hotak
- */
-
 #ifndef SOURCE_H_
 #define SOURCE_H_
-
 #include <AL/al.h>
 #include <AL/alc.h>
-
 class Source
 {
 public:
 	Source();
 	~Source();
-
 	void GenerateSource(ALuint buffer);
 	void Play();
 	void Destroy();
 	ALuint GetSourceId();
 protected:
-
 private:
 	ALuint m_source;
 	ALfloat m_min_gain;
@@ -52,7 +41,5 @@ private:
 	ALfloat m_max_distance;
 	ALfloat m_reference_distance;
 };
-
-#endif /* SOURCE_H_ */
-
+#endif
 </syntaxhighlight>
