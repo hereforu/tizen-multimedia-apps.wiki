@@ -13,6 +13,15 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Con
 
 우리가 작성한 [Tizen Multimedia Native App](https://github.com/hereforu/tizen-multimedia-apps)에서 기본적으로 사용된다.
 
+![](https://developer.tizen.org/sites/default/files/dev_guide/org.tizen.guides/images/content.png)
+
+미디어 컨텐츠에 대한 메타데이터 정보들을 가져올 수 있다. 
+
+- Media content : DB 연결 및 해제, 업데이트 알림 콜백 함수 제공
+- Media information : 미디어 컨텐츠에 대한 세부 정보를 제공
+- Filter : 필터 생성 및 제거
+를 다룬다.
+
 >자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.
 
 
