@@ -4,7 +4,7 @@
 1. [개발 환경 구축](#head0)
 1. [C++ 을 사용하여 기본 App 구조 만들기](#head1)
 1. [3D Audio Manager 기능 설계](#head2)
-1. OpenAL이란?
+1. [OpenAL이란?](#head3)
 1. Model 구현
 1. View 구현
 1. 빌드 및 실행
@@ -17,3 +17,6 @@ Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen S
 Tizen Native App을 만들기 위해 
 
 ## <a name="head2"></a>3D Audio Manager 기능 설계
+
+## <a name="head3"></a>OpenAL이란?
+`asdfasdfasdfadf`
