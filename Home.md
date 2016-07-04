@@ -20,12 +20,6 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 <syntaxhighlight lang="cpp"> 
-#ifndef SOURCE_H_
-#define SOURCE_H_
-#include <AL/al.h>
-#include <AL/alc.h>
-class Source
-{
 public:
 	Source();
 	~Source();
@@ -40,6 +34,4 @@ private:
 	ALfloat m_max_gain;
 	ALfloat m_max_distance;
 	ALfloat m_reference_distance;
-};
-#endif
-</syntaxhighlight>
+};</syntaxhighlight>
