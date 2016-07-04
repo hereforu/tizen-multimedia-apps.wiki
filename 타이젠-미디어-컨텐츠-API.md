@@ -95,6 +95,7 @@ void MediaContent::DisconnectDB()
 ***
   
 ### Media Item 가져오기
+
 ```c++
 typedef struct _MediaContentItem
 {
@@ -115,6 +116,8 @@ typedef struct _MediaContentParam
 }MediaContentParam;
 ```
 
+* ```param``` : 미디어 컨텐츠를 어떤 조건에 의해서 검색해야 하는지 설정한다.   
+* ```itemlist``` : 조건(```param```)에 맞는 컨텐츠 목록을 반환할 리스트
 ```c++
 void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaContentItem>* itemlist)
 {
@@ -138,8 +141,6 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 | createfilter() | param에 따라 filter를 생성한다 |
 | getitemlist() | filter에 맞는 컨텐츠를 검색하고 itemlist에 반환한다 | 
 | destroyfilter() | filter를 제거한다 |
-
-* param :
 
 ***
 
@@ -195,6 +196,8 @@ void MediaContent::destroyfilter(filter_h& filter)
 | media_filter_destroy() | filter를 제거한다 | 
 
 
+* media : itemlist에 있는 컨텐츠 handler
+* itemlist : 파일 명과 이름이 저장된 구조체를 저장할 벡터 구조체(참조 : [C++ STL vector](http://www.cplusplus.com/reference/vector/vector/))
 ```c++
 bool MediaContent::media_cb(media_info_h media, void *user_data)
 {
@@ -226,6 +229,7 @@ bool MediaContent::media_cb(media_info_h media, void *user_data)
 |------|-------------|
 | media_info_get_display_name() | 컨텐츠의 파일 명을 가져온다 |
 | media_info_get_file_path() | 컨텐츠의 파일 주소를 가져온다 | 
+
 
 ```c++
 void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* itemlist)
