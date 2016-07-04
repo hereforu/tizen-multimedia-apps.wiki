@@ -1,4 +1,4 @@
-타이젠 미디어 컨텐츠 API 시작하기
+# **타이젠 미디어 컨텐츠 API 시작하기**
 
 글쓴이: 이승빈(mercileesb@sogang.ac.kr)
 
@@ -6,5 +6,9 @@
 
 ***
 
-소개
+## 소개
+***
+미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.
+Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.
 
+자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.
