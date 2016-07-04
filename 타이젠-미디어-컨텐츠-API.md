@@ -18,7 +18,8 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Con
 
 ***
 ## Pre-requisites
-`privileges>
+`
+<privileges>
    <!--To insert content-->
    <privilege>http://tizen.org/privilege/content.write</privilege>
    <!--To access a storage to insert content-->
