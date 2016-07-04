@@ -227,6 +227,7 @@ void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* i
 | media_info_foreach_media_from_db() | 필터에 맞는 컨텐츠를 콜백 함수를 이용하여 itemlist로 만든다 |
 
 
+> 가져올 파일의 조건을 생성한다. 예제에선 Media Type(이미지, 비디오, 소리, 음악)으로 생성한다.   
 ```c++
 std::string MediaContent::createcondition(unsigned int mediatype)
 {
