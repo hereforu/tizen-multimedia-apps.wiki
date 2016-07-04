@@ -7,14 +7,210 @@
 ***
 
 ## 소개
-***
+
 미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.  
 Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.  
 
 우리가 작성한 [Tizen Multimedia Native App](https://github.com/hereforu/tizen-multimedia-apps)에서 기본적으로 사용된다.
 
-<blockquote>자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.</blockquote>
+>자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.
 
 
 ***
 ## Pre-requisites
+```tizen-manifest.xml```에 권한을 추가해야한다.  
+
+```xml
+<privileges>
+   <!--To insert content-->
+   <privilege>http://tizen.org/privilege/content.write</privilege>
+   <!--To access a storage to insert content-->
+   <privilege>http://tizen.org/privilege/mediastorage</privilege>
+</privileges>
+``` 
+
+## 소스 코드
+
+>```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다.  
+미디어 컨텐츠 API (CAPI)를 사용하기 위해선 우선 DB에 연결해야 한다.  
+
+```c++
+void MediaContent::ConnectDB()
+{
+	AppTool::Assert(m_isconnected == false);
+
+	int ret = media_content_connect();
+	if(ret != MEDIA_CONTENT_ERROR_NONE)
+	{
+		throw std::runtime_error(std::string("fail to connect to the media content DB with code:")+AppTool::ToString<int>(ret));
+	}
+	m_isconnected = true;
+	//register db update callback
+	if((ret = media_content_set_db_updated_cb(_noti_cb, NULL)) != MEDIA_CONTENT_ERROR_NONE)
+	{
+		throw std::runtime_error(std::string("fail to media_content_set_db_updated_db with code:") + AppTool::ToString<int>(ret));
+	}
+}
+```
+| CAPI | Description |
+|------|-------------|
+| media_content_connect() | media DB에 연결한다 | 
+| media_content_set_db_updated_cb() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
+
+> 사용이 끝난 DB 연결을 해제한다.    
+
+
+```c++
+void MediaContent::DisconnectDB()
+{
+	AppTool::Assert(m_isconnected == true);
+
+	// deregister db update callback
+	int ret = media_content_unset_db_updated_cb();
+	if(ret != MEDIA_CONTENT_ERROR_NONE)
+	{
+		throw std::runtime_error(std::string("fail to media_content_unset_db_updated_cb with code:")+AppTool::ToString<int>(ret));
+	}
+	media_content_disconnect();
+	m_isconnected = false;
+}
+```
+| CAPI | Description |
+|------|-------------|
+| media_content_unset_db_updated_cb() | media DB의 업데이트 알림을 더 이상 받지 않기 위해 콜백 함수를 호출한다 |
+| media_content_disconnect() | media DB에 연결을 해제한다 | 
+
+   
+> Media item을 가져온다.   
+
+```c++
+void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaContentItem>* itemlist)
+{
+	AppTool::Assert(m_isconnected == true);
+
+	filter_h filter = NULL;
+	try
+	{
+		filter = createfilter(param);
+		getitemlist(filter, itemlist);
+		destroyfilter(filter);
+	}
+	catch(const std::runtime_error& e)
+	{
+		destroyfilter(filter);
+	}
+}
+```
+
+
+```c++
+filter_h MediaContent::createfilter(const MediaContentParam& param)
+{
+	filter_h filter = NULL;
+	int ret;
+	if((ret = media_filter_create(&filter)) != MEDIA_CONTENT_ERROR_NONE)
+	{
+		throw std::runtime_error(std::string("fail to create filter with code:")+AppTool::ToString<int>(ret));
+	}
+
+	media_content_collation_e collate_type = MEDIA_CONTENT_COLLATE_NOCASE;
+	std::string condition = createcondition(param.mediatype);
+	if((ret = media_filter_set_condition(filter, condition.c_str(), collate_type)) != MEDIA_CONTENT_ERROR_NONE)
+	{
+		media_filter_destroy(filter);
+		throw std::runtime_error(std::string("fail to set condition to the filter with code:")+AppTool::ToString<int>(ret));
+	}
+
+	media_content_order_e order_type = (param.isASC)? MEDIA_CONTENT_ORDER_ASC:MEDIA_CONTENT_ORDER_DESC;
+	if((ret = media_filter_set_order(filter, order_type, param.order_keyword.c_str(), collate_type)) != MEDIA_CONTENT_ERROR_NONE)
+	{
+		media_filter_destroy(filter);
+		throw std::runtime_error(std::string("fail to set order type to the filter with code:")+AppTool::ToString<int>(ret));
+	}
+
+	return filter;
+}
+```
+
+
+```c++
+bool MediaContent::media_cb(media_info_h media, void *user_data)
+{
+	char* media_display_name = NULL;
+	char* media_file_path = NULL;
+
+	media_info_get_display_name(media, &media_display_name);
+	media_info_get_file_path(media, &media_file_path);
+
+	MediaContentItem Item;
+	if(media_display_name)
+	{
+		Item.name = media_display_name;
+		free(media_display_name);
+	}
+	if(media_file_path)
+	{
+		Item.path = media_file_path;
+		free(media_file_path);
+	}
+
+	std::vector<MediaContentItem>* itemlist = (std::vector<MediaContentItem>*)user_data;
+	itemlist->push_back(Item);
+
+	return true;
+}
+```
+
+```c++
+void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* itemlist)
+{
+	int ret;
+	/*
+	 * media_info_foreach_media_from_db function is synchronous, and it blocks until the callback has been called for all items or the callback returns false.
+	 */
+	if((ret = media_info_foreach_media_from_db(filter, media_cb, (void*)itemlist)) != MEDIA_CONTENT_ERROR_NONE)
+	{
+		throw std::runtime_error(std::string("fail to media_info_foreach_media_from_db with code:")+AppTool::ToString<int>(ret));
+	}
+}
+```
+
+```c++
+void MediaContent::destroyfilter(filter_h& filter)
+{
+	if(filter)
+	{
+		media_filter_destroy(filter);
+		filter = NULL;
+	}
+}
+```
+
+```c++
+std::string MediaContent::createcondition(unsigned int mediatype)
+{
+	bool addor = false;
+	std::string condition("");
+	if(mediatype & MC_IMAGE_TYPE)
+	{
+		condition += MAKE_MEDIATYPE_STRING(addor, MEDIA_CONTENT_TYPE_IMAGE);
+		addor = true;
+	}
+	if(mediatype & MC_VIDEO_TYPE)
+	{
+		condition += MAKE_MEDIATYPE_STRING(addor, MEDIA_CONTENT_TYPE_VIDEO);
+		addor = true;
+	}
+	if(mediatype & MC_SOUND_TYPE)
+	{
+		condition += MAKE_MEDIATYPE_STRING(addor, MEDIA_CONTENT_TYPE_SOUND);
+		addor = true;
+	}
+	if(mediatype & MC_MUSIC_TYPE)
+	{
+		condition += MAKE_MEDIATYPE_STRING(addor, MEDIA_CONTENT_TYPE_MUSIC);
+		addor = true;
+	}
+	return condition;
+}
+```
