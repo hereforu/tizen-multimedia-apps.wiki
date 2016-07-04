@@ -110,6 +110,11 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 	}
 }
 ```
+| CAPI | Description |
+|------|-------------|
+| createfilter() | param에 따라 filter를 생성한다 |
+| getitemlist() | filter에 맞는 컨텐츠를 검색하고 itemlist에 반환한다 | 
+| destroyfilter() | filter를 제거한다 |
 
 ### Filter 생성하기
 ```c++
@@ -140,6 +145,13 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 	return filter;
 }
 ```
+| CAPI | Description |
+|------|-------------|
+| media_filter_create() | filter를 생성한다 |
+| createcondition() | param에 해당되는 조건 String을 생성한다 | 
+| media_filter_set_condition() | 필터에 조건을 설정한다 |
+| media_filter_set_order() | 필터에 정렬 순서를 설정한다 |
+
 
 ### Filter 제거하기
 ```c++
@@ -152,7 +164,9 @@ void MediaContent::destroyfilter(filter_h& filter)
 	}
 }
 ```
-
+| CAPI | Description |
+|------|-------------|
+| media_filter_destroy() | filter를 제거한다 | 
 
 ```c++
 bool MediaContent::media_cb(media_info_h media, void *user_data)
@@ -181,6 +195,10 @@ bool MediaContent::media_cb(media_info_h media, void *user_data)
 	return true;
 }
 ```
+| CAPI | Description |
+|------|-------------|
+| media_info_get_display_name() | 컨텐츠의 파일 명을 가져온다 |
+| media_info_get_file_path() | 컨텐츠의 파일 주소를 가져온다 | 
 
 ```c++
 void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* itemlist)
@@ -195,6 +213,10 @@ void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* i
 	}
 }
 ```
+| CAPI | Description |
+|------|-------------|
+| media_info_foreach_media_from_db() | 필터에 맞는 컨텐츠를 콜백 함수를 이용하여 itemlist로 만든다 |
+
 
 ```c++
 std::string MediaContent::createcondition(unsigned int mediatype)
@@ -224,3 +246,4 @@ std::string MediaContent::createcondition(unsigned int mediatype)
 	return condition;
 }
 ```
+
