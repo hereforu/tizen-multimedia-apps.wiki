@@ -91,7 +91,9 @@ void MediaContent::DisconnectDB()
 | media_content_unset_db_updated_cb() | media DB의 업데이트 알림을 더 이상 받지 않기 위해 콜백 함수를 호출한다 |
 | media_content_disconnect() | media DB에 연결을 해제한다 | 
 
-   
+ 
+***
+  
 ### Media Item 가져오기
 ```c++
 typedef struct _MediaContentItem
@@ -99,6 +101,18 @@ typedef struct _MediaContentItem
 	std::string path;
 	std::string name;
 }MediaContentItem;   
+```
+```c++
+typedef struct _MediaContentParam
+{
+	_MediaContentParam()
+	:mediatype(MC_ALL_TYPE), order_keyword(MEDIA_DISPLAY_NAME), isASC(true)
+	{
+	}
+	unsigned int mediatype;
+	std::string order_keyword;
+	bool isASC;
+}MediaContentParam;
 ```
 
 ```c++
@@ -124,6 +138,10 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 | createfilter() | param에 따라 filter를 생성한다 |
 | getitemlist() | filter에 맞는 컨텐츠를 검색하고 itemlist에 반환한다 | 
 | destroyfilter() | filter를 제거한다 |
+
+* param :
+
+***
 
 ### Filter 생성하기
 ```c++
@@ -161,7 +179,6 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 | media_filter_set_condition() | 필터에 조건을 설정한다 |
 | media_filter_set_order() | 필터에 정렬 순서를 설정한다 |
 
-
 ### Filter 제거하기
 ```c++
 void MediaContent::destroyfilter(filter_h& filter)
@@ -176,6 +193,7 @@ void MediaContent::destroyfilter(filter_h& filter)
 | CAPI | Description |
 |------|-------------|
 | media_filter_destroy() | filter를 제거한다 | 
+
 
 ```c++
 bool MediaContent::media_cb(media_info_h media, void *user_data)
@@ -228,6 +246,7 @@ void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* i
 
 
 > 가져올 파일의 조건을 생성한다. 예제에선 Media Type(이미지, 비디오, 소리, 음악)으로 생성한다.   
+
 ```c++
 std::string MediaContent::createcondition(unsigned int mediatype)
 {
