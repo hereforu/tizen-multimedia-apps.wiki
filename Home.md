@@ -20,15 +20,11 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 <syntaxhighlight lang="cpp"> 
-	Source();
-	~Source();
-	void GenerateSource(ALuint buffer);
-	void Play();
-	void Destroy();
-	ALuint GetSourceId();
-	ALuint m_source;
-	ALfloat m_min_gain;
-	ALfloat m_max_gain;
-	ALfloat m_max_distance;
-	ALfloat m_reference_distance;
+	resource_path += geticonpath();
+	elm_image_file_set(m_object, resource_path.c_str(), NULL);
+	if (evas_object_image_load_error_get(m_object) != EVAS_LOAD_ERROR_NONE)
+	   return;
+	evas_object_resize(m_object, m_size, m_size);
+	evas_object_move(m_object, x - (m_size/2), y - (m_size/2));
+	evas_object_pass_events_set(m_object, EINA_TRUE);
 </syntaxhighlight>
