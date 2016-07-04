@@ -34,4 +34,4 @@ private:
 	ALfloat m_max_gain;
 	ALfloat m_max_distance;
 	ALfloat m_reference_distance;
-};</syntaxhighlight>
+</syntaxhighlight>
