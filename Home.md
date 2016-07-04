@@ -20,23 +20,11 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 `
-class Source
-{
-public:
-	Source();
+        Source();
 	~Source();
 
 	void GenerateSource(ALuint buffer);
 	void Play();
 	void Destroy();
 	ALuint GetSourceId();
-protected:
-
-private:
-	ALuint m_source;
-	ALfloat m_min_gain;
-	ALfloat m_max_gain;
-	ALfloat m_max_distance;
-	ALfloat m_reference_distance;
-};
 `
