@@ -17,5 +17,3 @@ Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen S
 Tizen Native App을 만들기 위해 
 
 ## <a name="head2"></a>3D Audio Manager 기능 설계
-
-##1
