@@ -19,12 +19,9 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
-<code> 
-	resource_path += geticonpath();
-	elm_image_file_set(m_object, resource_path.c_str(), NULL);
-	if (evas_object_image_load_error_get(m_object) != EVAS_LOAD_ERROR_NONE)
-	   return;
-	evas_object_resize(m_object, m_size, m_size);
-	evas_object_move(m_object, x - (m_size/2), y - (m_size/2));
-	evas_object_pass_events_set(m_object, EINA_TRUE);
-</code>
+<syntaxhighlight lang="cpp">
+#include <iostream>
+int m2 (int ax, char *p_ax) {
+  std::cout <<"Hello World!";
+  return 0;
+}</syntaxhighlight>
