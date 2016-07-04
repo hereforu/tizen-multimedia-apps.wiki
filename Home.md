@@ -20,7 +20,7 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
     #include <iostream>
-    int m2 (int ax, char *p_ax) {
-    std::cout <<"Hello World!";
-    return 0;
+       int m2 (int ax, char *p_ax) {
+       std::cout <<"Hello World!";
+       return 0;
     }
