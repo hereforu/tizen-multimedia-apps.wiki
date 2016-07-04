@@ -24,4 +24,3 @@ Tizen Native App을 만들기 위해
        std::cout <<"Hello World!";
        return 0;
     }
-<blockquote><em> 11</em></blockquote>
