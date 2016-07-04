@@ -19,9 +19,9 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
-<syntaxhighlight lang="cpp">
-#include <iostream>
+
+    #include <iostream>
 int m2 (int ax, char *p_ax) {
   std::cout <<"Hello World!";
   return 0;
-}</syntaxhighlight>
+}
