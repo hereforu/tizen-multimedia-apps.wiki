@@ -9,18 +9,19 @@
 ## 소개
 
 미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.  
-Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.  
+Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.  
 
 우리가 작성한 [Tizen Multimedia Native App](https://github.com/hereforu/tizen-multimedia-apps)에서 기본적으로 사용된다.
 
 ![](https://developer.tizen.org/sites/default/files/dev_guide/org.tizen.guides/images/content.png)
 
-미디어 컨텐츠에 대한 메타데이터 정보들을 가져올 수 있다. 
+:exclamation: Database로부터 정보를 얻기 위해선 우선 연결되어있어야 한다. 연결이 더 이상 필요하지 않을 때, 연결 해제한다.
+
 
 - Media content : DB 연결 및 해제, 업데이트 알림 콜백 함수 제공
-- Media information : 미디어 컨텐츠에 대한 세부 정보를 제공
-- Filter : 필터 생성 및 제거
-를 다룬다.
+- Media information : 미디어 컨텐츠에 대한 세부 정보 제공
+- Filter : 특정한 미디어 컨텐츠를 찾기 위해 필터 생성 및 제거
+
 
 >자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.
 
@@ -45,8 +46,6 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Con
 
 ### Database 연결
 
-> DB 사용이 끝나면 연결 해제해준다.
-
 ```c++
 void MediaContent::ConnectDB()
 {
@@ -65,7 +64,7 @@ void MediaContent::ConnectDB()
 	}
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | media_content_connect() | media DB에 연결한다 | 
 | media_content_set_db_updated_cb() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
@@ -86,11 +85,10 @@ void MediaContent::DisconnectDB()
 	m_isconnected = false;
 }
 ```
-| CAPI | Description |
+| Function| Description |
 |------|-------------|
 | media_content_unset_db_updated_cb() | media DB의 업데이트 알림을 더 이상 받지 않기 위해 콜백 함수를 호출한다 |
 | media_content_disconnect() | media DB에 연결을 해제한다 | 
-
  
 ***
   
@@ -117,7 +115,8 @@ typedef struct _MediaContentParam
 ```
 
 * ```param``` : 미디어 컨텐츠를 어떤 조건에 의해서 검색해야 하는지 설정한다.   
-* ```itemlist``` : 조건(```param```)에 맞는 컨텐츠 목록을 반환할 리스트
+* ```itemlist``` : 조건(```param```)에 맞는 컨텐츠를 저장할 벡터 구조체(참조 : [C++ STL Vector](http://www.cplusplus.com/reference/vector/vector/))
+
 ```c++
 void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaContentItem>* itemlist)
 {
@@ -136,7 +135,7 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 	}
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | createfilter() | param에 따라 filter를 생성한다 |
 | getitemlist() | filter에 맞는 컨텐츠를 검색하고 itemlist에 반환한다 | 
@@ -173,7 +172,7 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 	return filter;
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | media_filter_create() | filter를 생성한다 |
 | createcondition() | param에 해당되는 조건 String을 생성한다 | 
@@ -191,13 +190,14 @@ void MediaContent::destroyfilter(filter_h& filter)
 	}
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | media_filter_destroy() | filter를 제거한다 | 
 
 
 * media : itemlist에 있는 컨텐츠 handler
-* itemlist : 파일 명과 이름이 저장된 구조체를 저장할 벡터 구조체(참조 : [C++ STL vector](http://www.cplusplus.com/reference/vector/vector/))
+* Item : 미디어 컨텐츠의 파일 명과 주소를 저장할 구조체
+
 ```c++
 bool MediaContent::media_cb(media_info_h media, void *user_data)
 {
@@ -225,7 +225,7 @@ bool MediaContent::media_cb(media_info_h media, void *user_data)
 	return true;
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | media_info_get_display_name() | 컨텐츠의 파일 명을 가져온다 |
 | media_info_get_file_path() | 컨텐츠의 파일 주소를 가져온다 | 
@@ -244,7 +244,7 @@ void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* i
 	}
 }
 ```
-| CAPI | Description |
+| Function | Description |
 |------|-------------|
 | media_info_foreach_media_from_db() | 필터에 맞는 컨텐츠를 콜백 함수를 이용하여 itemlist로 만든다 |
 
