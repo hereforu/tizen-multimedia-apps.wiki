@@ -32,7 +32,11 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 정보들을 Con
 ## 소스 코드
 
 >```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다.  
-미디어 컨텐츠 API (CAPI)를 사용하기 위해선 우선 DB에 연결해야 한다.  
+
+
+### Database 연결
+
+> DB 사용이 끝나면 연결 해제해준다.
 
 ```c++
 void MediaContent::ConnectDB()
@@ -57,9 +61,7 @@ void MediaContent::ConnectDB()
 | media_content_connect() | media DB에 연결한다 | 
 | media_content_set_db_updated_cb() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
 
-> 사용이 끝난 DB 연결을 해제한다.    
-
-
+### Database 연결 해제
 ```c++
 void MediaContent::DisconnectDB()
 {
@@ -81,7 +83,14 @@ void MediaContent::DisconnectDB()
 | media_content_disconnect() | media DB에 연결을 해제한다 | 
 
    
-> Media item을 가져온다.   
+### Media Item 가져오기
+```c++
+typedef struct _MediaContentItem
+{
+	std::string path;
+	std::string name;
+}MediaContentItem;   
+```
 
 ```c++
 void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaContentItem>* itemlist)
@@ -102,7 +111,7 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 }
 ```
 
-
+### Filter 생성하기
 ```c++
 filter_h MediaContent::createfilter(const MediaContentParam& param)
 {
@@ -129,6 +138,18 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 	}
 
 	return filter;
+}
+```
+
+### Filter 제거하기
+```c++
+void MediaContent::destroyfilter(filter_h& filter)
+{
+	if(filter)
+	{
+		media_filter_destroy(filter);
+		filter = NULL;
+	}
 }
 ```
 
@@ -171,17 +192,6 @@ void MediaContent::getitemlist(filter_h filter, std::vector<MediaContentItem>* i
 	if((ret = media_info_foreach_media_from_db(filter, media_cb, (void*)itemlist)) != MEDIA_CONTENT_ERROR_NONE)
 	{
 		throw std::runtime_error(std::string("fail to media_info_foreach_media_from_db with code:")+AppTool::ToString<int>(ret));
-	}
-}
-```
-
-```c++
-void MediaContent::destroyfilter(filter_h& filter)
-{
-	if(filter)
-	{
-		media_filter_destroy(filter);
-		filter = NULL;
 	}
 }
 ```
