@@ -238,5 +238,14 @@ void MainView::locateobjects()
 	}
 }
 ```
+
+| Function | Description |
+| -------- | ----------- |
+| GetListenerPos() | Listener 객체의 위치를 가져온다 |
+| GetPosofSourceinRoom | 소스들의 위치를 가져온다 |
+| convertrelativepos() | 상대적 위치로 변경한다 |
+| LocateListener() | Listener 객체의 위치를 설정한다 |
+| LocateSource() | 소스의 위치를 설정한다 |
+| ResetSource() | 소스를 초기화한다 |
 ***
 
