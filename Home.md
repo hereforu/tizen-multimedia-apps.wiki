@@ -20,7 +20,7 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 #####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
-#####1. 세 가지 기본 객체를 사용
+#####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
     * Buffer
       * PCM sampled data(Wav 파일 내용) 그 자체
@@ -51,7 +51,9 @@ Tizen Native App을 만들기 위해
 ####Model의 역할
 1. Media Content의 함수를 호출하여 기기내의 오디오 파일의 path를 가져온다.
 1. 오디오 파일의 path를 View로 전달한다.
-1. 
+1. Buffer를 생성하고, Source를 생성해서 서로 연결한다.
+1. Context 영역을 관리한다.
+
 ``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
 
 ####소스코드
