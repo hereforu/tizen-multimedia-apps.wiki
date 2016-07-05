@@ -30,6 +30,7 @@ Tizen Native App을 만들기 위해
     * Listener
       * 오직 하나의 listener만이 가능함
       * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐.
+
 #####3. OpenAL 초기화
   1. 최소 한 개 이상의 device가 필요
   2. 한 device는 최소 한 개 이상의 context를 생성
