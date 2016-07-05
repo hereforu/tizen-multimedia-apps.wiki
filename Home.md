@@ -1,5 +1,4 @@
-# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) ***Multimedia Native App 만들기 - 1. 3D Audio Manager***
-
+# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 1. 3D Audio Manager**
 
 1. [개발 환경 구축](#head0)
 1. [C++ 을 사용하여 기본 App 구조 만들기](#head1)
