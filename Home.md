@@ -48,10 +48,13 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head4"></a>3D Audio Manager Model 구현
 
-
+####Model의 역할
+1. Media Content의 함수를 호출하여 기기내의 오디오 파일의 path를 가져온다.
+1. 오디오 파일의 path를 View로 전달한다.
+1. asdf
 ``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
 
-####소스코드   ***
+####소스코드
 ```c++
 void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedsourceindex)
 {
