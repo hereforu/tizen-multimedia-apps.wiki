@@ -1,4 +1,4 @@
-# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 1. 3D Audio Manager**
+# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) ***Multimedia Native App 만들기 - 1. 3D Audio Manager***
 
 
 1. [개발 환경 구축](#head0)
@@ -50,4 +50,4 @@ Tizen Native App을 만들기 위해
 ## <a name="head4"></a>3D Audio Manager Model 구현
 >```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다. 
 
-***
+**
