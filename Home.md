@@ -20,10 +20,10 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
-* ㄴㅇㄹ
-  * ㄴㅇㄹ
+1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
+2. 세 가지 기본 객체
 [asa](http://kcat.strangesoft.net/openal-tutorial.html)
-[aaa](https://www.openal.org/documentation/openal-1.1-specification.pdf)
+[OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
     #include <iostream>
        int m2 (int ax, char *p_ax) {
        std::cout <<"Hello World!";
