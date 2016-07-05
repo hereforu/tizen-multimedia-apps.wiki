@@ -4,4 +4,4 @@
 1. [OpenAL이란?](#head4)
 1. [Model 구현](#head5)
 1. [3D Audio EFL 설계](#EFL)
-1. 빌드 및 실행(#head7)
+1. [빌드 및 실행](#head7)
