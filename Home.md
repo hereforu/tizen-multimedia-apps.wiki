@@ -24,11 +24,12 @@ Tizen Native App을 만들기 위해
 2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
     * Buffer
-      - asdfasdf
+      * PCM sampled data(Wav 파일 내용) 그 자체
     * Source
-      - asdfasdf
+      * 3차원 공간에서 위치를 가질 수 있는 음원에 해당. 재생 단위.
     * Listener
-      - asdaf
+      * 오직 하나의 listener만이 가능함
+      * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐.
 
 [asa](http://kcat.strangesoft.net/openal-tutorial.html)
 [OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
