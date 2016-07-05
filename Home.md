@@ -5,8 +5,8 @@
 1. [C++ 을 사용하여 기본 App 구조 만들기](#head1)
 1. [미디어 컨텐츠 API 시작하기](https://github.com/hereforu/tizen-multimedia-apps/wiki/%ED%83%80%EC%9D%B4%EC%A0%A0-%EB%AF%B8%EB%94%94%EC%96%B4-%EC%BB%A8%ED%85%90%EC%B8%A0-API)
 1. [3D Audio Manager 기능 설계](#head2)
-1. [OpenAL이란?](#head3)
-1. Model 구현
+1. [OpenAL 이란?](#head3)
+1. [Model 구현](#head4)
 1. View 구현
 1. 빌드 및 실행
 
@@ -20,8 +20,15 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
+* ㄴㅇㄹ
+  * ㄴㅇㄹ
+[asa](http://kcat.strangesoft.net/openal-tutorial.html)
+[aaa](https://www.openal.org/documentation/openal-1.1-specification.pdf)
     #include <iostream>
        int m2 (int ax, char *p_ax) {
        std::cout <<"Hello World!";
        return 0;
     }
+
+
+## <a name="head4"></a>Model 구현
