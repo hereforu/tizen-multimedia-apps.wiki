@@ -77,7 +77,7 @@ void AudioRoom::Create(Evas_Object* box)
 ```
 | Function | Description |
 | -------- | ----------- |
-| evas_object_rectangle_add() | Evas 객체 box에 rectagle 객체를 생성한다 |
+| evas_object_rectangle_add() | Evas 객체 box에 rectangle 객체를 생성한다 |
 | evas_object_size_hint_weight_set() | Evas 객체의 크기 가중치를 설정한다 |
 | evas_object_size_hint_aligh_set() | Evas 객체의 정렬을 설정한다 |
 | evas_object_color_set() | Evas 객체의 색상을 설정한다 |
@@ -85,7 +85,7 @@ void AudioRoom::Create(Evas_Object* box)
 | elm_box_pack_end() | m_eventrect 객체를 box 객체에 추가한다 |
 | evas_object_show() | Evas 객체를 화면에 띄운다 |
 | evas_object_event_callback_add() | Evas 객체에서 발생하는 이벤트 콜백 함수를 등록한다 |
-| Create() | 선택된 소스객체들을 생성한다 |
+| Create() | 선택된 소스 객체들을 생성한다 |
 
 
 
@@ -96,7 +96,10 @@ void AudioRoom::Create(Evas_Object* box)
 ![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
 
 >Room 객체 위에 Listener 객체가 있다.  
-화면 하단에 ```defaultBtns``` 이 있다.
+화면 하단에 재생, 정지, 추가, 종료 버튼이 있다.
+
+
+* ```BTPackParam``` : 선택된 객체에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
 
 ```c++
 typedef struct _BTPackParam
@@ -122,8 +125,6 @@ typedef struct _BTPackParam
 }BTPackParam;
 ```
 
-* ```BTPackParam``` : 선택된 객체에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
-
 ```c++
 void MainView::add_defaultbtns()
 {
@@ -143,7 +144,7 @@ void MainView::add_defaultbtns()
 
 ***
 
-### 소스 선택
+### 소스 선택 화면
 
 > 소스는 최대 5개까지 선택 가능하다. 
 
