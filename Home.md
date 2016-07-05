@@ -57,6 +57,7 @@ Tizen Native App을 만들기 위해
 ``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
 
 ####소스코드
+#####Source 생성
 ```c++
 void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedsourceindex)
 {
@@ -65,3 +66,7 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 	m_context.ResetSource();
 }
 ```
+| Function | Description |
+|------|-------------|
+| removeAllSources() | media DB에 연결한다 | 
+| createSources() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
