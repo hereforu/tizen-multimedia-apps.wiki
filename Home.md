@@ -210,6 +210,7 @@ void Context::Stop()
 
 ## <a name="head7"></a>빌드 및 실행
 > tizen-multimedia-apps/audiomanager/
+
 1. tizen-multimedia-apps/audiomanager/ 를 다운로드
 1. tizen project를 생성
 1. 다운받은 코드를 import
