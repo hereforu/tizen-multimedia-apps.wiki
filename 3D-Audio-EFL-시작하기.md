@@ -230,7 +230,7 @@ void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
 
 ### Listener & Source 객체 이동  
 
-> Listener와 Source 객체를 Room안에서 자유자재로 움직여 OpenAL 적용을 확인해 볼 수 있다.  
+> Listener와 Source 객체를 Room 안 에서 자유자재로 움직여 OpenAL 적용을 확인해 볼 수 있다.  
 
 ![](https://cloud.githubusercontent.com/assets/11785361/16577517/bab688d8-42d0-11e6-91c5-369a8acdf442.png)  
 
