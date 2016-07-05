@@ -3,12 +3,12 @@
 1. [개발 환경 구축](#head0)
 1. [C++ 을 사용하여 기본 App 구조 만들기](#head1)
 1. [미디어 컨텐츠 API 시작하기](https://github.com/hereforu/tizen-multimedia-apps/wiki/%ED%83%80%EC%9D%B4%EC%A0%A0-%EB%AF%B8%EB%94%94%EC%96%B4-%EC%BB%A8%ED%85%90%EC%B8%A0-API)
-1. [3D Audio Manager 기능 설계](#head2)
-1. [OpenAL 이란?](#head3)
-1. [3D Audio Manager Model 구현](#head4)
+1. [3D Audio Manager 기능 설계](#head3)
+1. [OpenAL 이란?](#head4)
+1. [3D Audio Manager Model 구현](#head5)
 1. [3D Audio EFL 설계](https://github.com/hereforu/tizen-multimedia-apps/wiki/EFL-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 1. View 구현
-1. 빌드 및 실행
+1. [빌드 및 실행](#head7)
 
 
 ## <a name="head0"></a>개발 환경 구축
@@ -17,9 +17,9 @@ Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen S
 ## <a name="head1"></a>C++ 을 사용하여 기본 App 구조 만들기
 Tizen Native App을 만들기 위해 
 
-## <a name="head2"></a>3D Audio Manager 기능 설계
+## <a name="head3"></a>3D Audio Manager 기능 설계
 
-## <a name="head3"></a>OpenAL이란?
+## <a name="head4"></a>OpenAL이란?
 ####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
 ####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
@@ -47,7 +47,7 @@ Tizen Native App을 만들기 위해
 [OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
 
 
-## <a name="head4"></a>3D Audio Manager Model 구현
+## <a name="head5"></a>3D Audio Manager Model 구현
 
 ###Model의 역할
 1. Media Content의 함수를 호출하여 기기내의 오디오 파일의 path를 가져온다.
@@ -115,6 +115,11 @@ bool Buffer::GenerateBuffer(std::string waveFilePath)
 	return true;
 }
 ```
+| Function | Description |
+|------|-------------|
+| alcOpenDevice() | OpenAL API, open default device | 
+| alcCreateContext() | OpenAL API, create context |
+| alcMakeContextCurrent() | OpenAL API, set active context |
 ```c++
 void Source::GenerateSource(ALuint buffer)
 {
@@ -140,6 +145,20 @@ void Source::GenerateSource(ALuint buffer)
 	m_source = source;
 }
 ```
+| Function | Description |
+|------|-------------|
+| alGenSources() | OpenAL API, open default device | 
+| alSource3f() | OpenAL API, create context |
+| alcMakeContextCurrent() | OpenAL API, set active context |
+
+| Function | Description |
+|------|-------------|
+| AL_GAIN | OpenAL API, open default device | 
+| AL_MAX_DISTANCE | OpenAL API, create context |
+| AL_POSITION | OpenAL API, set active context |
+| AL_LOOPING | OpenAL API, set active context |
+| AL_BUFFER | OpenAL API, set active context |
+
 ####Context push, pop
 생성된 Source를 Context에 포함시켜 그룹화 시킨다.
 ```c++
@@ -160,6 +179,7 @@ void Context::Pop(Source* source)
 	}
 }
 ```
+
 ####Sources Play, Stop
 ```c++
 void Context::Play()
@@ -187,3 +207,5 @@ void Context::Stop()
 	}
 }
 ```
+
+## <a name="head7"></a>빌드 및 실행
