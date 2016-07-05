@@ -44,7 +44,7 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 >```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다.  
 
 
-### Database 연결
+### - Database 연결
 
 ```c++
 void MediaContent::ConnectDB()
@@ -69,7 +69,7 @@ void MediaContent::ConnectDB()
 | media_content_connect() | media DB에 연결한다 | 
 | media_content_set_db_updated_cb() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
 
-### Database 연결 해제
+### - Database 연결 해제
 ```c++
 void MediaContent::DisconnectDB()
 {
@@ -92,7 +92,7 @@ void MediaContent::DisconnectDB()
  
 ***
   
-### Media Item 가져오기
+### - Media Item 가져오기
 
 ```c++
 typedef struct _MediaContentItem
@@ -143,7 +143,7 @@ void MediaContent::GetItem(const MediaContentParam& param, std::vector<MediaCont
 
 ***
 
-### Filter 생성하기
+### - Filter 생성하기
 ```c++
 filter_h MediaContent::createfilter(const MediaContentParam& param)
 {
@@ -179,7 +179,7 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 | media_filter_set_condition() | 필터에 조건을 설정한다 |
 | media_filter_set_order() | 필터에 정렬 순서를 설정한다 |
 
-### Filter 제거하기
+### - Filter 제거하기
 ```c++
 void MediaContent::destroyfilter(filter_h& filter)
 {
