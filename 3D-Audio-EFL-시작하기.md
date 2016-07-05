@@ -26,9 +26,23 @@ Ecore같은 경우 Evas, Eet, Eina를 참조한다
 
 ***  
 
-## 소스 코드
+## 소스 코드  
+
+### 관련 헤더파일  
+
+| Header | Description |
+| ------ | ----------- |
+| audioroom | Listener와 Source 객체가 생성되고 위치와 이벤트에 관한 기능 제공 |
+| buttonpack | Source 객체의 버튼 생성 및 정보 제공 |
+| listenerinroom | Listener 객체를 audioroom 에 생성하는 기능 제공 |
+| mainview | 어플리케이션 초기에 보여질 화면 설계, 객체들의 위치와 이벤트에 관한 기능 제공 |
+| objectinroom | 객체들의 위치와 표현에 관련된 기능 제공 |
+| sourceinroom | source 객체들의 생성 및 정보 제공 | 
+| srcselectionview | 미디어 컨텐츠로부터 source 객체를 선택하는 환경 제공 |
+| view | 어플리케이션의 기본적인 UI에 관한 기능 제공 |
 
 ### AudioRoom  
+> Listener와 Source 객체가 나타날 Room 객체이다.
 
 ```c++
 void AudioRoom::Create(Evas_Object* box)
@@ -248,5 +262,6 @@ void MainView::locateobjects()
 | LocateListener() | Listener 객체의 위치를 설정한다 |
 | LocateSource() | 소스의 위치를 설정한다 |
 | ResetSource() | 소스를 초기화한다 |
+| PushSource() | Room을 초기화한다 |
 ***
 
