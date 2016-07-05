@@ -21,7 +21,15 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head3"></a>OpenAL이란?
 1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
-2. 세 가지 기본 객체
+2. 세 가지 기본 객체를 사용
+  1. Buffers, Sources, and a Listener
+    * Buffer
+      - asdfasdf
+    * Source
+      - asdfasdf
+    * Listener
+      - asdaf
+
 [asa](http://kcat.strangesoft.net/openal-tutorial.html)
 [OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
     #include <iostream>
