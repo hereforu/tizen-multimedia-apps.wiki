@@ -1,9 +1,12 @@
 # **타이젠 EFL 시작하기**
-https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__EFL__Group.html
+
 글쓴이: 이승빈(mercileesb@sogang.ac.kr)  
 이 문서는 [타이젠 공식 페이지](https://developer.tizen.org/) 내용을 바탕으로 만들어졌습니다.
 
-참고문헌 : https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf
+참고문헌 :   
+[Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)  
+[EFL API References](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__EFL__Group.html)
+
 ***
 
 ## EFL (Enlightenment Foundation Libraries)
@@ -21,9 +24,7 @@ Ecore같은 경우 Evas, Eet, Eina를 참조한다
 
 ***  
 
-## audioroom
-
-### 클래스 생성 후
+## audioroom.*, mainview.* 설명
 
 ```c++
 void AudioRoom::Create(Evas_Object* box)
@@ -66,6 +67,7 @@ void AudioRoom::Create(Evas_Object* box)
 | elm_box_pack_end() | m_eventrect 객체를 box 객체에 추가한다 |
 | evas_object_show() | Evas 객체를 화면에 띄운다 |
 | evas_object_event_callback_add() | Evas 객체에서 발생하는 이벤트 콜백 함수를 등록한다 |
+| Create() | 선택된 소스객체들을 생성한다 |
 
 
 
@@ -93,12 +95,11 @@ MainView::MainView()
 }
 ```
 
-## 3D Audio Manager 어플리케이션 기본 화면
+### 3D Audio Manager 어플리케이션 기본 화면
 ![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
 
 Room 객체 위에 좌표를 갖는 Listener 객체가 있다.  
 그리고 하단에 버튼이 존재한다.
-
 
 
 ```c++
@@ -118,6 +119,115 @@ void MainView::add_defaultbtns()
 * ```clcicked_srcsel_cb``` : 소스 선택
 * ```clcicked_exit_cb``` : 어플리케이션 종료
 
+***
 
+### 소스 선택
+
+> 소스는 최대 5개까지 선택 가능하다. 
+
+![](https://cloud.githubusercontent.com/assets/11785361/16577518/bacc17fc-42d0-11e6-8677-c86d90ae33dc.png)  
+
+```c++
+Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, void *data)
+{
+	Evas_Object* checkbox = elm_check_add(obj);
+	elm_object_style_set(checkbox, "on&off"); //"default");
+
+	Eina_Bool checked = (isalreadyselected(idx))?EINA_TRUE:EINA_FALSE;
+	elm_check_state_set(checkbox, checked);
+
+	evas_object_smart_callback_add(checkbox, "changed", src_selected_cb, data);
+
+	evas_object_size_hint_align_set(checkbox, 0.7, EVAS_HINT_FILL);
+	evas_object_size_hint_weight_set(checkbox, 1, 1);
+
+	return checkbox;
+}
+```
+| Function | Description |
+| -------- | ----------- |
+| elm_check_add() | Check 객체를 추가한다 |
+| elm_object_style_set() | Widget의 스타일을 설정한다 |
+| elm_check_state_set() | Check 객체의 on/off 상태를 설정한다 | 
+| evas_object_smart_callback_add() | 이벤트에 대한 콜백 함수```src_selected_cb```를 등록한다 |
+
+
+***
+
+### 소스 선택 후  
+
+> 소스를 선택하면 버튼이 추가된다.  
+추가된 버튼을 눌러주면 Room 안에 들어가게 된다. :arrow_right:  ```void ObjectinRoom::Show()```  
+다시 버튼을 눌러주면 Room 안에서 나오게 된다. :arrow_right: ```void ObjectinRoom::Hide()```  
+
+![](https://cloud.githubusercontent.com/assets/11785361/16577516/ba883992-42d0-11e6-8d81-916f1e91ec2d.png)  
+ 
+```c++
+void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
+{
+	std::vector<BTPackParam> sourcebtn_params;
+	for(unsigned int i = 0; i < sources.size(); ++i)
+	{
+		m_srcbtnindexmap[i].index = sources[i].sourceidx;
+		const char* name = sources[i].name.c_str();
+		const char* icon_path = m_room->GetSourceIconPath(sources[i].sourceidx);
+		Evas_Smart_Cb cbfunc = m_srcbtnindexmap[i].cbfunc;
+		sourcebtn_params.push_back(BTPackParam(name, icon_path, cbfunc, (void*)this));
+	}
+	m_pack->AddPacksHorizontally(sourcebtn_params);
+}
+```
+* ```sourcebtn_params``` : 소스 버튼에 대한 정보를 담고 있는 벡터 구조체
+
+```c++
+void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
+{
+	m_size = (int) 40 * elm_config_scale_get();
+	m_object = elm_image_add(evas_object_evas_get(parent));
+	std::string resource_path = app_get_resource_path();
+	resource_path += geticonpath();
+	elm_image_file_set(m_object, resource_path.c_str(), NULL);
+	if (evas_object_image_load_error_get(m_object) != EVAS_LOAD_ERROR_NONE)
+	   return;
+	evas_object_resize(m_object, m_size, m_size);
+	evas_object_move(m_object, x - (m_size/2), y - (m_size/2));
+	evas_object_pass_events_set(m_object, EINA_TRUE);
+
+	m_parent = parent;
+}
+```
+| Function | Description |
+| -------- | ----------- |
+| elm_config_scale_get() | 기본 스케일 값 가져오기 |
+| elm_image_add() | 새로운 이미지를 주어진 parent에 추가한다 |
+| evas_object_evas_get() | 주어진 객체가 있는 Evas canvas를 가져온다 |
+| app_get_resource_path() | resource directory의 절대 경로를 가져온다 |
+***
+
+### Listener & Source 객체 이동  
+
+> Listener와 Source 객체를 Room안에서 자유자재로 움직여 OpenAL 적용을 확인해 볼 수 있다.  
+
+![](https://cloud.githubusercontent.com/assets/11785361/16577517/bab688d8-42d0-11e6-91c5-369a8acdf442.png)  
+
+```c++
+void MainView::locateobjects()
+{
+	EvasCoordRect rect = m_room->GetRect();
+	Pos pos = m_room->GetListenerPos();
+	Posf posf = convertrelativepos(rect, pos);
+	getModel()->LocateListener(posf.x, posf.y, posf.z);
+
+	getModel()->ResetSource();
+	std::vector<ObjectPos> sources_pos;
+	m_room->GetPosofSourcesinRoom(sources_pos);
+	for(int i = 0; i < sources_pos.size(); ++i)
+	{
+		posf = convertrelativepos(rect, sources_pos[i].pos);
+		getModel()->LocateSource(sources_pos[i].objidx, posf.x , posf.y, posf.z);
+		getModel()->PushSource(sources_pos[i].objidx);
+	}
+}
+```
 ***
 
