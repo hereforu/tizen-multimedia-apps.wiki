@@ -53,11 +53,11 @@ Tizen Native App을 만들기 위해
 
 소스코드
 ***
-``c++
+```c++
 void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedsourceindex)
 {
 	removeAllSources();
 	createSources(selectedsourceindex);
 	m_context.ResetSource();
 }
-``
+```
