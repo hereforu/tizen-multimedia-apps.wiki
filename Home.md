@@ -20,8 +20,8 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
-1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
-2. 세 가지 기본 객체를 사용
+#####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
+#####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
     * Buffer
       * PCM sampled data(Wav 파일 내용) 그 자체
@@ -30,7 +30,10 @@ Tizen Native App을 만들기 위해
     * Listener
       * 오직 하나의 listener만이 가능함
       * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐.
-
+#####3. OpenAL 초기화
+  1. 
+  2. 
+  3. 
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
 
 자세한 내용은 아래 참고
