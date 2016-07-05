@@ -30,11 +30,11 @@ Tizen Native App을 만들기 위해
       * 오직 하나의 listener만이 가능함
       * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐
 
-#####3. OpenAL 초기화
+#####3. OpenAL 특징
   1. 최소 한 개 이상의 Device가 필요
-  2. 한 Device는 최소 한 개 이상의 Context를 생성
-  3. 한 Context는 최소한 한 개 이상의 Source와 한 개의 Listener를 생성
-  4. 한 소스에는 최소 한 개 이상의 버퍼가 연결됨
+  2. 한 Device는 최소 한 개 이상의 Context를 가져야함
+  3. 한 Context는 최소한 한 개 이상의 Source와 한 개의 Listener를 가져야함
+  4. 한 소스에는 최소 한 개 이상의 버퍼가 연결되어야함
   5. Buffer는 Context에 속하지 않으며, 모든 Context들에 의해 공유됨
 
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
@@ -57,6 +57,18 @@ Tizen Native App을 만들기 위해
 ``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
 
 ####소스코드
+#####ope## n device and create context
+Context 클래스에서 device와 context를 생성한다.
+```c++
+Context::Context()
+{
+	const ALCchar * m_defaultDeviceName = alcGetString(NULL, ALC_DEFAULT_DEVICE_SPECIFIER);
+	m_device = alcOpenDevice(m_defaultDeviceName);
+	m_contextID = alcCreateContext(m_device, NULL);
+	alcMakeContextCurrent(m_contextID);
+}
+```
+
 #####Source 생성
 ```c++
 void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedsourceindex)
@@ -70,3 +82,5 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 |------|-------------|
 | removeAllSources() | media DB에 연결한다 | 
 | createSources() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
+| Context::ResetSource() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
+## 
