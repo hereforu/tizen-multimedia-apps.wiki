@@ -33,14 +33,8 @@ Tizen Native App을 만들기 위해
 
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
 
-
-[asa](http://kcat.strangesoft.net/openal-tutorial.html)
+자세한 내용은 아래 참고
+[OpenAL Programmer's Guide](https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf)
 [OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
-    #include <iostream>
-       int m2 (int ax, char *p_ax) {
-       std::cout <<"Hello World!";
-       return 0;
-    }
-
 
 ## <a name="head4"></a>Model 구현
