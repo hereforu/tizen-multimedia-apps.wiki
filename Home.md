@@ -48,4 +48,4 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head4"></a>3D Audio Manager Model 구현
 
->``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>로 이루어져 있다.``
+``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
