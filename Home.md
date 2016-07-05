@@ -22,7 +22,7 @@ App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ***
 
-## **Audio Source 선택**
+### **Audio Source 선택**
 | 항목 | Audio Source 선택 |
 | ---- | ----|
 | Pre Condition | 1. 3D Audio Manager를 실행하여 새 작업 선택 <br> 2. Source 와 Listener 위치 선택 중 추가 Source 선택 |
@@ -36,7 +36,7 @@ App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ***
 
-##  **Listner 와 Source 위치 선택** 
+###  **Listner 와 Source 위치 선택** 
 | 항목 | Listner 와 Source 위치 선택 |
 | --- | ----------------------------|
 | Pre Condition | 1. Source 선택 완료 |
