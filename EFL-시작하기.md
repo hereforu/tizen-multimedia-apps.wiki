@@ -10,7 +10,7 @@
 ***
 
 ## EFL (Enlightenment Foundation Libraries)
-타이젠 네이티브 API는 EFL을 메인으로 구성되어 있으며, EFL은 여러 가지 라이브러리가 합쳐진 모음이다.
+타이젠 네이티브 API는 EFL을 메인으로 구성되어 있으며, EFL은 여러 가지 라이브러리가 합쳐진 모음이다.  
 ![](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.tutorials/html/images/efl_libraries.png)
 
 상위 라이브러리는 하위 라이브러리를 참조한다. 예를 들어서, Elementary는 하위의 모든 라이브러리들에 의존하고 있으며
@@ -24,7 +24,8 @@ Ecore같은 경우 Evas, Eet, Eina를 참조한다
 
 ***  
 
-## audioroom.*, mainview.* 설명
+## 소스 코드
+
 
 ```c++
 void AudioRoom::Create(Evas_Object* box)
@@ -73,27 +74,6 @@ void AudioRoom::Create(Evas_Object* box)
 
 
 ***
-
-## mainveiw
-
-### 클래스 처음 생성 후 초기값 설정
-```c++
-MainView::MainView()
-	:m_room(NULL), m_pack(NULL)
-{
-
-	m_srcbtnindexmap[0].cbfunc = MainView::clicked_source0_cb;
-	m_srcbtnindexmap[0].index = -1;
-	m_srcbtnindexmap[1].cbfunc = MainView::clicked_source1_cb;
-	m_srcbtnindexmap[1].index = -1;
-	m_srcbtnindexmap[2].cbfunc = MainView::clicked_source2_cb;
-	m_srcbtnindexmap[2].index = -1;
-	m_srcbtnindexmap[3].cbfunc = MainView::clicked_source3_cb;
-	m_srcbtnindexmap[3].index = -1;
-	m_srcbtnindexmap[4].cbfunc = MainView::clicked_source4_cb;
-	m_srcbtnindexmap[4].index = -1;
-}
-```
 
 ### 3D Audio Manager 어플리케이션 기본 화면
 ![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
