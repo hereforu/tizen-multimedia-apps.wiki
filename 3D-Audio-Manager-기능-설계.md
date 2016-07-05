@@ -19,8 +19,8 @@
 
 ***
 
-## **Source 와 Listner 위치 선택**
-| 항목 | Source와 Listener 위치 선택 |
+## ** Listner 와 Source 위치 선택 **
+| 항목 | Listner 와 Source 위치 선택 |
 | --- | ----------------------------|
 | Pre Condition | 1. Source 선택 완료 |
 | Main Scenario | 1. App 은 새롭게 선택된 Source들을 Listner를 중심으로 임의 배치해 제시한다. <br> 2. 사용자는 Drag & Drop를 통하여 Source와 Listener 위치를 자유롭게 조정한다. <br> 3. 사용자는 Play 버튼을 눌러 위치가 반영된 Sound를 재생한다. |
