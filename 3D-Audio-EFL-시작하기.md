@@ -83,6 +83,31 @@ void AudioRoom::Create(Evas_Object* box)
 Room 객체 위에 좌표를 갖는 Listener 객체가 있다.  
 그리고 하단에 버튼이 존재한다.
 
+```c++
+typedef struct _BTPackParam
+{
+	_BTPackParam(const char* _text, const char* _image_path, Evas_Smart_Cb _cbfunc, void* _data)
+	{
+		if(_text)
+			text = _text;
+		if(_image_path)
+			image_path = _image_path;
+		cbfunc = _cbfunc;
+		data = _data;
+	}
+	_BTPackParam()
+	:cbfunc(NULL), data(NULL)
+	{
+
+	}
+	std::string text;
+	std::string image_path;
+	Evas_Smart_Cb cbfunc;
+	void* data;
+}BTPackParam;
+```
+
+* BTPackParam : 선택된 소스에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
 
 ```c++
 void MainView::add_defaultbtns()
