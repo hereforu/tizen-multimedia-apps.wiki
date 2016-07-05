@@ -11,18 +11,14 @@
 
 
 ## <a name="head0"></a>개발 환경 구축
-***
 Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen SDK](https://developer.tizen.org/)를 download 받아 설치하여 개발 환경을 구축하는 것이다.
 
 ## <a name="head1"></a>C++ 을 사용하여 기본 App 구조 만들기
-***
 Tizen Native App을 만들기 위해 
 
 ## <a name="head2"></a>3D Audio Manager 기능 설계
-***
 
 ## <a name="head3"></a>OpenAL이란?
-***
 #####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
 #####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
@@ -51,5 +47,4 @@ Tizen Native App을 만들기 위해
 
 
 ## <a name="head4"></a>3D Audio Manager Model 구현
-***
 >```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다. 
