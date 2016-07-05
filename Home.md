@@ -782,8 +782,8 @@ void MainView::locateobjects()
 | convertrelativepos() | 상대적 위치로 변경한다 |
 | LocateListener() | Listener 객체의 위치를 설정한다 |
 | LocateSource() | 소스의 위치를 설정한다 |
-| ResetSource() | 소스를 초기화한다 |
-| PushSource() | Room을 초기화한다 |
+| ResetSource() | Room을 초기화한다 |
+| PushSource() | 소스를 Room 객체에 추가한다 |
 ***
 
 ## <a name="head7"></a>빌드 및 실행
