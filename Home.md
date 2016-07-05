@@ -19,8 +19,8 @@ Tizen Native App을 만들기 위해
 ## <a name="head2"></a>3D Audio Manager 기능 설계
 
 ## <a name="head3"></a>OpenAL이란?
-#####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
-#####2. 세 가지 기본 객체를 사용
+####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
+####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
     * Buffer
       * PCM sampled data(Wav 파일 내용) 그 자체
@@ -30,7 +30,7 @@ Tizen Native App을 만들기 위해
       * 오직 하나의 listener만이 가능함
       * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐
 
-#####3. OpenAL 특징
+####3. OpenAL 특징
   1. 최소 한 개 이상의 Device가 필요
   2. 한 Device는 최소 한 개 이상의 Context를 가져야함
   3. 한 Context는 최소한 한 개 이상의 Source와 한 개의 Listener를 가져야함
@@ -48,7 +48,7 @@ Tizen Native App을 만들기 위해
 
 ## <a name="head4"></a>3D Audio Manager Model 구현
 
-####Model의 역할
+###Model의 역할
 1. Media Content의 함수를 호출하여 기기내의 오디오 파일의 path를 가져온다.
 1. 오디오 파일의 path를 View로 전달한다.
 1. Buffer를 생성하고, Source를 생성해서 서로 연결한다.
@@ -56,8 +56,8 @@ Tizen Native App을 만들기 위해
 
 ``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
 
-####소스코드
-#####ope## n device and create context
+###소스코드
+####open device and create context
 Context 클래스에서 device와 context를 생성한다.
 ```c++
 Context::Context()
@@ -68,8 +68,13 @@ Context::Context()
 	alcMakeContextCurrent(m_contextID);
 }
 ```
+| Function | Description |
+|------|-------------|
+| alcOpenDevice() | OpenAL API, open default device | 
+| alcCreateContext() | OpenAL API, create context |
+| alcMakeContextCurrent() | OpenAL API, set active context |
 
-#####Source 생성
+####Source Update
 ```c++
 void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedsourceindex)
 {
@@ -80,7 +85,104 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 ```
 | Function | Description |
 |------|-------------|
-| removeAllSources() | media DB에 연결한다 | 
-| createSources() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
-| Context::ResetSource() | media DB의 업데이트 알림을 받기 위해 콜백 함수를 호출한다 |
-## 
+| removeAllSources() | 이전에 생성된 Source를 제거한다. | 
+| createSources() | 다시 Source를 생성한다. |
+| Context::ResetSource() | Context를 초기화한다. |
+
+####Buffer, Source Create
+```c++
+bool Buffer::GenerateBuffer(std::string waveFilePath)
+{
+	SUB_FORMAT_INFO formatInfo = {0, 0};
+	if(!parseWave(&formatInfo, waveFilePath))
+	{
+		std::string msg = "audio file is not good.";
+		dlog_print(DLOG_FATAL, "Buffer", msg.c_str());
+		return false;
+	}
+	ALuint buffer;
+	alGenBuffers(1, &buffer);
+	dlog_print(DLOG_DEBUG, "ALContext", "alGenBuffers id:%u", buffer);
+	ALenum ret = alGetError();
+	if (ret != AL_NO_ERROR)
+	{
+		dlog_print(DLOG_FATAL, "ALContext", "alGenBuffers error:%d", ret);
+		return false;
+	}
+	m_buffer = buffer;
+	alBufferData(m_buffer, formatInfo.format, m_waveBuf, m_waveFileSize, formatInfo.sampleRate);
+	return true;
+}
+```
+```c++
+void Source::GenerateSource(ALuint buffer)
+{
+	ALuint source;
+	alGenSources(1, &source);
+	dlog_print(DLOG_DEBUG, "ALContext", "alGenSources id:%u, buffer:%u", source, buffer);
+	ALenum ret = alGetError();
+	if (ret != AL_NO_ERROR)
+	{
+		dlog_print(DLOG_FATAL, "ALContext", "alGenSources error:%d", ret);
+	}
+
+	alGetSourcef(source, AL_MAX_GAIN, &m_max_gain);
+	alGetSourcef(source, AL_MIN_GAIN, &m_min_gain);
+	alGetSourcef(source, AL_MAX_DISTANCE, &m_max_distance);
+	alGetSourcef(source, AL_REFERENCE_DISTANCE, &m_reference_distance);
+	dlog_print(DLOG_DEBUG, "ALContext", "MAX_GAIN:%f, MIN_GAIN:%f, MAX_DIST:%f, REF_DIST:%f ", m_max_gain, m_min_gain, m_max_distance, m_reference_distance);
+	alSourcef(source, AL_GAIN, m_max_gain);
+	alSourcef(source, AL_MAX_DISTANCE, 5.0f);
+	alSource3f(source, AL_POSITION, 0.0f, 0.0f, 0.0f);
+	alSourcei(source,AL_LOOPING,AL_TRUE);
+	alSourcei(source, AL_BUFFER, buffer);
+	m_source = source;
+}
+```
+####Context push, pop
+생성된 Source를 Context에 포함시켜 그룹화 시킨다.
+```c++
+void Context::Push(Source* source)
+{
+	m_ImportSourceIdx.push_back(source);
+}
+
+void Context::Pop(Source* source)
+{
+	for(int i = 0 ; i < m_ImportSourceIdx.size() ; i++)
+	{
+		if(m_ImportSourceIdx[i] == source)
+		{
+			m_ImportSourceIdx.erase(m_ImportSourceIdx.begin() + i);
+			break;
+		}
+	}
+}
+```
+####Sources Play, Stop
+```c++
+void Context::Play()
+{
+	ALuint source[MAXNUM];
+	convertVecToArr(source);
+	alSourcePlayv(m_ImportSourceIdx.size(), source);
+	ALenum ret = alGetError();
+	if (ret != AL_NO_ERROR)
+	{
+		dlog_print(DLOG_FATAL, "ALContext", "alSourcePlayv error:%d", ret);
+	}
+}
+```
+```c++
+void Context::Stop()
+{
+	ALuint source[MAXNUM];
+	convertVecToArr(source);
+	alSourceStopv(m_ImportSourceIdx.size(), source);
+	ALenum ret = alGetError();
+	if (ret != AL_NO_ERROR)
+	{
+		dlog_print(DLOG_FATAL, "ALContext", "alSourceStopv error:%d", ret);
+	}
+}
+```
