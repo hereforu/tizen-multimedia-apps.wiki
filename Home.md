@@ -27,10 +27,12 @@ App 구조는 MVC(Model, View, Controller) 구조이다.
     * Buffer
       * PCM sampled data(wav 파일 내용) 그 자체
     * Source
-      * 3차원 공간에서 위치를 가질 수 있는 음원에 해당, 재생 단위
+      * 3차원 공간에서 위치를 가질 수 있는 음원에 해당
+      * 재생 단위
+      * Buffer와 연결되는 대상
     * Listener
       * 오직 하나의 listener만이 생성 가능함
-      * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐
+      * Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐
 
 ####3. OpenAL 특징
   1. 최소 한 개 이상의 Device가 필요
@@ -59,8 +61,8 @@ OpenAL에 대한 자세한 내용은 아래 참고
 ###소스코드
 > ``<audiomanagermodel.*>``, ``<buffer.*>``, ``<source.*>``, ``<context.*>``를 다룬다.
 
-####open device and create context
-Context 클래스에서 device와 context를 생성한다.
+####OpenAL 초기화
+Context 클래스에서 device와 context를 생성하여 OpenAL을 초기화한다.
 ```c++
 Context::Context()
 {
@@ -88,8 +90,8 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 | Function | Description |
 |------|-------------|
 | removeAllSources() | 이전에 생성된 Source를 제거한다. | 
-| createSources() | 다시 Source를 생성한다. |
-| Context::ResetSource() | Context를 초기화한다. |
+| createSources() | Source를 생성한다. |
+| Context::ResetSource() | Context를 reset한다. |
 
 ####Buffer, Source Create
 ```c++
@@ -118,9 +120,9 @@ bool Buffer::GenerateBuffer(std::string waveFilePath)
 ```
 | Function | Description |
 |------|-------------|
-| parseWave() | 순차적으로 오디오 파일을 읽어 오디오 data만 추출한다. | 
+| parseWave() | 순차적으로 오디오 파일을 읽어, 오디오 data만 추출한다. | 
 | alGenBuffers() | OpenAL API, OpenAL buffer ID를 요청한다. |
-| alBufferData() | OpenAL API, OpenAL buffer와 오디오 data를 연결한다. |
+| alBufferData() | OpenAL API, OpenAL buffer와 추출한 오디오 data를 연결한다. |
 ```c++
 void Source::GenerateSource(ALuint buffer)
 {
@@ -158,6 +160,7 @@ void Source::GenerateSource(ALuint buffer)
 > | AL_POSITION | source의 위치를 설정 |
 > | AL_LOOPING | source의 반복재생 여부 |
 > | AL_BUFFER | source와 buffer를 연결 |
+>  ! AL_MAX_DISTANCE에대한 주의사항 추가
 
 OpenAL alSource*() 함수에 에대한 자세한 내용은 [openal-1.1-specification](https://www.openal.org/documentation/openal-1.1-specification.pdf) p31 참고
 
