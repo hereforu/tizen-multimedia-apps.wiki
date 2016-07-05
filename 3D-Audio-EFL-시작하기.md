@@ -80,8 +80,8 @@ void AudioRoom::Create(Evas_Object* box)
 ### 3D Audio Manager 어플리케이션 기본 화면
 ![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
 
-Room 객체 위에 좌표를 갖는 Listener 객체가 있다.  
-그리고 하단에 버튼이 존재한다.
+>Room 객체 위에 Listener 객체가 있다.  
+화면 하단에 ```defaultBtns``` 이 있다.
 
 ```c++
 typedef struct _BTPackParam
@@ -107,7 +107,7 @@ typedef struct _BTPackParam
 }BTPackParam;
 ```
 
-* BTPackParam : 선택된 소스에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
+* ```BTPackParam``` : 선택된 소스에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
 
 ```c++
 void MainView::add_defaultbtns()
