@@ -217,7 +217,7 @@ void Context::Stop()
 | alSourceStopv() | OpenAL API, OpenAL context에 포함된 모든 source들의 재생을 중지한다. | 
 
 ## <a name="head7"></a>빌드 및 실행
-> [tizen-multimedia-apps/audiomanager/](https://github.com/hereforu/tizen-multimedia-apps/tree/master/audiomanager)
+> [tizen-multimedia-apps/audiomanager/](https://github.com/hereforu/tizen-multimedia-apps/tree/master/audiomanager)  
 1. tizen-multimedia-apps/audiomanager/ 를 다운로드
 1. tizen project를 생성
 1. 다운받은 코드를 import
