@@ -32,11 +32,11 @@ Tizen Native App을 만들기 위해
       * 한 Source가 3차원 공간에서 Listener에게 어떻게 들릴 지는 Listener가 Source의 어느 방향/어느 위치에 있느냐에 따라 달라짐
 
 #####3. OpenAL 초기화
-  1. 최소 한 개 이상의 device가 필요
-  2. 한 device는 최소 한 개 이상의 context를 생성
-  3. 한 context는 최소한 한 개 이상의 Source와 한 개의 listener를 생성
+  1. 최소 한 개 이상의 Device가 필요
+  2. 한 Device는 최소 한 개 이상의 Context를 생성
+  3. 한 Context는 최소한 한 개 이상의 Source와 한 개의 Listener를 생성
   4. 한 소스에는 최소 한 개 이상의 버퍼가 연결됨
-  5. Buffer는 context에 속하지 않으며, 모든 context들에 의해 공유될 수 있다
+  5. Buffer는 Context에 속하지 않으며, 모든 Context들에 의해 공유됨
 
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
 
