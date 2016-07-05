@@ -16,6 +16,7 @@ Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen S
 
 ## <a name="head1"></a>C++ 을 사용하여 기본 App 구조 만들기
 Tizen Native App을 만들기 위해 
+App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ## <a name="head3"></a>3D Audio Manager 기능 설계
 
@@ -42,8 +43,9 @@ Tizen Native App을 만들기 위해
 
 OpenAL에 대한 자세한 내용은 아래 참고
 
-*[OpenAL Programmer's Guide](https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf)
-*[OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
+[OpenAL Programmer's Guide](https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf)
+
+[OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
 
 
 ## <a name="head5"></a>3D Audio Manager Model 구현
@@ -54,9 +56,9 @@ OpenAL에 대한 자세한 내용은 아래 참고
 1. Buffer를 생성하고, Source를 생성해서 서로 연결한다.
 1. Context 영역을 관리한다.
 
-``<audiomanagermodel.h>``와 ``<audiomanagermodel.cpp>``를 중심으로 ``<buffer.*>, <context.*>, <source.*>``로 이루어져 있다.
-
 ###소스코드
+> ``<audiomanagermodel.*>``, ``<buffer.*>``, ``<source.*>``, ``<context.*>``를 다룬다.
+
 ####open device and create context
 Context 클래스에서 device와 context를 생성한다.
 ```c++
