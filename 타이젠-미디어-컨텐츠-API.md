@@ -1,7 +1,6 @@
 # **타이젠 미디어 컨텐츠 API 시작하기**
 
-글쓴이: 이승빈(mercileesb@sogang.ac.kr)
-
+글쓴이: 이승빈(mercileesb@sogang.ac.kr)  
 이 문서는 [타이젠 공식 페이지](https://developer.tizen.org/) 내용을 바탕으로 만들어졌습니다.
 
 ***
@@ -17,10 +16,11 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 
 :exclamation: Database로부터 정보를 얻기 위해선 우선 연결되어있어야 한다. 연결이 더 이상 필요하지 않을 때, 연결 해제한다.
 
-
+주로 사용되는 콘텐츠 모듈은 다음과 같다
 - Media content : DB 연결 및 해제, 업데이트 알림 콜백 함수 제공
 - Media information : 미디어 컨텐츠에 대한 세부 정보 제공
 - Filter : 특정한 미디어 컨텐츠를 찾기 위해 필터 생성 및 제거
+
 
 
 >자세한 설명은 [타이젠 API Reference](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CONTENT__MODULE.html)에서 다룬다.
