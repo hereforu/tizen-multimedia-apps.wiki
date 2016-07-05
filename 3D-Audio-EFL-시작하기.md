@@ -122,7 +122,7 @@ typedef struct _BTPackParam
 }BTPackParam;
 ```
 
-* ```BTPackParam``` : 선택된 소스에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
+* ```BTPackParam``` : 선택된 객체에 대한 파일 명, 아이콘 주소, 콜백 함수를 갖고 있는 구조체이다.
 
 ```c++
 void MainView::add_defaultbtns()
@@ -200,7 +200,7 @@ void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
 }
 ```
   
-* ```sourcebtn_params``` : 소스 버튼에 대한 정보를 담고 있는 벡터 구조체
+* ```sourcebtn_params``` : 소스 버튼에 대한 정보를 담고 있는 벡터 구조체이다
 * ```AddPacksHorizontally()``` : 선택한 소스들을 보여준다
 
 ```c++
