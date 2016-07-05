@@ -3,14 +3,16 @@
 글쓴이: 이승빈(mercileesb@sogang.ac.kr)  
 이 문서는 [타이젠 공식 페이지](https://developer.tizen.org/) 내용을 바탕으로 만들어졌습니다.
 
-참고문헌 :   
-[Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)  
-[EFL API References](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__EFL__Group.html)
 
 ***
 
 ## EFL (Enlightenment Foundation Libraries)
 타이젠 네이티브 API는 EFL을 메인으로 구성되어 있으며, EFL은 여러 가지 라이브러리가 합쳐진 모음이다.  
+
+자세한 설명은 참조 문헌을 살펴본다.  
+* [Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)  
+* [EFL API References](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__EFL__Group.html)  
+
 ![](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.tutorials/html/images/efl_libraries.png)
 
 상위 라이브러리는 하위 라이브러리를 참조한다. 예를 들어서, Elementary는 하위의 모든 라이브러리들에 의존하고 있으며
@@ -158,6 +160,48 @@ void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
 }
 ```
 * ```sourcebtn_params``` : 소스 버튼에 대한 정보를 담고 있는 벡터 구조체
+> ```c++
+void ButtonPack::AddPacksHorizontally(std::vector<BTPackParam>& params)
+{
+	BTPack pack;
+
+	pack.box = elm_box_add(m_parent);
+	elm_box_horizontal_set(pack.box, EINA_TRUE);
+	elm_box_homogeneous_set(pack.box, EINA_TRUE);
+	evas_object_size_hint_weight_set(pack.box, 0.0, 0.0);
+	evas_object_size_hint_align_set(pack.box,  EVAS_HINT_FILL, EVAS_HINT_FILL);
+	evas_object_show(pack.box);
+	elm_box_pack_end(m_parent, pack.box);
+
+	unsigned int num_btns = params.size();
+	for(unsigned int i = 0; i < num_btns; ++i)
+	{
+		Evas_Object* btn = elm_button_add(m_parent);
+		if(params[i].image_path.empty()==false)
+		{
+			std::string resource_path = app_get_resource_path();
+			resource_path += params[i].image_path;
+			Evas_Object *ic;
+			ic = elm_icon_add(btn);
+			elm_image_file_set(ic, resource_path.c_str(), NULL);
+			elm_object_part_content_set(btn, "icon", ic);
+			elm_object_style_set(btn,"circle");
+		}
+		if(params[i].text.empty()==false)
+		{
+			elm_object_text_set(btn, params[i].text.c_str());
+		}
+		evas_object_size_hint_weight_set(btn, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
+		evas_object_size_hint_align_set(btn, EVAS_HINT_FILL, EVAS_HINT_FILL);
+		evas_object_smart_callback_add(btn, "clicked", params[i].cbfunc, params[i].data);
+		evas_object_show(btn);
+		elm_box_pack_end(pack.box,btn);
+		pack.btns.push_back(btn);
+	}
+
+	m_btpacks.push_back(pack);
+}
+```
 
 ```c++
 void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
