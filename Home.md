@@ -40,11 +40,10 @@ Tizen Native App을 만들기 위해
 
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
 
-자세한 내용은 아래 참고
+OpenAL에 대한 자세한 내용은 아래 참고
 
-[OpenAL Programmer's Guide](https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf)
-
-[OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
+*[OpenAL Programmer's Guide](https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf)
+*[OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
 
 
 ## <a name="head5"></a>3D Audio Manager Model 구현
