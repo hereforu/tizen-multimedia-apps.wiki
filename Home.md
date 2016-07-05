@@ -117,9 +117,9 @@ bool Buffer::GenerateBuffer(std::string waveFilePath)
 ```
 | Function | Description |
 |------|-------------|
-| alcOpenDevice() | OpenAL API, open default device | 
-| alcCreateContext() | OpenAL API, create context |
-| alcMakeContextCurrent() | OpenAL API, set active context |
+| parseWave() | 순차적으로 오디오 파일을 읽어 오디오 data만 추출한다. | 
+| alGenBuffers() | OpenAL API, OpenAL buffer ID를 요청한다. |
+| alBufferData() | OpenAL API, OpenAL buffer와 오디오 data를 연결한다. |
 ```c++
 void Source::GenerateSource(ALuint buffer)
 {
@@ -147,20 +147,21 @@ void Source::GenerateSource(ALuint buffer)
 ```
 | Function | Description |
 |------|-------------|
-| alGenSources() | OpenAL API, open default device | 
-| alSource3f() | OpenAL API, create context |
-| alcMakeContextCurrent() | OpenAL API, set active context |
+| alGenSources() | OpenAL API, OpenAL source ID를 요청한다. | 
+| alSource*() | OpenAL API, OpenAL source 속성을 설정한다. |
 
-| OpenAL Parameter | Description |
-|------|-------------|
-| AL_GAIN | open default device | 
-| AL_MAX_DISTANCE | create context |
-| AL_POSITION | set active context |
-| AL_LOOPING | set active context |
-| AL_BUFFER | set active context |
+> | OpenAL Parameter | Description |
+> |------|-------------|
+> | AL_GAIN | source의 소리를 설정 | 
+> | AL_MAX_DISTANCE | source와 Listener의 최대거리 설정 |
+> | AL_POSITION | source의 위치를 설정 |
+> | AL_LOOPING | source의 반복재생 여부 |
+> | AL_BUFFER | source와 buffer를 연결 |
+
+OpenAL alSource*() 함수에 에대한 자세한 내용은 [openal-1.1-specification](https://www.openal.org/documentation/openal-1.1-specification.pdf) p31 참고
 
 ####Context push, pop
-생성된 Source를 Context에 포함시켜 그룹화 시킨다.
+생성된 Source를 Context에 포함시켜 3D 사운드 효과를 낸다.
 ```c++
 void Context::Push(Source* source)
 {
@@ -194,6 +195,9 @@ void Context::Play()
 	}
 }
 ```
+| Function | Description |
+|------|-------------|
+| alSourcePlayv() | OpenAL API, OpenAL context에 포함된 모든 source들을 재생한다. |
 ```c++
 void Context::Stop()
 {
@@ -207,6 +211,9 @@ void Context::Stop()
 	}
 }
 ```
+| Function | Description |
+|------|-------------|
+| alSourceStopv() | OpenAL API, OpenAL context에 포함된 모든 source들의 재생을 중지한다. | 
 
 ## <a name="head7"></a>빌드 및 실행
 > tizen-multimedia-apps/audiomanager/
