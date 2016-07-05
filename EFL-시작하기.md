@@ -22,3 +22,7 @@ Ecore같은 경우 Evas, Eet, Eina를 참조한다
 
 ## AudioRoom
 
+3D Audio Manager 어플리케이션의 기본 화면은 다음과 같다
+![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
+
+
