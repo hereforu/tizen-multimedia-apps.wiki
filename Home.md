@@ -6,6 +6,7 @@
 1. [3D Audio Manager 기능 설계](#head2)
 1. [OpenAL 이란?](#head3)
 1. [3D Audio Manager Model 구현](#head4)
+1. [3D Audio EFL 설계](https://github.com/hereforu/tizen-multimedia-apps/wiki/EFL-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
 1. View 구현
 1. 빌드 및 실행
 
