@@ -15,7 +15,7 @@ Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen S
 * 참고 : [Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)
 
 ## <a name="head1"></a>C++ 을 사용하여 기본 App 구조 만들기
-Tizen Native App을 만들기 위해 
+Tizen Native App을 만들기 위해  
 App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ## <a name="head3"></a>3D Audio Manager 기능 설계
@@ -459,11 +459,11 @@ void Source::GenerateSource(ALuint buffer)
 > | OpenAL Parameter | Description |
 > |------|-------------|
 > | AL_GAIN | source의 소리를 설정 | 
-> | AL_MAX_DISTANCE | source와 Listener의 최대거리 설정 |
+> | AL_MAX_DISTANCE | source와 listener의 최대거리를 설정 |
 > | AL_POSITION | source의 위치를 설정 |
 > | AL_LOOPING | source의 반복재생 여부 |
 > | AL_BUFFER | source와 buffer를 연결 |
->  ! AL_MAX_DISTANCE에대한 주의사항 추가
+:exclamation: AL_MAX_DISTANCE parameter를 이용하여, source와 listener의 최대거리를 설정한다. 설정된 거리를 기준으로 source와 listener의 거리를 정규화하여 3D sound 효과를 낼수있다.
 
 OpenAL alSource*() 함수에 에대한 자세한 내용은 [openal-1.1-specification](https://www.openal.org/documentation/openal-1.1-specification.pdf) p31 참고
 
@@ -789,7 +789,7 @@ void MainView::locateobjects()
 ## <a name="head7"></a>빌드 및 실행
 > [tizen-multimedia-apps/audiomanager/](https://github.com/hereforu/tizen-multimedia-apps/tree/master/audiomanager)
 
-1. tizen-multimedia-apps/audiomanager/ 를 다운로드
+1. tizen-multimedia-apps/audiomanager/ 폴더 다운로드
 1. tizen project를 생성
-1. 다운받은 코드를 import
+1. 다운받은 폴더를 import
 1. APP 실행
