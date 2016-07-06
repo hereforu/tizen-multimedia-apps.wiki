@@ -6,7 +6,7 @@
 1. [미디어 컨텐츠 API 시작하기](#mediacontent)
 1. [OpenAL 이란?](#head4)
 1. [3D Audio Manager Model 구현](#head5)
-1. [3D Audio Manager EFL 설계](#EFL)
+1. [3D Audio Manager EFL](#EFL)
 1. [빌드 및 실행](#head7)
 
 
@@ -522,7 +522,7 @@ void Context::Stop()
 |------|-------------|
 | alSourceStopv() | OpenAL API, OpenAL context에 포함된 모든 source들의 재생을 중지한다. | 
 
-## <a name="EFL"></a>3D Audio EFL 설계
+## <a name="EFL"></a>3D Audio Manager EFL
 
 ***
 
