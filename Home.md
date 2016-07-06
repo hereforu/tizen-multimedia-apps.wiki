@@ -380,6 +380,7 @@ Context::Context()
 | alcOpenDevice() | OpenAL API, open default device | 
 | alcCreateContext() | OpenAL API, create context |
 | alcMakeContextCurrent() | OpenAL API, set active context |
+#설명
 
 ####Source Update
 ```c++
