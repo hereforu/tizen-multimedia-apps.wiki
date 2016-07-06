@@ -46,7 +46,7 @@
 | Interfaces | Description |
 | ---------- | ----------- |
 | _ExifManagerObject_ | Tizen 플랫폼 위에서 나타나는 인터페이스.<br>exif객체를 이용하여 JPEG파일에 있는 Exif data 접근 가능|
-| _ExifManager_ | _ExifInformation_ 객체를 검색하고, Exif data를 JPEG 파일에 저장<br>* ```getExifInfo``` : _ExifInformation_ 객체를 가져와서 수정 가능<br>* ```saveExifInfo``` : Exif data를 저장<br>* ```getThumbnail``` : JPEG파일의 Thumbnail을 가져옴 |
+| _ExifManager_ | _ExifInformation_ 객체를 검색하고, Exif data를 JPEG 파일에 저장<br> ```getExifInfo``` : _ExifInformation_ 객체를 가져와서 수정 가능<br> ```saveExifInfo``` : Exif data를 저장<br> ```getThumbnail``` : JPEG파일의 Thumbnail을 가져옴 |
 | _ExifInit_ | _ExifInformation_ 속성에 대한 상세한 정보가 담긴 Dictionary |
 | _ExifInformation_ | Exif tag에 대한 정보 |
 | _ExifInformationSuccessCallback_ | _ExifInformation_에 대한 접근이 성공했음을 알림<br>```Exif.getExifInfo()```에서 사용 |
