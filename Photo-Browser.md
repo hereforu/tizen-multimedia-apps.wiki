@@ -42,7 +42,14 @@
 
 ## <a name="model"></a> Photo Browser Model 구현
 ## <a name="EFL"></a> Photo Browser EFL
+
+
 ## <a name="build"></a> 빌드 및 실행
 
+> [tizen-multimedia-apps/phtobrowser](https://github.com/hereforu/tizen-multimedia-apps/tree/master/photobrowser)
 
+1. git을 이용하여 tizen-multimedia-apps/phtobrowser 다운로드  
+1. tizen sdk에서 tizen project 생성  
+1. 다운로드한 폴더를 import :exclamation: ```.project``` 파일이 없어서 import가 되지 않는다면 기본 템플릿을 생성 후 소스코드 추가  
+1. App 실행  
 
