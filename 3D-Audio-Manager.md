@@ -380,7 +380,6 @@ Context::Context()
 | alcOpenDevice() | OpenAL API, open default device | 
 | alcCreateContext() | OpenAL API, create context |
 | alcMakeContextCurrent() | OpenAL API, set active context |
-#설명
 
 ####Source Update
 ```c++
@@ -397,6 +396,9 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 | createSources() | Source를 생성한다. |
 | Context::ResetSource() | Context를 reset한다. |
 
+:information_source: 코드 설명  
+
+
 ####Buffer, Source Create
 ```c++
 bool Buffer::GenerateBuffer(std::string waveFilePath)
@@ -410,7 +412,6 @@ bool Buffer::GenerateBuffer(std::string waveFilePath)
 	}
 	ALuint buffer;
 	alGenBuffers(1, &buffer);
-	dlog_print(DLOG_DEBUG, "ALContext", "alGenBuffers id:%u", buffer);
 	ALenum ret = alGetError();
 	if (ret != AL_NO_ERROR)
 	{
@@ -432,7 +433,6 @@ void Source::GenerateSource(ALuint buffer)
 {
 	ALuint source;
 	alGenSources(1, &source);
-	dlog_print(DLOG_DEBUG, "ALContext", "alGenSources id:%u, buffer:%u", source, buffer);
 	ALenum ret = alGetError();
 	if (ret != AL_NO_ERROR)
 	{
