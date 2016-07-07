@@ -397,7 +397,10 @@ void AudioManagerModel::UpdateSource(const std::vector<unsigned int>& selectedso
 | Context::ResetSource() | Context를 reset한다. |
 
 :information_source: 코드 설명  
-
+`selectedsourceindex : 사용자가 선택한 오디오 인덱스`  
+source의 개수를 갱신 할 때 UpdateSource함수를 호출한다.  
+source의 개수를 갱신 할 때 이전에 생성한 source를 모두 지우고,  
+사용자가 선택한 오디오 인덱스 개수만큼 source를 생성한다.  
 
 ####Buffer, Source Create
 ```c++
@@ -428,6 +431,16 @@ bool Buffer::GenerateBuffer(std::string waveFilePath)
 | parseWave() | 순차적으로 오디오 파일을 읽어, 오디오 data만 추출한다. | 
 | alGenBuffers() | OpenAL API, OpenAL buffer ID를 요청한다. |
 | alBufferData() | OpenAL API, OpenAL buffer와 추출한 오디오 data를 연결한다. |
+
+:information_source: 코드 설명  
+Buffer::parseWave(SUB_FORMAT_INFO* formatInfo, std::string waveFilePath)을 보면,  
+fopen()  
+readRiffHeader()  
+readWaveFormat()  
+readWaveDataInfo()  
+readWaveData()  
+fclose()  
+순으로 함수가 호출되는데, 먼저 파일을 열고 오디오 wave file구조에 따라 순차적으로 파일을 읽어 최종적으로 wave data만 추출한다.
 ```c++
 void Source::GenerateSource(ALuint buffer)
 {
@@ -522,6 +535,8 @@ void Context::Stop()
 | Function | Description |
 |------|-------------|
 | alSourceStopv() | OpenAL API, OpenAL context에 포함된 모든 source들의 재생을 중지한다. | 
+
+:exclamation: Context::Play(), Context::Stop()에서 context에 포함된 모든 source들을 play하거나 stop하기 전에 Context::convertVecToArr(ALuint* arr) 함수를 호출한다. 이는 OpenAL API parameter형식을 맞춰주기 위해서 이다.
 
 ## <a name="EFL"></a>3D Audio Manager EFL
 
