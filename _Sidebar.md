@@ -9,12 +9,12 @@
 1. [빌드 및 실행](#1_build)  
 
 #[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
-1. [개발 환경 구축](#2_basic)
-1. [미디어 컨텐츠 API 시작하기(2)](#2_mediacontent)
-1. [Exif 이란?](#2_exif)
-1. [Model 구현](#2_model)
-1. [Photo Browser UI(EFL)](#2_efl)
-1. [빌드 및 실행](#2_build)
+1. [개발 환경 구축](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_systems)
+1. [미디어 컨텐츠 API 시작하기(2)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_mediacontent)
+1. [Exif 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_exif)
+1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_model)
+1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_efl)
+1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#2_build)
 
 #Transcoder  
 1. [개발 환경 구축](#systems)
