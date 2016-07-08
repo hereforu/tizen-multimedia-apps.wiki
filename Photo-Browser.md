@@ -16,18 +16,6 @@
 
 ### EXIF 기반 Photo Browser
 
-#### 사진 선택 및 재생
-
-| 항목 | 사진 선택 및 재생 |
-| ---- | ---------------- |
-| Pre Condition | App이 실행되어 사진이 나열되어 있는 상태 |
-| Main Scenario | 1. 사용자는 사진 선택 option을 선택하거나 특정 사진을 2초 이상 touch 하여 사진 선택 모드로 진입한다.</br> 2. App은 모든 사진의 오른쪽 상단에 check box를 표시한다.</br> 3. 사용자는 check box를 touch 하여 1개 이상의 사진을 선택하거나 선택 해제할 수 있다.</br> 4. 사용자는 선택 모드 option 을 해제하거나 return key를 눌러 선택 모드를 빠져나온다. |
-| Alternative<br>Scenario | A.1	사진 선택 모드가 아니고 특정 사진을 2초 이상 touch 하지 않는 경우, tap한 사진부터 정렬된 순서대로 재생을 시작한다.<br>&nbsp;&nbsp;&nbsp; A.1.1 재생이 끝나거나 return key 를 누르면 브라우징 화면으로 복귀한다.<br>A.3 Context menu 를 띄어 선택 재생을 시작할 수 있다.<br>&nbsp;&nbsp;&nbsp;A.3.1 재생이 끝나거나 return key 를 누르면 브라우징 화면으로 복귀한다. |
-| Exception<br>Scenario | 특정 사진의 재생에 실패하는 경우 해당 사진은 건너 뛰고 다음 사진 재생으로 넘어간다. |
-| Post Condition | 사진의 오른쪽 상단에 check box가 표시되어 사진이 선택되고 해제됨을 알 수 있다. |
-| Constraints | N/A |
-| 평가 방법 | Check box를 통해서 사진을 선택해보고 선택한 사진이 모두 재생되는지 확인한다. |
-
 ## <a name="mediacontent"></a> 미디어 컨텐츠 API 시작하기
 ## <a name="exif"></a> Exif 란?
 
