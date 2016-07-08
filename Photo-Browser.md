@@ -19,10 +19,10 @@ App 구조는 MVC(Model, View, Controller) 구조이다.
 
 > 타이젠 미디어 컨텐츠에 대한 내용은 [3D Audio Manager : 미디어 컨텐츠](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#mediacontent)를 참고한다.
 
-* [Tizen Media Information](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__INFO__MODULE.html)    
-* [Tizen Image Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__IMAGE__MODULE.html)  
-* [Tizen Video Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__VIDEO__META__MODULE.html)  
-* [Tizen Audio Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__AUDIO__META__MODULE.html)
+* [Tizen Reference : Media Information](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__INFO__MODULE.html)    
+* [Tizen Reference : Image Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__IMAGE__MODULE.html)  
+* [Tizen Reference : Video Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__VIDEO__META__MODULE.html)  
+* [Tizen Reference : Audio Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__AUDIO__META__MODULE.html)
 
 #### Metadata 가져오기  
 
