@@ -16,10 +16,10 @@
 1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#efl)
 1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#build)
 
-#Transcoder  
-1. [개발 환경 구축](#systems)
-1. [Transcoder 기능 설계](#function)
-1. [Transcoder 이란?](#transcoder)
-1. [Transcoder Model 구현](#model)
-1. [Transcoder EFL](#EFL)
-1. [빌드 및 실행](#build)  
+#[Transcoder](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder)  
+1. [개발 환경 구축](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#systems)
+1. [미디어 컨텐츠 API 시작하기(Video)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#mediacontent)
+1. [Transcoder 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#transcoder)
+1. [Transcoder Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#model)
+1. [Transcoder EFL](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#efl)
+1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#build)  
