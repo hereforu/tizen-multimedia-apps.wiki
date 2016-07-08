@@ -8,6 +8,7 @@
 1. [Model 구현](#model)
 1. [Photo Browser EFL 설계](#EFL)
 1. [빌드 및 실행](#build)  
+
 #Photo Browser  
 1. [개발 환경 구축](#systems)
 1. [Photo Browser 기능 설계](#function)
@@ -16,6 +17,7 @@
 1. [Photo Browser Model 구현](#model)
 1. [Photo Browser EFL](#EFL)
 1. [빌드 및 실행](#build)  
+
 #Transcoder  
 1. [개발 환경 구축](#systems)
 1. [Transcoder 기능 설계](#function)
