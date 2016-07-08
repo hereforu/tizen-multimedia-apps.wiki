@@ -1,26 +1,25 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 1. 3D Audio Manager**
 
-1. [개발 환경 구축](#head0)
-1. [C++ 을 사용하여 기본 App 구조 만들기](#head1)
-1. [3D Audio Manager 기능 설계](#head3)
-1. [미디어 컨텐츠 API 시작하기](#mediacontent)
-1. [OpenAL 이란?](#head4)
-1. [3D Audio Manager Model 구현](#head5)
-1. [3D Audio Manager EFL](#EFL)
-1. [빌드 및 실행](#head7)
+1. [개발 환경 구축](#1_basic)
+1. [C++ 을 사용하여 기본 App 구조 만들기](#1_structure)
+1. [Photo Browser 기능 설계](#1_function)
+1. [미디어 컨텐츠 API 시작하기](#1_mediacontent)
+1. [OpenAL 이란?](#1_openal)
+1. [Model 구현](#1_model)
+1. [3D Audio Manager UI(EFL)](#1_efl)
+1. [빌드 및 실행](#1_build)  
 
 
-## <a name="head0"></a>개발 환경 구축
+
+## <a name="1_basic"></a>개발 환경 구축
 Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen SDK](https://developer.tizen.org/)를 download 받아 설치하여 개발 환경을 구축하는 것이다.  
 * 참고 : [Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)
 
-## <a name="head1"></a>C++ 을 사용하여 기본 App 구조 만들기
+## <a name="1_structure"></a>C++ 을 사용하여 기본 App 구조 만들기
 Tizen Native App을 만들기 위해  
 App 구조는 MVC(Model, View, Controller) 구조이다.
 
-## <a name="head3"></a>3D Audio Manager 기능 설계
-
-## <a name="mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
+## <a name="1_mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
 ### 소개
 
 미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.  
@@ -296,7 +295,7 @@ std::string MediaContent::createcondition(unsigned int mediatype)
 ```
 
 
-## <a name="head4"></a>OpenAL이란?
+## <a name="1_openal"></a>OpenAL이란?
 ####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
 ####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
@@ -326,7 +325,7 @@ OpenAL에 대한 자세한 내용은 아래 참고
 [OpenAL 1.1 Specification and Reference](https://www.openal.org/documentation/openal-1.1-specification.pdf)
 
 
-## <a name="head5"></a>3D Audio Manager Model 구현
+## <a name="1_model"></a>3D Audio Manager Model 구현
 
 ###Model의 역할
 1. Media Content의 함수를 호출하여 기기내의 오디오 파일의 path를 가져온다.
@@ -511,7 +510,7 @@ void Context::Stop()
 
 :exclamation: Context::Play(), Context::Stop()에서 context에 포함된 모든 source들을 play하거나 stop하기 전에 Context::convertVecToArr(ALuint* arr) 함수를 호출한다. 이는 OpenAL API parameter형식을 맞춰주기 위해서 이다.
 
-## <a name="EFL"></a>3D Audio Manager EFL
+## <a name="1_efl"></a>3D Audio Manager EFL
 
 ***
 
@@ -775,7 +774,7 @@ void MainView::locateobjects()
 | PushSource() | 소스를 Room 객체에 추가한다 |
 ***
 
-## <a name="head7"></a>빌드 및 실행
+## <a name="1_build"></a>빌드 및 실행
 > [tizen-multimedia-apps/audiomanager/](https://github.com/hereforu/tizen-multimedia-apps/tree/master/audiomanager)
 
 1. tizen-multimedia-apps/audiomanager/ 폴더 다운로드
