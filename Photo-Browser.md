@@ -8,13 +8,24 @@
 1. [빌드 및 실행](#build)
 
 ## <a name="systems"></a> 개발 환경 구축  
+Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen SDK](https://developer.tizen.org/)를 download 받아 설치하여 개발 환경을 구축하는 것이다.  
+* 참고 : [Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)  
+
+## <a name="structure"></a>C++ 을 사용하여 기본 App 구조 만들기
+Tizen Native App을 만들기 위해  
+App 구조는 MVC(Model, View, Controller) 구조이다.  
 
 ## <a name="mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
 
 > 타이젠 미디어 컨텐츠에 대한 내용은 [3D Audio Manager : 미디어 컨텐츠](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#mediacontent)를 참고한다.
 
+* [Tizen Media Information](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__INFO__MODULE.html)    
+* [Tizen Image Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__IMAGE__MODULE.html)  
+* [Tizen Video Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__VIDEO__META__MODULE.html)  
+* [Tizen Audio Metadata](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__CONTENT__MEDIA__AUDIO__META__MODULE.html)
 
-#### Metadata 가져오기
+#### Metadata 가져오기  
+
 
 ```c++
 bool MediaContent::media_cb(media_info_h media, void *user_data)
