@@ -9,7 +9,107 @@
 
 ## <a name="systems"></a> 개발 환경 구축  
 
-## <a name="mediacontent"></a> 미디어 컨텐츠 API 시작하기
+## <a name="mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
+
+> 타이젠 미디어 컨텐츠에 대한 내용은 [3D Audio Manager : 미디어 컨텐츠](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#mediacontent)를 참고한다.
+
+
+#### Metadata 가져오기
+
+```c++
+bool MediaContent::media_cb(media_info_h media, void *user_data)
+{
+	char* media_display_name = NULL;
+	char* media_file_path = NULL;
+	char* media_thumbnail_file_path = NULL;
+
+	media_info_get_display_name(media, &media_display_name);
+	media_info_get_file_path(media, &media_file_path);
+	media_info_get_thumbnail_path(media, &media_thumbnail_file_path);
+
+	MediaContentItem Item;
+	if(media_display_name)
+	{
+		Item.name = media_display_name;
+		free(media_display_name);
+	}
+	if(media_file_path)
+	{
+		Item.path = media_file_path;
+		free(media_file_path);
+	}
+	if(media_thumbnail_file_path)
+	{
+		Item.thumbnail_path = media_thumbnail_file_path;
+		free(media_thumbnail_file_path);
+	}
+
+	image_meta_h image = NULL;
+	media_info_get_image(media, &image);
+	if(image)
+	{
+		image_meta_get_width(image, &Item.width);
+		image_meta_get_height(image, &Item.height);
+	}
+	video_meta_h video = NULL;
+	media_info_get_video(media, &video);
+	if(video)
+	{
+		video_meta_get_width(video, &Item.width);
+		video_meta_get_height(video, &Item.height);
+		video_meta_get_duration(video, &Item.duration);
+		video_meta_get_bit_rate(video, &Item.video_bitrate);
+	}
+	audio_meta_h audio = NULL;
+	media_info_get_audio(media, &audio);
+	if(audio)
+	{
+		audio_meta_get_channel(audio, &Item.audio_channel);
+		audio_meta_get_bit_rate(audio, &Item.audio_bitrate);
+		audio_meta_get_bitpersample(audio, &Item.audio_sample);
+	}
+	std::vector<MediaContentItem>* itemlist = (std::vector<MediaContentItem>*)user_data;
+	itemlist->push_back(Item);
+
+	return true;
+}
+```
+| Function | Description |
+| -------- | ----------- |
+| media_info_get_display_name() | 컨텐츠의 파일 명을 가져온다 |
+| media_info_get_file_path() | 컨텐츠의 파일 주소를 가져온다 |
+| media_info_get_thunbnail_path() | 컨텐츠의 썸네일 파일 주소를 가져온다 |
+| media_info_get_image() | 주어진 이미지 핸들러에서 이미지 메타데이터 핸들러로 가져온다 |
+| image_meta_get_width() | 이미지의 너비를 가져온다 |
+| image_meta_get_height() | 이미지의 높이를 가져온다 |
+| media_info_get_video() | 주어진 동영상 핸들러에서 동영상 메타데이터 핸들러로 가져온다 |
+| video_meta_get_width() | 동영상의 너비를 가져온다 |
+| video_meta_get_height() | 동영상의 높이를 가져온다 |
+| video_meta_get_duration() | 동영상의 길이를 가져온다 |
+| video_meta_get_bit_rate() | 동영상의 비트 전송률을 가져온다 |
+| media_info_get_audio() | 주어진 오디오 핸들러에서 오디오 메타데이터 핸들러로 가져온다 |
+| audio_meta_get_channel() | 오디오의 채널을 가져온다 |
+| audio_meta_get_bit_rate() | 오디오의 비트 전송률을 가져온다 |
+| audio_meta_get_bitpersample() | 오디오의 샘플 당 비트를 가져온다 |
+
+
+* ```media_info_h media``` : : itemlist에 있는 컨텐츠 handler
+* ```MediaContentItem Item``` : 미디어 컨텐츠의 파일 명과 주소를 저장할 구조체  
+
+### 소개
+
+미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.  
+Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.  
+
+우리가 작성한 [Tizen Multimedia Native App](https://github.com/hereforu/tizen-multimedia-apps)에서 기본적으로 사용된다.
+
+![](https://developer.tizen.org/sites/default/files/dev_guide/org.tizen.guides/images/content.png)
+
+:exclamation: Database로부터 정보를 얻기 위해선 우선 연결되어있어야 한다. 연결이 더 이상 필요하지 않을 때, 연결 해제한다.
+
+
+
+
 ## <a name="exif"></a> Exif 란?
 
 * 자세한 내용은 [LibExif Library References](http://libexif.sourceforge.net/) 를 참고한다.
