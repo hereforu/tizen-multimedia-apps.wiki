@@ -103,23 +103,8 @@ bool MediaContent::media_cb(media_info_h media, void *user_data)
 | audio_meta_get_bit_rate() | 오디오의 비트 전송률을 가져온다 |
 | audio_meta_get_bitpersample() | 오디오의 샘플 당 비트를 가져온다 |
 
-
 * ```media_info_h media``` : : itemlist에 있는 컨텐츠 handler
 * ```MediaContentItem Item``` : 미디어 컨텐츠의 파일 명과 주소를 저장할 구조체  
-
-### 소개
-
-미디어 컨텐츠 API(Media Content API)는 타이젠 컨텐츠 서비스를 위한 기능들을 제공한다.  
-Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 정보들을 Content Database에서 관리하고, Database를 다루는 기능들을 제공한다.  
-
-우리가 작성한 [Tizen Multimedia Native App](https://github.com/hereforu/tizen-multimedia-apps)에서 기본적으로 사용된다.
-
-![](https://developer.tizen.org/sites/default/files/dev_guide/org.tizen.guides/images/content.png)
-
-:exclamation: Database로부터 정보를 얻기 위해선 우선 연결되어있어야 한다. 연결이 더 이상 필요하지 않을 때, 연결 해제한다.
-
-
-
 
 ## <a name="exif"></a> Exif 란?
 
@@ -157,6 +142,15 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 
 
 ## <a name="model"></a> Photo Browser Model 구현
+
+###Model의 역할
+1. Media Content의 함수를 호출하여 기기내의 미디어 컨텐츠의 path를 가져온다.
+1. 컨텐츠의 path를 View로 전달한다.
+
+###소스코드
+
+
+
 ## <a name="efl"></a> Photo Browser EFL
 
 
