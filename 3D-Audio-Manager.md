@@ -317,7 +317,7 @@ std::string MediaContent::createcondition(unsigned int mediatype)
   4. 한 소스에는 최소 한 개 이상의 버퍼가 연결되어야함
   5. Buffer는 Context에 속하지 않으며, 모든 Context들에 의해 공유됨
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/openal.PNG)
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/openal.PNG)
 
 OpenAL에 대한 자세한 내용은 아래 참고
 
@@ -602,7 +602,7 @@ void AudioRoom::Create(Evas_Object* box)
 ***
 
 #### 3D Audio Manager 어플리케이션 기본 화면
-![](https://cloud.githubusercontent.com/assets/11785361/16574871/6ede12e4-42be-11e6-8108-606364e2fc1d.PNG)
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/main_page.PNG)
 
 >Room 객체 위에 Listener 객체가 있다.  
 화면 하단에 재생, 정지, 추가, 종료 버튼이 있다.
@@ -657,7 +657,7 @@ void MainView::add_defaultbtns()
 
 > 소스는 최대 5개까지 선택 가능하다. 
 
-![](https://cloud.githubusercontent.com/assets/11785361/16577518/bacc17fc-42d0-11e6-8677-c86d90ae33dc.png)  
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/genlist_page.png)  
 
 ```c++
 Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, void *data)
@@ -692,7 +692,7 @@ Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, vo
 추가된 버튼을 눌러주면 Room 안에 들어가게 된다. :arrow_right:  ```void ObjectinRoom::Show()```  
 다시 버튼을 눌러주면 Room 안에서 나오게 된다. :arrow_right: ```void ObjectinRoom::Hide()```  
 
-![](https://cloud.githubusercontent.com/assets/11785361/16577516/ba883992-42d0-11e6-8d81-916f1e91ec2d.png)  
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/selected_source_page.png)  
  
 ```c++
 void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
@@ -742,7 +742,7 @@ void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
 
 > Listener와 Source 객체를 Room 안 에서 자유자재로 움직여 OpenAL 적용을 확인해 볼 수 있다.  
 
-![](https://cloud.githubusercontent.com/assets/11785361/16577517/bab688d8-42d0-11e6-91c5-369a8acdf442.png)  
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/position_page.png)  
 
 ```c++
 void MainView::locateobjects()
