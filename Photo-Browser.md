@@ -1,19 +1,16 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 2. Photo Browser**
 
-1. [개발 환경 구축](#systems)
-1. [Photo Browser 기능 설계](#function)
-1. [미디어 컨텐츠 API 시작하기](#mediacontent)
-1. [Exif 이란?](#exif)
-1. [Photo Browser Model 구현](#model)
-1. [Photo Browser EFL](#EFL)
-1. [빌드 및 실행](#build)
+1. [개발 환경 구축](#2_basic)
+1. [미디어 컨텐츠 API 시작하기](#2_mediacontent)
+1. [Exif 이란?](#2_exif)
+1. [Photo Browser Model 구현](#2_model)
+1. [Photo Browser EFL](#2_efl)
+1. [빌드 및 실행](#2_build)
 
-## <a name="systems"></a> 개발 환경 구축  
+## <a name="2_basic"></a> 개발 환경 구축  
 
-## <a name="function"></a> Photo Browser 기능 설계
-
-## <a name="mediacontent"></a> 미디어 컨텐츠 API 시작하기
-## <a name="exif"></a> Exif 란?
+## <a name="2_mediacontent"></a> 미디어 컨텐츠 API 시작하기
+## <a name="2_exif"></a> Exif 란?
 
 * 자세한 내용은 [LibExif Library References](http://libexif.sourceforge.net/) 를 참고한다.
 
@@ -48,13 +45,13 @@
 | ExifLog | Log 상태 정보 |
 
 
-## <a name="model"></a> Photo Browser Model 구현
-## <a name="EFL"></a> Photo Browser EFL
+## <a name="2_model"></a> Photo Browser Model 구현
+## <a name="2_efl"></a> Photo Browser EFL
 
 
 
 
-## <a name="build"></a> 빌드 및 실행
+## <a name="2_build"></a> 빌드 및 실행
 
 > [tizen-multimedia-apps/phtobrowser](https://github.com/hereforu/tizen-multimedia-apps/tree/master/photobrowser)
 
