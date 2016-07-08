@@ -153,7 +153,10 @@ bool MediaContent::media_cb(media_info_h media, void *user_data)
 
 ## <a name="efl"></a> Photo Browser EFL
 
-
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-genlist_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-create_exif_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-exif.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-slideshow_page.png)
 
 
 ## <a name="build"></a> 빌드 및 실행
