@@ -20,8 +20,6 @@ App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ## <a name="head3"></a>3D Audio Manager 기능 설계
 
-***
-
 ## <a name="mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
 ### 소개
 
