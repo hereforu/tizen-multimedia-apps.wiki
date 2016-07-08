@@ -12,8 +12,6 @@
 
 ## <a name="function"></a> Photo Browser 기능 설계
 
-***
-
 ### EXIF 기반 Photo Browser
 
 ## <a name="mediacontent"></a> 미디어 컨텐츠 API 시작하기
