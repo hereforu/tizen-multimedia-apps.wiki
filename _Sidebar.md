@@ -9,7 +9,7 @@
 1. [Photo Browser EFL 설계](#EFL)
 1. [빌드 및 실행](#build)  
 
-#Photo Browser  
+#(Photo Browser)[https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser]
 1. [개발 환경 구축](#systems)
 1. [Photo Browser 기능 설계](#function)
 1. [미디어 컨텐츠 API 시작하기](#mediacontent)
