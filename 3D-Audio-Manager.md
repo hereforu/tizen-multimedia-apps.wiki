@@ -317,7 +317,7 @@ std::string MediaContent::createcondition(unsigned int mediatype)
   4. 한 소스에는 최소 한 개 이상의 버퍼가 연결되어야함
   5. Buffer는 Context에 속하지 않으며, 모든 Context들에 의해 공유됨
 
-![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/openal.PNG)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/openal.png)
 
 OpenAL에 대한 자세한 내용은 아래 참고
 
@@ -602,7 +602,7 @@ void AudioRoom::Create(Evas_Object* box)
 ***
 
 #### 3D Audio Manager 어플리케이션 기본 화면
-![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/main_page.PNG)
+![](https://github.com/hereforu/tizen-multimedia-apps/tree/master/Wiki%20Images/main_page.png)
 
 >Room 객체 위에 Listener 객체가 있다.  
 화면 하단에 재생, 정지, 추가, 종료 버튼이 있다.
