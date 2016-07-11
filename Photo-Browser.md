@@ -169,25 +169,43 @@ bool EXIF::Create(const char* imagefilename)
 ```
 | Function | Description |
 | -------- | ----------- |
+| exif_data_new_from_file() | 새로운 __Exifdata__를 할당하여 Exif 정보를 파일로부터 불러옴 |
 
 ```c++
-void EXIF::clear_contents_entries()
+void EXIF::build_contents_entries()
 {
-	for(unsigned int c = 0; c < m_contents.size(); ++c)
-	{
-		for(unsigned int e = 0; e < m_contents[c].entries.size(); ++e)
-		{
-			;
-	//		exif_entry_unref(m_contents[c].entries[e]);
-		}
-		m_contents[c].entries.clear();
-	//	exif_content_unref(m_contents[c].content);
-	}
-	m_contents.clear();
+	exif_data_foreach_content(m_data, foreach_content_cb, (void*)this);
+}
+```
+```c++
+void EXIF::foreach_content(ExifContent* content)
+{
+	m_contents.push_back(ExifC(content));
+	exif_content_foreach_entry(content, foreach_entry_cb, (void*)this);
+
 }
 ```
 | Function | Description |
 | -------- | ----------- |
+| exif_data_foreach_content() | 각각의 IFD에 foreach_content_cb 호출 |
+
+
+```c++
+void EXIF::foreach_content_cb(ExifContent* content, void* data)
+{
+	EXIF* exif = (EXIF*)data;
+	exif->foreach_content(content);
+}
+
+```
+
+```c++
+void EXIF::foreach_entry_cb(ExifEntry* entry, void* data)
+{
+	EXIF* exif = (EXIF*)data;
+	exif->foreach_entry(entry);
+}
+```
 
 ```c++
 void EXIF::build_taglist()
@@ -206,57 +224,7 @@ void EXIF::build_taglist()
 ```
 | Function | Description |
 | -------- | ----------- |
-
-```c++
-void EXIF::build_contents_entries()
-{
-	exif_data_foreach_content(m_data, foreach_content_cb, (void*)this);
-}
-```
-| Function | Description |
-| -------- | ----------- |
-
-```c++
-void EXIF::foreach_content(ExifContent* content)
-{
-	m_contents.push_back(ExifC(content));
-	exif_content_foreach_entry(content, foreach_entry_cb, (void*)this);
-
-}
-```
-| Function | Description |
-| -------- | ----------- |
-
-```c++
-void EXIF::foreach_entry(ExifEntry* entry)
-{
-	m_contents.back().entries.push_back(entry);
-}
-```
-| Function | Description |
-| -------- | ----------- |
-
-```c++
-void EXIF::foreach_content_cb(ExifContent* content, void* data)
-{
-	EXIF* exif = (EXIF*)data;
-	exif->foreach_content(content);
-}
-```
-| Function | Description |
-| -------- | ----------- |
-
-```c++
-void EXIF::foreach_entry_cb(ExifEntry* entry, void* data)
-{
-	EXIF* exif = (EXIF*)data;
-	exif->foreach_entry(entry);
-}
-```
-| Function | Description |
-| -------- | ----------- |
-
-
+| exif_content_get_ifd() | 주어진 컨텐츠를 찾아 IFD를 반환한다 |
 
 
 ## <a name="efl"></a> Photo Browser EFL
