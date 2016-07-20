@@ -177,6 +177,7 @@ void EXIF::build_contents_entries()
 	exif_data_foreach_content(m_data, foreach_content_cb, (void*)this);
 }
 ```
+
 ```c++
 void EXIF::foreach_content(ExifContent* content)
 {
@@ -187,7 +188,8 @@ void EXIF::foreach_content(ExifContent* content)
 ```
 | Function | Description |
 | -------- | ----------- |
-| exif_data_foreach_content() | 각각의 IFD에 foreach_content_cb 호출 |
+| exif_data_foreach_content() | 각각의 IFD에 ```foreach_content_cb``` 호출 |
+| exif_content_foreach_entry() | 각각의 태그에 ```foreach_entry_cb``` 호출 |
 
 
 ```c++
@@ -225,6 +227,8 @@ void EXIF::build_taglist()
 | Function | Description |
 | -------- | ----------- |
 | exif_content_get_ifd() | 주어진 컨텐츠를 찾아 IFD를 반환한다 |
+| exif_tag_get_name_in_ifd() | 주어진 IFD의 태그 이름을 반환한다 |
+
 
 
 ## <a name="efl"></a> Photo Browser EFL
