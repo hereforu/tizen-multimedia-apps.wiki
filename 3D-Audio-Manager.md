@@ -577,18 +577,28 @@ void AudioRoom::Create(Evas_Object* box)
 	m_eventrect = evas_object_rectangle_add(evas_object_evas_get(box));
 	if(m_eventrect == NULL)
 	{
-		throw std::runtime_error("fail to create an audio room");
+		throw std::runtime_error("fail to evas_object_rectangle_add in audio room");
 	}
 	evas_object_size_hint_weight_set(m_eventrect, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
 	evas_object_size_hint_align_set(m_eventrect, EVAS_HINT_FILL, EVAS_HINT_FILL);
 	evas_object_color_set(m_eventrect, 255, 255, 255, 255);
 	evas_object_repeat_events_set(m_eventrect, EINA_TRUE);
 	elm_box_pack_end(box, m_eventrect);
+
+	m_gesturelayer = elm_gesture_layer_add(box);
+	if(m_gesturelayer == NULL)
+	{
+		throw std::runtime_error("fail to elm_gesture_layer_add in audio room");
+	}
+	elm_gesture_layer_attach(m_gesturelayer, m_eventrect);
 	evas_object_show(m_eventrect);
 
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_DOWN, mousedown_cb, this);
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_MOVE, mousemove_cb, this);
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_UP, mouseup_cb, this);
+
+	elm_gesture_layer_cb_set(m_gesturelayer, ELM_GESTURE_N_DOUBLE_TAPS, ELM_GESTURE_STATE_END,
+			dbclick_cb, this);
 
 	//TODO: remove all constants
 	for(int i = 0; i < ROOM_SOURCE_MAX; ++i)
@@ -610,9 +620,13 @@ void AudioRoom::Create(Evas_Object* box)
 | evas_object_color_set() | Evas 객체의 색상을 설정한다 |
 | evas_object_repeat_events_set() | Evas 오브젝트의 반복 상태를 설정한다 |
 | elm_box_pack_end() | m_eventrect 객체를 box 객체에 추가한다 |
+| elm_gesture_layer_add() | 새로운 gesture layer 객체를 생성한다 |
+| elm_gesture_layer_attach() | gesture layer에 Evas 객체를 추가한다 |
 | evas_object_show() | Evas 객체를 화면에 띄운다 |
 | evas_object_event_callback_add() | Evas 객체에서 발생하는 이벤트 콜백 함수를 등록한다 |
+| elm_gesture_layer_cb_set() | gesture 의 상태 변화 알림을 받는 콜백 함수를 등록한다 |
 | Create() | 선택된 소스 객체들을 생성한다 |
+> 참조 : ![Tizen Native API : Gesture layer](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__Elm__Gesture__Layer.html)
 
 
 
