@@ -626,7 +626,8 @@ void AudioRoom::Create(Evas_Object* box)
 | evas_object_event_callback_add() | Evas 객체에서 발생하는 이벤트 콜백 함수를 등록한다 |
 | elm_gesture_layer_cb_set() | gesture 의 상태 변화 알림을 받는 콜백 함수를 등록한다 |
 | Create() | 선택된 소스 객체들을 생성한다 |
-> 참조 : ![Tizen Native API : Gesture layer](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__Elm__Gesture__Layer.html)
+  
+> 참조 : [Tizen Native API : Gesture layer](https://developer.tizen.org/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__Elm__Gesture__Layer.html)
 
 
 
