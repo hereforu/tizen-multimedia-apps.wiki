@@ -188,10 +188,10 @@ filter_h MediaContent::createfilter(const MediaContentParam& param)
 ```
 | Function | Description |
 |------|-------------|
-| media_filter_create() | filter를 생성한다 |
+| media_filter_create() | 필터를 생성한다 |
 | createcondition() | param에 해당되는 조건 String을 생성한다 | 
-| media_filter_set_condition() | 필터에 조건을 설정한다 |
-| media_filter_set_order() | 필터에 정렬 순서를 설정한다 |
+| media_filter_set_condition() | 필터의 조건을 설정한다 |
+| media_filter_set_order() | 필터의 정렬 순서를 설정한다 |
 
 #### Filter 제거하기
 ```c++
