@@ -338,12 +338,30 @@ OpenAL에 대한 자세한 내용은 아래 참고
 ####OpenAL 초기화
 Context 클래스에서 device와 context를 생성하여 OpenAL을 초기화한다.
 ```c++
-Context::Context()
+void Context::Create()
 {
-	const ALCchar * m_defaultDeviceName = alcGetString(NULL, ALC_DEFAULT_DEVICE_SPECIFIER);
-	m_device = alcOpenDevice(m_defaultDeviceName);
-	m_contextID = alcCreateContext(m_device, NULL);
-	alcMakeContextCurrent(m_contextID);
+	const ALCchar* defaultDeviceName = alcGetString(NULL, ALC_DEFAULT_DEVICE_SPECIFIER);
+	if(defaultDeviceName == NULL)
+	{
+		throw std::runtime_error("fail to alcGetString");
+	}
+	m_device = alcOpenDevice(defaultDeviceName);
+	if(m_device == NULL)
+	{
+		throw std::runtime_error("fail to alcOpenDevice");
+	}
+	ALCint attribs[] = {ALC_HRTF_SOFT, ALC_TRUE, 0 };
+	m_context = alcCreateContext(m_device, attribs);
+	if(m_context == NULL)
+	{
+		Destroy();
+		throw std::runtime_error("fail to alcCreateContext");
+	}
+	if(alcMakeContextCurrent(m_context) == ALC_FALSE)
+	{
+		Destroy();
+		throw std::runtime_error("fail to alcMakeContextCurrent");
+	}
 }
 ```
 | Function | Description |
@@ -477,13 +495,13 @@ void Context::Pop(Source* source)
 ```c++
 void Context::Play()
 {
-	ALuint source[MAXNUM];
+	ALuint source[MAXNUM]={0, };
 	convertVecToArr(source);
 	alSourcePlayv(m_ImportSourceIdx.size(), source);
 	ALenum ret = alGetError();
 	if (ret != AL_NO_ERROR)
 	{
-		dlog_print(DLOG_FATAL, "ALContext", "alSourcePlayv error:%d", ret);
+		dlog_print(DLOG_ERROR, "ALContext", "alSourcePlayv error:%d", ret);
 	}
 }
 ```
@@ -492,16 +510,18 @@ void Context::Play()
 | alSourcePlayv() | OpenAL API, OpenAL context에 포함된 모든 source들을 재생한다. |
 ```c++
 void Context::Stop()
+void Context::Stop()
 {
-	ALuint source[MAXNUM];
+	ALuint source[MAXNUM]={0, };
 	convertVecToArr(source);
 	alSourceStopv(m_ImportSourceIdx.size(), source);
 	ALenum ret = alGetError();
 	if (ret != AL_NO_ERROR)
 	{
-		dlog_print(DLOG_FATAL, "ALContext", "alSourceStopv error:%d", ret);
+		dlog_print(DLOG_ERROR, "ALContext", "alSourceStopv error:%d", ret);
 	}
 }
+
 ```
 | Function | Description |
 |------|-------------|
