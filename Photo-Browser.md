@@ -233,6 +233,13 @@ void EXIF::build_taglist()
 
 ## <a name="efl"></a> Photo Browser EFL
 
+
+#### Photo Browser 기본 화면  
+> 기기에 저장된 이미지 파일을 불러 리스트로 만든다.
+
+
+
+
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-genlist_page.png)
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-create_exif_page.png)
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-exif.png)
