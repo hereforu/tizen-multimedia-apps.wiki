@@ -2,10 +2,31 @@
 1. [Model-View 구조로 변경](https://github.com/hereforu/tizen-multimedia-apps/wiki/Multimedia-sample-app-기본-뼈대-만들기#skeleton)
 
 ## <a name="basic_ui"></a>Tizen Native Application Project **Basic UI** template
-![basic ui 생성 화면](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/basic_ui.png)
 Tizen Native Application을 만들기 위해 Tizen IDE에서 Basic UI Template을 선택하면 아래와 같은 기본 코드가 생성된다.
 
 ```{.c++}
+typedef struct appdata {
+	Evas_Object *win;
+	Evas_Object *conform;
+	Evas_Object *label;
+} appdata_s;
+
+static void
+win_delete_request_cb(void *data, Evas_Object *obj, void *event_info)
+{
+	ui_app_exit();
+}
+
+static void
+win_back_cb(void *data, Evas_Object *obj, void *event_info)
+{
+	appdata_s *ad = data;
+	/* Let window go to hide state. */
+	elm_win_lower(ad->win);
+}
+
+...
+
 int main(int argc, char *argv[])
 {
 	appdata_s ad = {0,};
