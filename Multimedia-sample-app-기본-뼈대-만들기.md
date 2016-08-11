@@ -5,7 +5,8 @@
 ![basic ui 생성 화면](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/basic_ui.png)
 Tizen Native Application을 만들기 위해 Tizen IDE에서 Basic UI Template을 선택하면 아래와 같은 기본 코드가 생성된다.
 
-'''int main(int argc, char *argv[])
+'''{.c++}
+int main(int argc, char *argv[])
 {
 	appdata_s ad = {0,};
 	int ret = 0;
@@ -31,6 +32,7 @@ Tizen Native Application을 만들기 위해 Tizen IDE에서 Basic UI Template�
 	}
 
 	return ret;
-}'''
+}
+'''
 
 ## <a name="skeleton"></a>Model-View 구조로 변경
