@@ -108,6 +108,7 @@ int main(int argc, char *argv[])
 ```
 기본 생성 코드는 application이 처리해야 할 system event를 처리하는 부분과 window와 label을 생성하는 부분으로 구성되어 있다.
 여기에 더해 3개의 sample app들을 개발하는데 있어 공통된 부분을 묶어 공통 Code를 먼저 작성해본다. 
+
 공통 Code는 아래 두 조건을 고려하여 설계하였다.
 * 개발 편의성을 위해 C++ 언어 사용
 * 각 App은 복수개의 View(Page)를 가지며, 일관된 방식으로 Navigation 진행  
