@@ -1,7 +1,6 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 1. 3D Audio Manager**
 
 1. [개발 환경 구축](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#systems)
-1. [C++ 을 사용하여 기본 App 구조 만들기](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#structure)
 1. [미디어 컨텐츠 API 시작하기](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#mediacontent)
 1. [OpenAL 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#model)
@@ -13,10 +12,6 @@
 ## <a name="systems"></a>개발 환경 구축
 Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen SDK](https://developer.tizen.org/)를 download 받아 설치하여 개발 환경을 구축하는 것이다.  
 * 참고 : [Tizen Native Applicaiton 개발 가이드](https://developer.tizen.org/sites/default/files/documentation/guide_to_developing_tizen_native_application_ko_1.pdf)
-
-## <a name="structure"></a>C++ 을 사용하여 기본 App 구조 만들기
-Tizen Native App을 만들기 위해  
-App 구조는 MVC(Model, View, Controller) 구조이다.
 
 ## <a name="mediacontent"></a> 타이젠 미디어 컨텐츠 API란?
 ### 소개
