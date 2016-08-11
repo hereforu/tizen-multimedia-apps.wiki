@@ -109,12 +109,13 @@ int main(int argc, char *argv[])
 기본 생성 코드는 application이 처리해야 할 system event를 처리하는 부분과 window와 label을 생성하는 부분으로 구성되어 있다.
 여기에 더해 3개의 sample app들을 개발하는데 있어 공통된 부분을 묶어 공통 Code를 먼저 작성해본다. 
 
-공통 Code는 아래 두 조건을 고려하여 설계하였다.
+공통 Code는 아래 조건들을 고려하여 설계하였다.
+* 기본 생성 코드 변경 최소화
 * 개발 편의성을 위해 C++ 언어 사용
 * 각 App은 복수개의 View(Page)를 가지며, 일관된 방식으로 Navigation 진행  
 
 ## <a name="skeleton"></a>Model-View 구조 생성
 <p align="center">
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure.png" width="650">
 <img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure2.png" width="400">
 </p>
+위 그림과 같이 공통 Code는 간단한 구조를 가지고 있다. 각 Page의 화면 구성을 [View](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/view.h)에서 담당하고 View에서 보여주는 Data는 [Model](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/model.h)을 통해서 관리하고 접근할 수 있도록 한다. [Frame](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/frame.h)은 전체 Window와 View간 navigation을 담당하고, 전체 객체에 대한 관리와 System Event 처리는 [MultimediaApp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/multimediaapp.h)이 담당한다.  
