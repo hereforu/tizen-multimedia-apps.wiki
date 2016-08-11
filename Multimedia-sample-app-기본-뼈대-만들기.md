@@ -113,3 +113,7 @@ int main(int argc, char *argv[])
 * 각 App은 복수개의 View(Page)를 가지며, 일관된 방식으로 Navigation 진행  
 
 ## <a name="skeleton"></a>Model-View 구조 생성
+<p align="center">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure.png" width="650">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure2.png" width="400">
+</p>
