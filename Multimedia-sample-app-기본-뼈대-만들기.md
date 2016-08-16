@@ -17,18 +17,24 @@ typedef struct appdata {
 ```
 System Event 처리 부분
 ```{.c++}
-static void
-win_delete_request_cb(void *data, Evas_Object *obj, void *event_info)
+static bool
+app_create(void *data)
 {
-	ui_app_exit();
+	/* Hook to take necessary actions before main event loop starts
+		Initialize UI resources and application's data
+		If this function returns true, the main loop of application starts
+		If this function returns false, the application is terminated */
+	appdata_s *ad = data;
+
+	create_base_gui(ad);
+
+	return true;
 }
 
 static void
-win_back_cb(void *data, Evas_Object *obj, void *event_info)
+app_control(app_control_h app_control, void *data)
 {
-	appdata_s *ad = data;
-	/* Let window go to hide state. */
-	elm_win_lower(ad->win);
+	/* Handle the launch request. */
 }
 
 ...
