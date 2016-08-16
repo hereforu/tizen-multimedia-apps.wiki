@@ -7,12 +7,24 @@
 1. [빌드 및 실행](#build)  
 
 ## <a name="brief"></a>Application 개요
+Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 선택하면 
+* video codec
+* video resolution
+* audio codec
+
+을 변경하여 새로운 동영상을 만들어 주는 기능을 수행한다. 
+
+개발자는 Transcoder Application을 통해 Tizen 3.0에 새롭게 추가된 Media Demuxer와 Media Muxer 사용법뿐만 아니라, Media Codec, Media Transformer의 활용 예도 확인할 수 있다. 
 
 ## <a name="views"></a>화면 구현
+
 
 ## <a name="model"></a>Transcoder Model 구현
 
 ## <a name="engine"></a>Media Demuxer-Media Codec-Media Muxer 활용
+
+* Demuxer 구현
+
 
 ## <a name="build"></a>빌드 및 실행
 
