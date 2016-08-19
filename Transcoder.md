@@ -50,7 +50,62 @@ private:
 };
 ```
 
-* 
+>* `Demuxer::Create`에서는 `mediademuxer_create`를 통해 demuxer를 생성하고, EoS(End of Stream)와 Error Event를 받기 위한 Callback 함수를 `mediademuxer_set_eos_cb`와 `mediademuxer_set_error_cb`로 각각 등록한다. 위 과정이 성공하면 demuxing할 file을 `mediademuxer_set_data_source`를 통해 설정하고 `mediademuxer_prepare` 함수를 통해 demuxer 상태를 MEDIADEMUXER_STATE_IDLE에서 MEDIADEMUXER_STATE_READY로 변경한다.
+
+> ```{.c++}
+void Demuxer::Create(const char* srcfilename)
+{
+	iferror_throw(mediademuxer_create(&m_demuxer), "fail to create demuxer: ");
+	iferror_throw(mediademuxer_set_eos_cb(m_demuxer, demuxer_eos_cb, (void*)this), "fail to mediademuxer_set_eos_cb: ");
+	iferror_throw(mediademuxer_set_error_cb(m_demuxer, demuxer_error_cb, (void*)this), "fail to mediademuxer_set_error_cb: ");
+	iferror_throw(mediademuxer_set_data_source(m_demuxer, srcfilename), "fail to mediademuxer_set_data_source: ");
+	iferror_throw(mediademuxer_prepare(m_demuxer), "fail to mediademuxer_prepare: ");
+        ...
+}
+```
+
+> 참고로 `iferror_throw`함수는 함수 실행 결과가 _MEDIADEMUXER_ERROR_NONE_ 이 아니면 return code 와 기술된 message와 함께 runtime error를 throw 하는 함수이다
+
+>* demuxer가 _MEDIADEMUXER_STATE_READY_ 상태가 되면, 설정한 media file에 들어있는 track들에 대한 정보를 얻을 수 있다. `mediademuxer_get_track_count`를 통해서 track 개수를 얻을 수 있고, `mediademuxer_get_track_info`를 통해서 각 track의 media_format_h를 얻을 수 있다. 획득한 medai_format_h는 반드시 `media_format_unref`를 통해서 reference count를 줄여줘야 한다.
+
+> ```{.c++}
+void Demuxer::extract_trackinfo()
+{
+	int trackcount = 0;
+	iferror_throw(mediademuxer_get_track_count(m_demuxer, &trackcount), "fail to mediademuxer_get_track_count: ");
+	for(int i= 0; i < trackcount; ++i)
+	{
+		TrackForDemuxer track;
+		iferror_throw(mediademuxer_get_track_info(m_demuxer, i, &track.info.fmt), "fail to mediademuxer_get_track_info: ");
+		media_format_type_e formattype;
+		int ret = MEDIA_FORMAT_ERROR_NONE;
+		if((ret = media_format_get_type(track.info.fmt, &formattype))== MEDIA_FORMAT_ERROR_NONE)
+		{
+			switch(formattype)
+			{
+				case MEDIA_FORMAT_VIDEO:
+					m_videotrackindex = i;
+					m_tracks.push_back(track);
+					break;
+				case MEDIA_FORMAT_AUDIO:
+					m_audiotrackindex = i;
+					m_tracks.push_back(track);
+					break;
+				default:
+					dlog_print(DLOG_ERROR, "Demuxer", "unsupportive type (%d)", (int)formattype);
+					break;
+			}
+		}
+		else
+		{
+			dlog_print(DLOG_ERROR, "Demuxer", "fail to media_format_get_type (%d)", ret);
+		}
+	}
+}
+```
+
+
+
 
 ## <a name="build"></a>빌드 및 실행
 
