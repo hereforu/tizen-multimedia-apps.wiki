@@ -26,6 +26,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 * Demuxer 구현
 
 > [demuxer.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/demuxer.h)
+> [demuxer.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/demuxer.cpp)
 > ```{.c++}
 class Demuxer
 {
@@ -34,10 +35,10 @@ public:
 	~Demuxer();
 	void Create(const char* srcfilename);
 	void Destroy();
-	void Prepare(bool forcevideoonly = false);
+	void Start();
 	bool ReadSeample(int track_index, media_packet_h* packet);
 	bool IsEoS(int track_index);
-	void Unprepare(bool forcevideoonly = false);
+	void Stop();
 	unsigned int GetNumTracks();
 	media_format_h GetMediaFormat(int track_index);
 	bool GetVideoDecInfo(CodecInfo& vdec);
@@ -48,6 +49,8 @@ private:
 	...
 };
 ```
+
+* 
 
 ## <a name="build"></a>빌드 및 실행
 
