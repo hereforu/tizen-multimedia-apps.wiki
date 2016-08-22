@@ -190,17 +190,13 @@ class Muxer
 public:
 	Muxer();
 	~Muxer();
-
 	void Create(const char* dstfilepath, mediamuxer_output_format_e format);
 	void Destroy();
-
 	int AddTrack(media_format_h media_format);
 	void CloseTrack(int track_index);
-
 	void Start();
 	bool WriteSample(int track_index, media_packet_h sample);
 	void Stop();
-
 private:
 	mediamuxer_h m_muxer;
 	std::string m_dstfilename;
