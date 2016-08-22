@@ -136,6 +136,49 @@ void Demuxer::Start()
 }
 ```
 
+>* _MEDIADEMUXER_STATE_RUNNING_ 상태에서는 선택한 track을 구성하는 packet들을 `mediademuxer_read_sample`를 통해 순차적으로 읽을 수 있다. 이때 주의할 점은 마지막 packet에 EOS flag가 설정되어 있지 않다는 것이다. 참고로 EOS callback은 마지막 packet을 읽고나면 발생한다. 마지막 packet에 EOS flag를 설정하고자 한다면 `media_packet_set_flags`를 통해서 설정 가능하다. 
+
+> ```{.c++}
+int Demuxer::read_sample(int track_index, media_packet_h* packet)
+{
+   *packet = NULL;
+   return mediademuxer_read_sample(m_demuxer, track_index, packet);        
+}
+```
+
+>* demuxing을 중지하고자 하면 `mediademuxer_stop`을 호출하여 다시 _MEDIADEMUXER_STATE_READY_ 상태로 만들어 주면 된다. 선택했던 track 은 `mediademuxer_unselect_track`를 통해서 다시 선택해제 한다. unselect를 하지 않게 되면 `mediamuxer_unprepare`를 실패하게 된다. 
+
+> ```{.c++}
+void Demuxer::Stop()
+{
+	iferror_throw(mediademuxer_stop(m_demuxer), "fail to mediademuxer_stop: ");
+	if(m_videotrackindex != -1)
+		iferror_throw(mediademuxer_unselect_track(m_demuxer, m_videotrackindex), "fail to mediademuxer_unselect_track for video: ");
+	if(m_audiotrackindex != -1)
+		iferror_throw(mediademuxer_unselect_track(m_demuxer, m_audiotrackindex), "fail to mediademuxer_unselect_track for audio: ");
+}
+```
+
+>* demuxer  사용이 완료되면 unprepare, destroy과정을 통해 사용했던 모든 자원을 반환한다.
+> ```{.c++}
+void Demuxer::Destroy()
+{
+	if(m_demuxer == NULL)
+		return;
+	for(int i= 0; i < m_tracks.size(); ++i)
+	{
+		if(m_tracks[i].info.fmt)
+			media_format_unref(m_tracks[i].info.fmt);
+	}
+	m_tracks.clear();
+	mediademuxer_unset_eos_cb(m_demuxer);
+	mediademuxer_unset_error_cb(m_demuxer);
+	//if ready state
+	mediademuxer_unprepare(m_demuxer);
+	mediademuxer_destroy(m_demuxer);
+	m_demuxer = NULL;
+}
+```
 
 
 ## <a name="build"></a>빌드 및 실행
