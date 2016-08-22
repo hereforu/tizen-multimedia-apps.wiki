@@ -55,21 +55,39 @@ private:
 > ```{.c++}
 void Demuxer::Create(const char* srcfilename)
 {
-	iferror_throw(mediademuxer_create(&m_demuxer), "fail to create demuxer: ");
-	iferror_throw(mediademuxer_set_eos_cb(m_demuxer, demuxer_eos_cb, (void*)this), "fail to mediademuxer_set_eos_cb: ");
-	iferror_throw(mediademuxer_set_error_cb(m_demuxer, demuxer_error_cb, (void*)this), "fail to mediademuxer_set_error_cb: ");
-	iferror_throw(mediademuxer_set_data_source(m_demuxer, srcfilename), "fail to mediademuxer_set_data_source: ");
-	iferror_throw(mediademuxer_prepare(m_demuxer), "fail to mediademuxer_prepare: ");
-        ...
+	int ret = MEDIADEMUXER_ERROR_NONE;
+	if((ret = mediademuxer_create(&m_demuxer)) != MEDIADEMUXER_ERROR_NONE)
+		throw_error_and_destroy_demuxer(m_demuxer, "fail to create demuxer: ", ret);
+	if((ret = mediademuxer_set_eos_cb(m_demuxer, demuxer_eos_cb, (void*)this)) != MEDIADEMUXER_ERROR_NONE)
+		throw_error_and_destroy_demuxer(m_demuxer, "fail to mediademuxer_set_eos_cb: ", ret);
+	if((ret = mediademuxer_set_error_cb(m_demuxer, demuxer_error_cb, (void*)this)) != MEDIADEMUXER_ERROR_NONE)
+		throw_error_and_destroy_demuxer(m_demuxer, "fail to mediademuxer_set_error_cb: ", ret);
+	if((ret = mediademuxer_set_data_source(m_demuxer, srcfilename)) != MEDIADEMUXER_ERROR_NONE)
+		throw_error_and_destroy_demuxer(m_demuxer, "fail to mediademuxer_set_data_source: ", ret);
+	if((ret = mediademuxer_prepare(m_demuxer)) != MEDIADEMUXER_ERROR_NONE)
+		throw_error_and_destroy_demuxer(m_demuxer, "fail to mediademuxer_prepare: ", ret);	
 }
 ```
 
-> 참고로 `iferror_throw`함수는 함수 실행 결과가 _MEDIADEMUXER_ERROR_NONE_ 이 아니면 return code 와 기술된 message와 함께 runtime error를 throw 하는 함수이다
+> 참고로 `throw_error_and_destroy_demuxer`는 함수 실행 결과가 _MEDIADEMUXER_ERROR_NONE_ 이 아니면 runtime error를 throw 하고 demuxer 객체를 destroy하는 macro이다.
+
+> ```{.c++}
+#define throw_error_and_destroy_demuxer(demuxer, msg, error_code)\
+	{\
+		if(demuxer)\
+		{\
+			mediademuxer_destroy(demuxer);\
+			demuxer = NULL;\
+		}\
+		throw std::runtime_error(std::string(msg)+AppTool::ToString(error_code));\
+	}\
+```
+
 
 >* demuxer가 _MEDIADEMUXER_STATE_READY_ 상태가 되면, 설정한 media file에 들어있는 track들에 대한 정보를 얻을 수 있다. `mediademuxer_get_track_count`를 통해서 track 개수를 얻을 수 있고, `mediademuxer_get_track_info`를 통해서 각 track의 media_format_h를 얻을 수 있다. 획득한 medai_format_h는 반드시 `media_format_unref`를 통해서 reference count를 줄여줘야 한다.
 
 > ```{.c++}
-void Demuxer::extract_trackinfo()
+void Demuxer::ExtractTrackinfo()
 {
 	int trackcount = 0;
 	iferror_throw(mediademuxer_get_track_count(m_demuxer, &trackcount), "fail to mediademuxer_get_track_count: ");
@@ -104,6 +122,19 @@ void Demuxer::extract_trackinfo()
 }
 ```
 
+>* Track에 대한 정보를 얻었다면 demuxing을 통해 얻고자 하는 sample의 track을 선택하고 `mediademuxer_start`를 통해 _MEDIADEMUXER_STATE_RUNNING_ 상태로 만들어준다.
+
+> ```{.c++}
+void Demuxer::Start()
+{
+	//in this sample code, we support only one video track and one audio track!
+	if(m_videotrackindex != -1)
+		iferror_throw(mediademuxer_select_track(m_demuxer, m_videotrackindex), "fail to mediademuxer_select_track for video: ");
+	if(m_audiotrackindex != -1)
+		iferror_throw(mediademuxer_select_track(m_demuxer, m_audiotrackindex), "fail to mediademuxer_select_track for audio: ");
+	iferror_throw(mediademuxer_start(m_demuxer), "fail to mediademuxer_start: ");
+}
+```
 
 
 
