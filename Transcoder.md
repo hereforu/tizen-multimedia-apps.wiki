@@ -473,5 +473,9 @@ void CodecBase::mc_output_buffer_available_cb(media_packet_h pkt, void *user_dat
 }
 ```
 
+> * encoding/decoding이 완료되면 `mediacodec_unprepare` 하고 `mediacodec_destroy`를 호출해서 자원을 반환한다.
+
+
+
 ## <a name="build"></a>빌드 및 실행
 
