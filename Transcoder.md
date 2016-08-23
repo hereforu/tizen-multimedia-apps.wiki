@@ -270,6 +270,24 @@ void Muxer::Start()
 }
 ```
 
+>* _MEDIA_MUXER_RUNNING_STATE_ 에선 packet을 write할 수 있다. Muxer는 video/audio encoding을 하지 않고 container format에 맞춰어 multiplexing만 수행한다. Media Codec을 사용해서 encoding 된 packet 을 넣어주면 된다.  
+
+> ```{.c++}
+bool Muxer::WriteSample(int track_index, media_packet_h sample)
+{
+	int ret = MEDIAMUXER_ERROR_NONE;
+	if((ret = mediamuxer_write_sample(m_muxer, track_index, sample))!= MEDIAMUXER_ERROR_NONE)
+	{
+		dlog_print(DLOG_ERROR, "Muxer", "fail to mediamuxer_write_sample:%d", ret);
+		return false;
+	}
+	return true;
+}
+```
+
+>* packet write 가 완료되면 생성 순서와 역순으로 resource를 정리해야 한다. `mediamuxer_stop`-> `mediamuxer_unprepare` -> `mediamuxer_destroy`
+
+
 
 ## <a name="build"></a>빌드 및 실행
 
