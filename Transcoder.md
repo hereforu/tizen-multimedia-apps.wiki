@@ -328,9 +328,12 @@ public:
 
 >> 1. 일단 `mediacodec_create`로 codec을 생성하고 handle을 넘겨 받는다.
 
->> 1. `mediacodec_set_codec`으로 codec을 설정한다. Tizen code 에 의하면 설정 가능한 codec 은 아래와 같다. 
+>> 1. `mediacodec_set_codec`으로 codec을 설정한다. Tizen code 에 의하면 설정 가능한 codec 은 [여기](https://developer.tizen.org/development/api-references/native-application?redirect=/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CODEC__MODULE.html#ga2e7775fb3609e4349c742b1d9eb5febc)서 확인하자. 
 
 >> 1. 설정한 codec에 맞는 세부정보를 설정한다. audio decoder라면 `mediacodec_set_adec_info`를 사용해 세부 정보를 설정하고, audio encder는 `mediacodec_set_aenc_info`, video decoder는 `mediacodec_set_vdec_info`, video encoder는 `mediacodec_set_venc_info`를 사용하면 된다.
+
+>> 1. 필요한 callback 함수들을 설정한다. `mediacodec_set_eos_cb`와 `mediacodec_set_error_cb`는 각각 eos와 error 알림을 받기 위해 사용한다. `mediacodec_set_input_buffer_used_cb`는 input으로 넣어준 packet의 사용이 완료되면 호출되는 callback을 설정하는 함수이다. 효율적인 memory 사용을 위해 여기서 사용 완료된 packet을 destroy한다. encoding/decoding된 결과는 `mediacodec_set_output_buffer_available_cb`를 통해 설정한 callback함수를 통해 넘어온다. 주의할 점은 callback 함수의 parameter로 넘어온 packet이 결과 packet이 아니라는 것이다. callback이 호출된 시점에 `mediacodec_get_output`을 통해 얻어와야 한다. 왜 이렇게 되어 있는지는 아직 내공이 부족해서...
+
 
 > ```{.c++}
 typedef enum {
