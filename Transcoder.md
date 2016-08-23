@@ -420,6 +420,58 @@ bool VideoDecoder::create(mediacodec_h mediacodec, const CodecInfo& codecinfo)
 }
 ```
 
+>* encoding/decoding할 packet을 순서대로 밀어 넣는다.
+
+> ```{.c++}
+bool CodecBase::InsertPacket(media_packet_h packet)
+{
+	int ret = mediacodec_process_input(m_mediacodec, packet, 1000);
+	if(ret != MEDIACODEC_ERROR_NONE)
+	{
+		dlog_print(DLOG_ERROR, "CodecBase", "fail to mediacodec_process_input %d [%s]", ret, getname());
+		return false;
+	}
+	return true;
+}
+```
+
+>* 이젠 eos 또는 error가 발생할 때까지 생성시 설정한 `mc_input_buffer_used_cb`, `mc_output_buffer_available_cb` callback 함수를 handling 하면 된다.
+
+>> 전술한 바와 같이 `mc_input_buffer_used_cb`는 input으로 넣어준 packet이 codec 객체에서 더이상 사용되지 않으면 호출된다. callback이 호출되면 packet을 destroy 한다.
+
+>> ```{.c++}
+void CodecBase::handle_input_buffer_used(media_packet_h pkt)
+{
+	media_packet_destroy(pkt);
+}
+//callback function
+void CodecBase::mc_input_buffer_used_cb(media_packet_h pkt, void *user_data)
+{
+	CodecBase* codec = (CodecBase*)user_data;
+	codec->handle_input_buffer_used(pkt);
+}
+```
+
+>> `mc_output_buffer_available_cb`는 결과 packet이 만들어지면 호출된다. packet을 획듣하여 적절한 처리를 하면 된다. 본 sample code에서는 output queue를 두어 queue에 결과 파일을 insert한다. 
+
+>> ```{.c++}
+void CodecBase::handle_output_buffer_available(media_packet_h pkt)
+{
+	media_packet_h output_buf = NULL;
+	int ret = mediacodec_get_output(m_mediacodec, &output_buf, 0);
+	if(ret != MEDIACODEC_ERROR_NONE)
+	{
+		dlog_print(DLOG_ERROR, "CodecBase", "fail to mediacodec_get_output %d [%s]", ret, getname());
+	}
+	pushpacket_to_outputqueue(output_buf);
+}
+//callback function
+void CodecBase::mc_output_buffer_available_cb(media_packet_h pkt, void *user_data)
+{
+	CodecBase* codec = (CodecBase*)user_data;
+	codec->handle_output_buffer_available(pkt);
+}
+```
 
 ## <a name="build"></a>빌드 및 실행
 
