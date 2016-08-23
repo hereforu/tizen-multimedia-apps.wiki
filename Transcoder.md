@@ -334,40 +334,90 @@ public:
 
 >> 1. 필요한 callback 함수들을 설정한다. `mediacodec_set_eos_cb`와 `mediacodec_set_error_cb`는 각각 eos와 error 알림을 받기 위해 사용한다. `mediacodec_set_input_buffer_used_cb`는 input으로 넣어준 packet의 사용이 완료되면 호출되는 callback을 설정하는 함수이다. 효율적인 memory 사용을 위해 여기서 사용 완료된 packet을 destroy한다. encoding/decoding된 결과는 `mediacodec_set_output_buffer_available_cb`를 통해 설정한 callback함수를 통해 넘어온다. 주의할 점은 callback 함수의 parameter로 넘어온 packet이 결과 packet이 아니라는 것이다. callback이 호출된 시점에 `mediacodec_get_output`을 통해 얻어와야 한다. 왜 이렇게 되어 있는지는 아직 내공이 부족해서...
 
+>> 1. prepare까지 하면 packet을 집어 넣어 encoding/decoding할 준비가 완료된다.
 
 > ```{.c++}
-typedef enum {
-	MEDIACODEC_NONE         = 0x0,      /**< NONE*/
-	MEDIACODEC_L16          = 0x1010,   /**< L16*/
-	MEDIACODEC_ALAW         = 0x1020,   /**< ALAW*/
-	MEDIACODEC_ULAW         = 0x1030,   /**< ULAW*/
-	MEDIACODEC_AMR          = 0x1040,   /**< MEDIACDEC_AMR indicates AMR-NB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_AMR_NB       = 0x1040,   /**< AMR-NB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_AMR_WB       = 0x1041,   /**< AMR-WB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_G729         = 0x1050,   /**< G729*/
-	MEDIACODEC_AAC          = 0x1060,   /**< MEDIACDEC_AAC indicates AAC-LC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_AAC_LC       = 0x1060,   /**< AAC-LC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_AAC_HE       = 0x1061,   /**< HE-AAC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_AAC_HE_PS    = 0x1062,   /**< HE-AAC-PS (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_MP3          = 0x1070,   /**< MP3*/
-	MEDIACODEC_VORBIS       = 0x1080,   /**< VORBIS (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_FLAC         = 0x1090,   /**< FLAC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_WMAV1        = 0x10A0,   /**< WMA version 1 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_WMAV2        = 0x10A1,   /**< WMA version 2  (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_WMAPRO       = 0x10A2,   /**< WMA Professional (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_WMALSL       = 0x10A3,   /**< WMA Lossless (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_H261         = 0x2010,   /**< H.261*/
-	MEDIACODEC_H263         = 0x2020,   /**< H.263*/
-	MEDIACODEC_H264         = 0x2030,   /**< H.264*/
-	MEDIACODEC_MJPEG        = 0x2040,   /**< MJPEG*/
-	MEDIACODEC_MPEG1        = 0x2050,   /**< MPEG1*/
-	MEDIACODEC_MPEG2        = 0x2060,   /**< MPEG2*/
-	MEDIACODEC_MPEG4        = 0x2070,   /**< MPEG4*/
-	MEDIACODEC_HEVC         = 0x2080,   /**< HEVC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_VP8          = 0x2090,   /**< VP8 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_VP9          = 0x20A0,   /**< VP9 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-	MEDIACODEC_VC1          = 0x20B0,   /**< VC1 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
-} mediacodec_codec_type_e;
+//callback functions declaration
+static void mc_input_buffer_used_cb(media_packet_h pkt, void *user_data);
+static void mc_output_buffer_available_cb(media_packet_h pkt, void *user_data);
+static void mc_error_cb(mediacodec_error_e error, void *user_data);
+static void mc_eos_cb(void *user_data);
+```
+
+> ```{.c++}
+typedef struct _VDecInfo
+{
+	mediacodec_codec_type_e codecid;
+	int width;
+	int height;
+}VDecInfo;
+typedef struct _VEncInfo
+{
+	mediacodec_codec_type_e codecid;
+	int width;
+	int height;
+	int fps;
+	int target_bits;
+}VEncInfo;
+typedef struct _ADecInfo
+{
+	mediacodec_codec_type_e codecid;
+	int samplerate;
+	int channel;
+	int bit;
+}ADecInfo;
+typedef struct _AEncInfo
+{
+	mediacodec_codec_type_e codecid;
+	int samplerate;
+	int channel;
+	int bit;
+	int bitrate;
+}AEncInfo;
+typedef union _CodecInfo
+{
+	VDecInfo vdec;
+	VEncInfo venc;
+	ADecInfo adec;
+	AEncInfo aenc;
+}CodecInfo;
+void CodecBase::Create(const CodecInfo& codecinfo)
+{
+	iferror_throw(mediacodec_create(&m_mediacodec), "fail to create mediacodec_create");
+	if(create(m_mediacodec, codecinfo) == false)//this function should be defined in each derived class
+		throw_error_and_destroy_codec(m_mediacodec, "fail to create specific codec", 0)
+	int ret = MEDIACODEC_ERROR_NONE;
+	if((ret = mediacodec_set_eos_cb(m_mediacodec, mc_eos_cb, (void*)this)) != MEDIACODEC_ERROR_NONE)
+		throw_error_and_destroy_codec(m_mediacodec, "fail to mediacodec_set_eos_cb", ret);
+	if((ret = mediacodec_set_error_cb(m_mediacodec, mc_error_cb, (void*)this)) != MEDIACODEC_ERROR_NONE)
+		throw_error_and_destroy_codec(m_mediacodec, "fail to mediacodec_set_error_cb", ret);
+	if((ret = mediacodec_set_input_buffer_used_cb(m_mediacodec, mc_input_buffer_used_cb, (void*)this)) != MEDIACODEC_ERROR_NONE)
+		throw_error_and_destroy_codec(m_mediacodec, "fail to mediacodec_set_input_buffer_used_cb", ret);
+	if((ret = mediacodec_set_output_buffer_available_cb(m_mediacodec, mc_output_buffer_available_cb, (void*)this)) != MEDIACODEC_ERROR_NONE)
+		throw_error_and_destroy_codec(m_mediacodec, "fail to mediacodec_set_output_buffer_available_cb", ret);
+	if((ret = mediacodec_prepare(m_mediacodec)) != MEDIACODEC_ERROR_NONE)
+		throw_error_and_destroy_codec(m_mediacodec, "fail to mediacodec_prepare", ret);
+}
+```
+
+> ```{.c++}
+//an example of specific codec creation
+bool VideoDecoder::create(mediacodec_h mediacodec, const CodecInfo& codecinfo)
+{
+	int ret = MEDIACODEC_ERROR_NONE;
+	if((ret = mediacodec_set_codec(mediacodec, codecinfo.vdec.codecid, MEDIACODEC_DECODER|MEDIACODEC_SUPPORT_TYPE_SW)) != MEDIACODEC_ERROR_NONE)
+	{
+		dlog_print(DLOG_ERROR, "CodecBase", "fail to mediacodec_set_codec [%d]", ret);
+		return false;
+	}
+	if((ret = mediacodec_set_vdec_info(mediacodec,
+			codecinfo.vdec.width, codecinfo.vdec.height)) != MEDIACODEC_ERROR_NONE)
+	{
+		dlog_print(DLOG_ERROR, "CodecBase", "fail to mediacodec_set_vdec_info [%d]", ret);
+		return false;
+	}
+	return true;
+}
 ```
 
 
