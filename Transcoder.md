@@ -305,24 +305,23 @@ bool Muxer::WriteSample(int track_index, media_packet_h sample)
 > [audioencoder.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/audioencoder.h)
 > [audioencoder.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/audioencoder.cpp)
 
+>* Codec은 [tizen media codec](https://developer.tizen.org/development/api-references/native-application?redirect=/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CODEC__MODULE.html)을 활용하여 구현되었으며 아래 그림과 같이 CodecBase를 base class로 하여 video/audio encoder/decoder를 만드는 구조로 구현하였다.
 
+> ![codec structure](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/codec_structure.png)
 
 > ```{.c++}
-class Muxer
+class CodecBase
 {
 public:
-	Muxer();
-	~Muxer();
-	void Create(const char* dstfilepath, mediamuxer_output_format_e format);
+	CodecBase();
+	virtual ~CodecBase();
+
+	void Create(const CodecInfo& codecinfo);
 	void Destroy();
-	int AddTrack(media_format_h media_format);
-	void CloseTrack(int track_index);
-	void Start();
-	bool WriteSample(int track_index, media_packet_h sample);
-	void Stop();
-private:
-	mediamuxer_h m_muxer;
-	std::string m_dstfilename;
+	bool GetPacket(media_packet_h& packet);
+	bool InsertPacket(media_packet_h packet);
+	bool IsEoS();
+        ...
 };
 ```
 
