@@ -203,5 +203,73 @@ private:
 };
 ```
 
+>* Muxer또한 객체를 생성하는 것부터 시작한다. `Muxer::Create`에서는 `mediamuxer_create`를 통해 muxer를 생성하고, muxing 결과를 저장할 format과 파일 이름을 `mediamuxer_set_data_sink`로 설정한다. 여기서 주의할 점은 파일 이름을 local memory에 넣어서 넘겨주면 안된다는 것이다. Platform에서 별도 memory를 할당하지 않기 때문에 오동작이 일어나게 된다. Tizen3.0에서 지원하는 format은 아래와 같다.
+
+> ```{.c++}
+typedef enum {
+	MEDIAMUXER_CONTAINER_FORMAT_MP4 = MEDIA_FORMAT_CONTAINER_MP4,	/**< The mediamuxer output format is MP4 container */
+	MEDIAMUXER_CONTAINER_FORMAT_3GP = MEDIA_FORMAT_CONTAINER_3GP,	/**< The mediamuxer output format is 3GP container */
+	MEDIAMUXER_CONTAINER_FORMAT_WAV = MEDIA_FORMAT_CONTAINER_WAV,	/**< The mediamuxer output format is WAV container */
+	MEDIAMUXER_CONTAINER_FORMAT_AMR_NB = MEDIA_FORMAT_AMR_NB,	/**< The mediamuxer output format is ARM_NB container */
+	MEDIAMUXER_CONTAINER_FORMAT_AMR_WB = MEDIA_FORMAT_AMR_WB,	/**< The mediamuxer output format is AMR_WB container */
+	MEDIAMUXER_CONTAINER_FORMAT_AAC_ADTS = MEDIA_FORMAT_CONTAINER_AAC_ADTS	/**< The mediamuxer output format is AAC_ADTS container */
+} mediamuxer_output_format_e;
+```
+
+
+> ```{.c++}
+void Muxer::Create(const char* dstfilepath, mediamuxer_output_format_e format)
+{
+	m_dstfilename = dstfilepath;
+	iferror_throw(mediamuxer_create(&m_muxer), "fail to mediamuxer_create");
+	int ret = MEDIAMUXER_ERROR_NONE;
+	if((ret = mediamuxer_set_data_sink(m_muxer, const_cast<char*>(m_dstfilename.c_str()), format))!= MEDIAMUXER_ERROR_NONE)
+	{
+		mediamuxer_destroy(m_muxer);
+		m_muxer = NULL;
+		throw std::runtime_error("fail to mediamuxer_set_data_sinkr");
+	}
+}
+```
+
+>* Muxer 생성에 성공하면 `mediamuxer_add_track`을 통해 video/audio track을 추가하고 track의 format 정보를 알려줘야 한다. format 정보는 `media_format`함수들을 통해서 아래와 같이 만들 수 있다. 본 sample app에서는 video/audio encoder에서 format을 생성하여 제공한다.   
+
+> ```{.c++}
+//note that you should add error handling codes for each media_format function calls
+media_format_h video_fmt;
+int ret = media_format_create(&video_fmt);
+ret = media_format_set_video_mime(video_fmt, MEDIA_FORMAT_H264_SP);	
+ret = media_format_set_video_width(video_fmt, 640);
+ret = media_format_set_video_height(video_fmt, 480);
+ret = media_format_set_video_avg_bps(video_fmt, 256000);
+ret = media_format_set_video_max_bps(video_fmt, 256000);
+```
+
+> ```{.c++}
+int Muxer::AddTrack(media_format_h media_format)
+{
+	int index = -1;
+	iferror_throw(mediamuxer_add_track(m_muxer, media_format, &index), "fail to mediamuxer_add_track");
+	return index;
+}
+```
+
+>* track이 성공적으로 추가되었다면 muxing을 시작할 수 있다. `mediamuxer_prepare`로 _MEDIA_MUXER_READY_STATE_ 로 만들고 바로 `mediamuxer_start`로 _RUNNING_ 상태를 만들자. Media Demuxer와 다르게 Muxer에서는 _MEDIA_MUXER_READY_STATE_ 에서 할 수 있는 작업이 start외에는 없다. `mediamuxer_prepare`성공했다면 바로 `mediamuxer_start`를 호출하면 되겠다.
+
+> ```{.c++}
+void Muxer::Start()
+{
+	iferror_throw(mediamuxer_prepare(m_muxer), "fail to mediamuxer_prepare");
+	int ret = MEDIAMUXER_ERROR_NONE;
+	if((ret = mediamuxer_start(m_muxer))!= MEDIAMUXER_ERROR_NONE)
+	{
+		mediamuxer_unprepare(m_muxer);
+		m_muxer = NULL;
+		throw std::runtime_error("fail to mediamuxer_start");
+	}
+}
+```
+
+
 ## <a name="build"></a>빌드 및 실행
 
