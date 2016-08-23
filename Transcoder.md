@@ -315,7 +315,6 @@ class CodecBase
 public:
 	CodecBase();
 	virtual ~CodecBase();
-
 	void Create(const CodecInfo& codecinfo);
 	void Destroy();
 	bool GetPacket(media_packet_h& packet);
@@ -325,17 +324,47 @@ public:
 };
 ```
 
->* Muxer또한 객체를 생성하는 것부터 시작한다. `Muxer::Create`에서는 `mediamuxer_create`를 통해 muxer를 생성하고, muxing 결과를 저장할 format과 파일 이름을 `mediamuxer_set_data_sink`로 설정한다. 여기서 주의할 점은 파일 이름을 local memory에 넣어서 넘겨주면 안된다는 것이다. Platform에서 별도 memory를 할당하지 않기 때문에 오동작이 일어나게 된다. Tizen3.0에서 지원하는 format은 아래와 같다.
+>* Codec은 객체를 생성하고 기본 정보를 설정하는 것부터 Demuxer/Muxer 보다 복잡하다. 
+
+>> 1. 일단 `mediacodec_create`로 codec을 생성하고 handle을 넘겨 받는다.
+
+>> 1. `mediacodec_set_codec`으로 codec을 설정한다. Tizen code 에 의하면 설정 가능한 codec 은 아래와 같다. 
+
+>> 1. 설정한 codec에 맞는 세부정보를 설정한다. audio decoder라면 `mediacodec_set_adec_info`를 사용해 세부 정보를 설정하고, audio encder는 `mediacodec_set_aenc_info`, video decoder는 `mediacodec_set_vdec_info`, video encoder는 `mediacodec_set_venc_info`를 사용하면 된다.
 
 > ```{.c++}
 typedef enum {
-	MEDIAMUXER_CONTAINER_FORMAT_MP4 = MEDIA_FORMAT_CONTAINER_MP4,	/**< The mediamuxer output format is MP4 container */
-	MEDIAMUXER_CONTAINER_FORMAT_3GP = MEDIA_FORMAT_CONTAINER_3GP,	/**< The mediamuxer output format is 3GP container */
-	MEDIAMUXER_CONTAINER_FORMAT_WAV = MEDIA_FORMAT_CONTAINER_WAV,	/**< The mediamuxer output format is WAV container */
-	MEDIAMUXER_CONTAINER_FORMAT_AMR_NB = MEDIA_FORMAT_AMR_NB,	/**< The mediamuxer output format is ARM_NB container */
-	MEDIAMUXER_CONTAINER_FORMAT_AMR_WB = MEDIA_FORMAT_AMR_WB,	/**< The mediamuxer output format is AMR_WB container */
-	MEDIAMUXER_CONTAINER_FORMAT_AAC_ADTS = MEDIA_FORMAT_CONTAINER_AAC_ADTS	/**< The mediamuxer output format is AAC_ADTS container */
-} mediamuxer_output_format_e;
+	MEDIACODEC_NONE         = 0x0,      /**< NONE*/
+	MEDIACODEC_L16          = 0x1010,   /**< L16*/
+	MEDIACODEC_ALAW         = 0x1020,   /**< ALAW*/
+	MEDIACODEC_ULAW         = 0x1030,   /**< ULAW*/
+	MEDIACODEC_AMR          = 0x1040,   /**< MEDIACDEC_AMR indicates AMR-NB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_AMR_NB       = 0x1040,   /**< AMR-NB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_AMR_WB       = 0x1041,   /**< AMR-WB (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_G729         = 0x1050,   /**< G729*/
+	MEDIACODEC_AAC          = 0x1060,   /**< MEDIACDEC_AAC indicates AAC-LC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_AAC_LC       = 0x1060,   /**< AAC-LC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_AAC_HE       = 0x1061,   /**< HE-AAC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_AAC_HE_PS    = 0x1062,   /**< HE-AAC-PS (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_MP3          = 0x1070,   /**< MP3*/
+	MEDIACODEC_VORBIS       = 0x1080,   /**< VORBIS (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_FLAC         = 0x1090,   /**< FLAC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_WMAV1        = 0x10A0,   /**< WMA version 1 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_WMAV2        = 0x10A1,   /**< WMA version 2  (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_WMAPRO       = 0x10A2,   /**< WMA Professional (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_WMALSL       = 0x10A3,   /**< WMA Lossless (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_H261         = 0x2010,   /**< H.261*/
+	MEDIACODEC_H263         = 0x2020,   /**< H.263*/
+	MEDIACODEC_H264         = 0x2030,   /**< H.264*/
+	MEDIACODEC_MJPEG        = 0x2040,   /**< MJPEG*/
+	MEDIACODEC_MPEG1        = 0x2050,   /**< MPEG1*/
+	MEDIACODEC_MPEG2        = 0x2060,   /**< MPEG2*/
+	MEDIACODEC_MPEG4        = 0x2070,   /**< MPEG4*/
+	MEDIACODEC_HEVC         = 0x2080,   /**< HEVC (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_VP8          = 0x2090,   /**< VP8 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_VP9          = 0x20A0,   /**< VP9 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+	MEDIACODEC_VC1          = 0x20B0,   /**< VC1 (Since @if MOBILE 2.4 @elseif WEARABLE 3.0 @endif)*/
+} mediacodec_codec_type_e;
 ```
 
 
