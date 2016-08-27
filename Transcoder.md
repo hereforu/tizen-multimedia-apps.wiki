@@ -3,7 +3,8 @@
 1. [Application 개요](#brief)
 1. [화면 구현](#views)
 1. [Transcoder Model 구현](#model)
-1. [Media Demuxer-Media Codec-Media Muxer 활용](#engine)
+1. [Media Demuxer, Media Codec, Media Muxer 활용](#engine)
+1. [Transcoding](#transcoding)
 1. [빌드 및 실행](#build)  
 
 ## <a name="brief"></a>Application 개요
@@ -21,7 +22,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 
 ## <a name="model"></a>Transcoder Model 구현
 
-## <a name="engine"></a>Media Demuxer-Media Codec-Media Muxer 활용
+## <a name="engine"></a>Media Demuxer, Media Codec, Media Muxer 활용
 
 * Demuxer 구현
 
@@ -474,6 +475,39 @@ void CodecBase::mc_output_buffer_available_cb(media_packet_h pkt, void *user_dat
 ```
 
 > * encoding/decoding이 완료되면 `mediacodec_unprepare` 하고 `mediacodec_destroy`를 호출해서 자원을 반환한다.
+
+## <a name="transcoding"></a>Transcoding
+
+> [transcodingengine.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/transcodingengine.h)
+> [transcodingengine.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/transcodingengine.cpp)
+> ```{.c++}
+class TranscodingEngine
+{
+public:	
+	TranscodingEngine();
+	~TranscodingEngine();
+	void Create(const char* srcfilename, unsigned int duration, CodecInfo& venc, CodecInfo& aenc);
+	void Destroy();
+	bool IsCreated();
+	void Transcoding();
+	double GetProgress();
+	const char* GetDstFileName();
+	void Cancel();
+	bool IsCanceled();
+        ...
+private:
+	Demuxer m_demuxer;
+	Muxer m_muxer;
+	VideoDecoder m_vdecoder;
+	VideoEncoder m_vencoder;
+	AudioDecoder m_adecoder;
+	AudioEncoder m_aencoder;
+	ImageResizer m_resizer;
+        ...
+};
+```
+
+>* Muxer또한 객체를 생성하는 것부터 시작한다. `Muxer::Create`에서는 `mediamuxer_create`를 통해 muxer를 생성하고, muxing 결과를 저장할 format과 파일 이름을 `mediamuxer_set_data_sink`로 설정한다. 여기서 주의할 점은 파일 이름을 local memory에 넣어서 넘겨주면 안된다는 것이다. Platform에서 별도 memory를 할당하지 않기 때문에 오동작이 일어나게 된다. Tizen3.0에서 지원하는 format은 아래와 같다.
 
 
 
