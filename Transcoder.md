@@ -499,9 +499,10 @@ public:
 		AUDIO_ENCODER,
 		MAX_CODEC,
 	};
-	TranscodingEngine(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc);
+	TranscodingEngine();
 	~TranscodingEngine();
-	void Transcoding();
+	void Destroy();
+	void Transcoding(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc);
 	void Cancel();
 	double GetProgress();
 	const char* GetDstFileName();
@@ -509,10 +510,10 @@ public:
 private:
 	...
 private:
-	std::auto_ptr<Demuxer> m_demuxer;
-	std::auto_ptr<Muxer> m_muxer;
-	std::auto_ptr<ImageResizer> m_resizer;
-	std::auto_ptr<CodecBase> m_codec[MAX_CODEC];
+	Demuxer* m_demuxer;
+	Muxer* m_muxer;
+	ImageResizer* m_resizer;
+	CodecBase* m_codec[MAX_CODEC];
         ...
 };
 ```
@@ -538,7 +539,7 @@ typedef struct _AEncInfo
 }AEncInfo;
 ```
 
->* TranscodingEngine의 생성자에서는 위 정보들을 받아 demuxer, muxer, codec, image resizer 객체를 생성한다. 이 중 하나라도 실패하면 run-time exception을 발생시키어 생성 과정을 종료한다. 필요 객체 생성 코드는 다음과 같다. 
+>* Transcoding 함수에서는 위 정보들을 받아 demuxer, muxer, codec, image_resizer 객체를 생성한다. 이 중 하나라도 실패하면 run-time exception을 발생시키어 Transcoding을 종료한다. Transcoding 함수에서는 prepare함수를 호출하여 필요 객체를 생성한다. 
 
 > ```{.c++}
 void TranscodingEngine::prepare(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc)
@@ -557,7 +558,7 @@ void TranscodingEngine::prepare(const char* srcfilename, unsigned int duration, 
 ```
 
 >>* `generatedstfilename` 함수는 source 파일 이름의 마지막에 _trans를 붙여 source 파일과 같은 폴더에 결과 파일이 만들어질 수 있도록 생성한다. 만일 동일 파일이 이미 존재하면 _trans뒤로 일련 번호를 붙이도록 작성하였다.
->>* `create_demuxer`는 이미 설명한 demuxer 객체를 생성하여 멤버 변수에 할당하는 함수이다. 생성 중간에 exception이 발생해도 memory leak이 발생하지 않도록 auto_ptr 
+>>* `create_demuxer`는 이미 설명한 demuxer 객체를 생성하여 멤버 변수에 할당하는 함수이다. 생성 중간에 exception이 발생해도 memory leak이 발생하지 않도록 auto_ptr로 생성한다. exception이 발생하지 않으면 auto_ptr을 해제하고 생성된 객체를 member 변수에 할당하여 생성을 완료한다. 
 
 >> ```{.c++}
 void TranscodingEngine::create_demuxer(const char* srcfilename)
@@ -565,8 +566,60 @@ void TranscodingEngine::create_demuxer(const char* srcfilename)
 	std::auto_ptr<Demuxer> demuxer(new Demuxer);
 	demuxer->Create(srcfilename);
 	demuxer->ExtractTrackinfo();
-	m_demuxer = demuxer;
+	m_demuxer = demuxer.release();
 }
 ```
+
+>>* `create_muxer`, `create_resizer`, `create_codec` 모두 이와 같은 방법으로 객체를 생성하고 활용 전 단계까지 초기화하여 준비한다.
+
+>> ```{.c++}
+void TranscodingEngine::create_codec(int codectype, const CodecInfo& codecinfo)
+{
+	CodecBase* p = NULL;
+	switch(codectype)
+	{
+		case VIDEO_DECODER:
+			p = (CodecBase*)new VideoDecoder;
+			break;
+		case VIDEO_ENCODER:
+			p = (CodecBase*)new VideoEncoder;
+			break;
+		case AUDIO_DECODER:
+			p = (CodecBase*)new AudioDecoder;
+			break;
+		case AUDIO_ENCODER:
+			p = (CodecBase*)new AudioEncoder;
+			break;
+		default:
+			throw std::runtime_error("invalid codec type");
+			break;
+	}
+	std::auto_ptr<CodecBase> codec(p);
+	codec->Create(codecinfo);
+	m_codec[codectype] = codec.release();
+}
+```
+
+>> ```{.c++}
+void TranscodingEngine::create_muxer(const char* srcfilename)
+{
+	std::auto_ptr<Muxer> muxer(new Muxer);
+	muxer->Create(generatedstfilename(srcfilename), MEDIAMUXER_CONTAINER_FORMAT_MP4);
+	m_muxer_video_track_index = muxer->AddTrack(m_codec[VIDEO_ENCODER]->GetMediaFormat());
+	m_muxer_audio_track_index = muxer->AddTrack(m_codec[AUDIO_ENCODER]->GetMediaFormat());
+	m_muxer = muxer.release();
+}
+```
+
+>> ```{.c++}
+void TranscodingEngine::create_resizer(int target_width, int target_height)
+{
+	std::auto_ptr<ImageResizer> resizer(new ImageResizer);
+	resizer->Create(target_width, target_height);
+	m_resizer = resizer.release();
+}
+```
+
+
 ## <a name="build"></a>빌드 및 실행
 
