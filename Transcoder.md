@@ -483,31 +483,42 @@ void CodecBase::mc_output_buffer_available_cb(media_packet_h pkt, void *user_dat
 > ```{.c++}
 class TranscodingEngine
 {
-public:	
-	TranscodingEngine();
+public:
+	enum
+	{
+		DEMUX_COUNTER = 0,
+		DECODE_COUNTER,
+		ENCODE_COUNTER,
+		MAX_COUNTER
+	};
+	enum
+	{
+		VIDEO_DECODER = 0,
+		VIDEO_ENCODER,
+		AUDIO_DECODER,
+		AUDIO_ENCODER,
+		MAX_CODEC,
+	};
+	TranscodingEngine(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc);
 	~TranscodingEngine();
-	void Create(const char* srcfilename, unsigned int duration, CodecInfo& venc, CodecInfo& aenc);
-	void Destroy();
-	bool IsCreated();
 	void Transcoding();
+	void Cancel();
 	double GetProgress();
 	const char* GetDstFileName();
-	void Cancel();
 	bool IsCanceled();
-        ...
 private:
-	Demuxer m_demuxer;
-	Muxer m_muxer;
-	VideoDecoder m_vdecoder;
-	VideoEncoder m_vencoder;
-	AudioDecoder m_adecoder;
-	AudioEncoder m_aencoder;
-	ImageResizer m_resizer;
+	...
+private:
+	std::auto_ptr<Demuxer> m_demuxer;
+	std::auto_ptr<Muxer> m_muxer;
+	std::auto_ptr<ImageResizer> m_resizer;
+	std::auto_ptr<CodecBase> m_codec[MAX_CODEC];
         ...
 };
 ```
 
->* Transcoding을 위해 필요한 정보를 설정한다. transcoding할 파일 이름 `srcfilename`과 video/audio encoder 정보 `CodecInfo venc/aenc`를 설정한다. video/audio encoder 정보는 다음과 같다.
+>* TranscodingEngine class는 지금까지 설명한 demuxer, muxer, codec, 그리고 image transform 기능을 모두 사용하지만 외부에 Transcoding과 Cancel만 제공한다.
+>* Transcoding을 시작하기 위해서는 transcoding할 파일 이름 `srcfilename`과 video/audio encoder 정보인 `CodecInfo venc/aenc`를 설정해야 한다. video/audio encoder 정보는 다음과 같다.
 > ```{.c++}
 typedef struct _VEncInfo
 {
@@ -527,7 +538,35 @@ typedef struct _AEncInfo
 }AEncInfo;
 ```
 
+>* TranscodingEngine의 생성자에서는 위 정보들을 받아 demuxer, muxer, codec, image resizer 객체를 생성한다. 이 중 하나라도 실패하면 run-time exception을 발생시키어 생성 과정을 종료한다. 필요 객체 생성 코드는 다음과 같다. 
 
+> ```{.c++}
+void TranscodingEngine::prepare(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc)
+{
+	m_dstfilename = generatedstfilename(srcfilename);
+	create_demuxer(srcfilename);
+	CodecInfo option[MAX_CODEC];
+	option[VIDEO_ENCODER] = venc;
+	option[AUDIO_ENCODER] = aenc;
+	fill_and_get_codec_info(option[VIDEO_DECODER], option[AUDIO_DECODER], option[VIDEO_ENCODER], option[AUDIO_ENCODER]);
+	for(int i = 0; i < MAX_CODEC; ++i)
+		create_codec(i, option[i]);
+	create_muxer(srcfilename);
+	create_resizer(option[VIDEO_ENCODER].venc.width, option[VIDEO_ENCODER].venc.height);
+}
+```
 
+>>* `generatedstfilename` 함수는 source 파일 이름의 마지막에 _trans를 붙여 source 파일과 같은 폴더에 결과 파일이 만들어질 수 있도록 생성한다. 만일 동일 파일이 이미 존재하면 _trans뒤로 일련 번호를 붙이도록 작성하였다.
+>>* `create_demuxer`는 이미 설명한 demuxer 객체를 생성하여 멤버 변수에 할당하는 함수이다. 생성 중간에 exception이 발생해도 memory leak이 발생하지 않도록 auto_ptr 
+
+>> ```{.c++}
+void TranscodingEngine::create_demuxer(const char* srcfilename)
+{
+	std::auto_ptr<Demuxer> demuxer(new Demuxer);
+	demuxer->Create(srcfilename);
+	demuxer->ExtractTrackinfo();
+	m_demuxer = demuxer;
+}
+```
 ## <a name="build"></a>빌드 및 실행
 
