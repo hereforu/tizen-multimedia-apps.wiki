@@ -620,6 +620,24 @@ void TranscodingEngine::create_resizer(int target_width, int target_height)
 }
 ```
 
+>* 필요 객체 준비가 완료되면 demuxer와 muxer를 start 시키고, demuxer로부터 ecoded packet을 읽어와 decoding, resizing (image only), encoding 하여 packet을 준비하고 muxer에 encoded packet를 write하여 transcoding을 진행한다. 모든 packet에 대한 처리가 끝나면 muxer와 demuxer를 stop하고 transcoding을 완료한다.
+
+> ```{.c++}
+void TranscodingEngine::Transcoding(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc)
+{
+	device_power_request_lock(POWER_LOCK_CPU, 0);
+	prepare(srcfilename, duration, venc, aenc);
+	m_demuxer->Start();
+	m_muxer->Start();
+	transcoding();
+	m_muxer->Stop();
+	m_demuxer->Stop();
+	unprepare();
+	device_power_release_lock(POWER_LOCK_CPU);
+}
+```
+  
+
 
 ## <a name="build"></a>빌드 및 실행
 
