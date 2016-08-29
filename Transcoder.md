@@ -637,7 +637,35 @@ void TranscodingEngine::Transcoding(const char* srcfilename, unsigned int durati
 }
 ```
   
+>>* transcoding 함수는 각 track에 대해서 packet 각각에 대한 처리를 PTS(Presentaion Time Stamp)를 고려하여 진행한다. PTS를 고려하지 않고 진행하면 demuxer 내부에서 buffering 된 packet이 많아져 속도가 느려지거나 hang이 발생할 수 있으므로 주의한다. 매 iteration마다 sleep을 넣어 주어 demuxer, muxer, codec 이 원할히 실행될 수 있도록 해준다.  
 
+>> ```{.c++}
+void TranscodingEngine::transcoding()
+{
+	int video_counter[MAX_COUNTER] = {0,}; //to represent the progress
+	int audio_counter[MAX_COUNTER] = {0,};
+	int iteration = 0;
+	unsigned int video_pts = 0, audio_pts = 0;
+	m_bcanceled = false;
+	while(!m_bcanceled)
+	{		
+		process_track(m_demuxer->GetVideoTrackIndex(), m_muxer_video_track_index, m_codec[VIDEO_DECODER], m_codec[VIDEO_ENCODER], video_counter, video_pts);
+		do
+		{
+			process_track(m_demuxer->GetAudioTrackIndex(), m_muxer_audio_track_index, m_codec[AUDIO_DECODER], m_codec[AUDIO_ENCODER], audio_counter, audio_pts);
+		}while(audio_pts <= video_pts && m_codec[AUDIO_ENCODER]->IsEoS()==false);
+		if(m_codec[VIDEO_ENCODER]->IsEoS() == true && m_codec[AUDIO_ENCODER]->IsEoS() == true)
+		{
+			break;
+		}
+		m_progress_count = video_counter[ENCODE_COUNTER];
+		usleep(500000);
+	}
+	m_muxer->CloseTrack(m_muxer_video_track_index);
+	m_muxer->CloseTrack(m_muxer_audio_track_index);
+	usleep(1000000);
+}
+```
 
 ## <a name="build"></a>빌드 및 실행
 
