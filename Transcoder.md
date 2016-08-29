@@ -620,7 +620,7 @@ void TranscodingEngine::create_resizer(int target_width, int target_height)
 }
 ```
 
->* 필요 객체 준비가 완료되면 demuxer와 muxer를 start 시키고, demuxer로부터 ecoded packet을 읽어와 decoding, resizing (image only), encoding 하여 packet을 준비하고 muxer에 encoded packet를 write하여 transcoding을 진행한다. 모든 packet에 대한 처리가 끝나면 muxer와 demuxer를 stop하고 transcoding을 완료한다.
+>* 필요 객체 준비가 완료되면 demuxer와 muxer를 start 시키고 transcoding을 진행한다. 모든 packet에 대한 처리가 끝나면 muxer와 demuxer를 stop하고 transcoding을 완료한다.
 
 > ```{.c++}
 void TranscodingEngine::Transcoding(const char* srcfilename, unsigned int duration, const CodecInfo& venc, const CodecInfo& aenc)
@@ -637,7 +637,7 @@ void TranscodingEngine::Transcoding(const char* srcfilename, unsigned int durati
 }
 ```
   
->>* transcoding 함수는 각 track에 대해서 packet 각각에 대한 처리를 PTS(Presentaion Time Stamp)를 고려하여 진행한다. PTS를 고려하지 않고 진행하면 demuxer 내부에서 buffering 된 packet이 많아져 속도가 느려지거나 hang이 발생할 수 있으므로 주의한다. 매 iteration마다 sleep을 넣어 주어 demuxer, muxer, codec 이 원할히 실행될 수 있도록 해준다.  
+>>* transcoding 함수는 각 track에 대해서 packet 각각에 대한 처리를 PTS(Presentaion Time Stamp)를 고려하여 진행한다. PTS를 고려하지 않고 진행하면 demuxer 내부에서 buffering 된 packet이 많아져 속도가 느려지거나 hang이 발생할 수 있으므로 주의한다. 또한 매 iteration마다 sleep을 넣어 주어 demuxer, muxer, codec 이 원할히 실행될 수 있도록 해준다.  
 
 >> ```{.c++}
 void TranscodingEngine::transcoding()
@@ -664,6 +664,34 @@ void TranscodingEngine::transcoding()
 	m_muxer->CloseTrack(m_muxer_video_track_index);
 	m_muxer->CloseTrack(m_muxer_audio_track_index);
 	usleep(1000000);
+}
+```
+
+>>* 각 track에 대한 처리는 아래와 같이 진행된다.
+
+>>> 1. `feed_decoder_with_packet`: demuxer로부터 encoded packet을 읽어와 decoder의 input queue에 넣어준다.
+
+>>> 1. `feed_encoder_with_packet`: decoder로부터 decoding된 packet을 읽어와 encoder의 input queue에 넣어준다. image의 경우 필요하다면 image transform을 활용하여 resizing 해준다. 
+
+>>> 1. `feed_muxer_with_packet`: encoder로부터 encoding된 packet을 읽어와 muxer를 통해 write한다. 
+
+>> ```{.c++}
+void TranscodingEngine::process_track(int track_index, int muxer_track_index, CodecBase* decoder, CodecBase* encoder, int counter[], unsigned int& pts)
+{
+	if(encoder->IsEoS()==true)
+		return;
+	if(feed_decoder_with_packet(decoder, track_index, counter[DEMUX_COUNTER], pts)==false)
+	{
+		throw std::runtime_error("fail to feed_decoder_with_packet");
+	}
+	if(feed_encoder_with_packet(decoder, encoder, counter[DECODE_COUNTER])==false)
+	{
+		throw std::runtime_error("fail to feed_encoder_with_packet");
+	}
+	if(feed_muxer_with_packet(encoder, muxer_track_index, counter[ENCODE_COUNTER])==false)
+	{
+		throw std::runtime_error("fail to feed_muxer_with_packet");
+	}
 }
 ```
 
