@@ -2,7 +2,6 @@
 
 1. [Application 개요](#brief)
 1. [화면 구현](#views)
-1. [Transcoder Model 구현](#model)
 1. [Media Demuxer, Media Codec, Media Muxer 활용](#engine)
 1. [Transcoding](#transcoding)
 1. [빌드 및 실행](#build)  
@@ -19,8 +18,28 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 
 ## <a name="views"></a>화면 구현
 
+* Transcoding 대상 파일 선택 화면
 
-## <a name="model"></a>Transcoder Model 구현
+> [VideoListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/videolistview.h)
+> [VideoListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/videolistview.cpp)
+ 
+
+* Transcoding 대상 파일 선택 화면
+
+> [VideoListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/videolistview.h)
+> [VideoListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/videolistview.cpp)
+
+* 선택한 Video 파일 상세 정보 제공 화면
+
+> [InfoView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/infoview.h)
+> [InfoView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/infoview.cpp)
+
+
+* Transcoding Option 선택 화면
+
+> [OptionView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/optionview.h)
+> [OptionView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/optionview.cpp)
+
 
 ## <a name="engine"></a>Media Demuxer, Media Codec, Media Muxer 활용
 
