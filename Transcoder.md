@@ -22,12 +22,6 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 
 > [VideoListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/videolistview.h)
 > [VideoListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/videolistview.cpp)
- 
-
-* Transcoding 대상 파일 선택 화면
-
-> [VideoListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/videolistview.h)
-> [VideoListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/videolistview.cpp)
 
 * 선택한 Video 파일 상세 정보 제공 화면
 
