@@ -15,7 +15,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 
 을 변경하여 새로운 동영상을 만들어 주는 기능을 수행한다. 
 
-개발자는 Transcoder Application을 통해 Tizen 3.0에 새롭게 추가된 Media Demuxer와 Media Muxer 사용법뿐만 아니라, Media Codec, Media Transformer의 활용 예도 확인할 수 있다. 
+개발자는 Transcoder Application을 통해 Tizen 3.0에 새롭게 추가된 Media Demuxer와 Media Muxer 사용법뿐만 아니라, Tizen 2.4 feature 인 Media Codec, Media Transformer의 활용 예도 확인할 수 있다. 
 
 ## <a name="views"></a>화면 구현
 
@@ -553,7 +553,8 @@ void TranscodingEngine::prepare(const char* srcfilename, unsigned int duration, 
 	for(int i = 0; i < MAX_CODEC; ++i)
 		create_codec(i, option[i]);
 	create_muxer(srcfilename);
-	create_resizer(option[VIDEO_ENCODER].venc.width, option[VIDEO_ENCODER].venc.height);
+	if(option[VIDEO_ENCODER].venc.width != option[VIDEO_DECODER].vdec.width || option[VIDEO_ENCODER].venc.height != option[VIDEO_DECODER].vdec.height)
+		create_resizer(option[VIDEO_ENCODER].venc.width, option[VIDEO_ENCODER].venc.height);
 }
 ```
 
@@ -669,11 +670,83 @@ void TranscodingEngine::transcoding()
 
 >>* 각 track에 대한 처리는 아래와 같이 진행된다.
 
->>> 1. `feed_decoder_with_packet`: demuxer로부터 encoded packet을 읽어와 decoder의 input queue에 넣어준다.
+>>>* `feed_decoder_with_packet`: demuxer로부터 encoded packet을 읽어와 decoder의 input queue에 넣어준다.
 
->>> 1. `feed_encoder_with_packet`: decoder로부터 decoding된 packet을 읽어와 encoder의 input queue에 넣어준다. image의 경우 필요하다면 image transform을 활용하여 resizing 해준다. 
+>>> ```{.c++}
+bool TranscodingEngine::feed_decoder_with_packet(CodecBase* decoder, int track_index, int& count, unsigned int& pts)
+{
+	media_packet_h demux_packet = NULL;
+	if(m_demuxer->IsEoS(track_index) == true)
+		return true;
+	if(m_demuxer->ReadSeample(track_index, &demux_packet))
+	{
+		++count;
+		pts = get_pts_in_msec(demux_packet);
+		dlog_print(DLOG_DEBUG, "TranscodingEngine", "%dth demuxed packet [pts:%u]", count, pts);
+		if(!decoder->InsertPacket(demux_packet))
+		{
+			dlog_print(DLOG_ERROR, "TranscodingEngine", "while putting the %d th packet to the decoder", count);
+			return false;
+		}
+	}
+	return true;
+}
+```
 
->>> 1. `feed_muxer_with_packet`: encoder로부터 encoding된 packet을 읽어와 muxer를 통해 write한다. 
+>>>* `feed_encoder_with_packet`: decoder로부터 decoding된 packet을 읽어와 encoder의 input queue에 넣어준다. image의 경우 필요하다면 image transform을 활용하여 resizing 해준다. 
+
+>>> ```{.c++}
+bool TranscodingEngine::feed_encoder_with_packet(CodecBase* decoder, CodecBase* encoder, int& count)
+{
+	media_packet_h decoded_packet = NULL;
+	if(decoder->IsEoS()==true)
+		return true;
+	if(decoder->GetPacket(decoded_packet))
+	{
+		++count;
+		dlog_print(DLOG_DEBUG, "TranscodingEngine", "%dth decoded packet", count);
+		if(m_resizer) //there will be no resizer object if the resolutions of a source and a target video are identical
+		{
+			if(resize_resolution_if_image(&decoded_packet)==false)
+			{
+				dlog_print(DLOG_ERROR, "TranscodingEngine", "while resizing the %d th packet", count);
+				return false;
+			}
+		}
+		if(encoder->InsertPacket(decoded_packet)==false)
+		{
+			dlog_print(DLOG_ERROR, "TranscodingEngine", "while putting the %d th packet to the encoder", count);
+			return false;
+		}
+	}
+	return true;
+}
+```
+
+>>>* `feed_muxer_with_packet`: encoder로부터 encoding된 packet을 읽어와 muxer를 통해 write한다. 
+
+>>> ```{.c++}
+bool TranscodingEngine::feed_muxer_with_packet(CodecBase* encoder, int muxer_track_index, int& count)
+{
+	bool bret = true;
+	if(encoder == NULL)
+		return false;
+	media_packet_h encoded_packet;
+	if(encoder->IsEoS()==false)
+	{
+		if(encoder->GetPacket(encoded_packet))
+		{
+			++count;
+			bret = m_muxer->WriteSample(muxer_track_index, encoded_packet);
+			media_packet_destroy(encoded_packet);
+			dlog_print(DLOG_DEBUG, "TranscodingEngine", "%dth encoded packet", count);
+		}
+	}
+	return bret;
+}
+```
+
+>>* 위 과정중 하나라도 실패하면 process_track은 exception을 발생시키고 transcoding을 종료한다.
 
 >> ```{.c++}
 void TranscodingEngine::process_track(int track_index, int muxer_track_index, CodecBase* decoder, CodecBase* encoder, int counter[], unsigned int& pts)
