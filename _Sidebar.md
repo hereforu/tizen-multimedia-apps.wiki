@@ -17,9 +17,7 @@
 1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#build)
 
 #[Transcoder](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder)  
-1. [개발 환경 구축](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#systems)
-1. [미디어 컨텐츠 API 시작하기(Video)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#mediacontent)
-1. [Transcoder 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#transcoder)
-1. [Transcoder Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#model)
-1. [Transcoder EFL](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#efl)
-1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#build)  
+1. [Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#brief)
+1. [화면 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#views)
+1. [Media Demuxer, Media Codec, Media Muxer 활용](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#engine)
+1. [Transcoding](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#transcoding)
