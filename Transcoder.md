@@ -4,7 +4,7 @@
 1. [화면 구현](#views)
 1. [Media Demuxer, Media Codec, Media Muxer 활용](#engine)
 1. [Transcoding](#transcoding)
-1. [빌드 및 실행](#build)  
+
 
 ## <a name="brief"></a>Application 개요
 Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 선택하면 
@@ -780,6 +780,3 @@ void TranscodingEngine::process_track(int track_index, int muxer_track_index, Co
 	}
 }
 ```
-
-## <a name="build"></a>빌드 및 실행
-
