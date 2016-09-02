@@ -5,8 +5,6 @@
 1. [OpenAL 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#model)
 1. [3D Audio Manager UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#efl)
-1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#build)  
-
 
 
 ## <a name="systems"></a>개발 환경 구축
@@ -802,11 +800,3 @@ void MainView::locateobjects()
 | ResetSource() | Room을 초기화한다 |
 | PushSource() | 소스를 Room 객체에 추가한다 |
 ***
-
-## <a name="build"></a>빌드 및 실행
-> [tizen-multimedia-apps/audiomanager/](https://github.com/hereforu/tizen-multimedia-apps/tree/master/audiomanager)
-
-1. tizen-multimedia-apps/audiomanager/ 폴더 다운로드
-1. tizen project를 생성
-1. 다운받은 폴더를 import
-1. APP 실행
