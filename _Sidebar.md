@@ -6,7 +6,7 @@
 1. [OpenAL 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#model)
 1. [3D Audio Manager UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#efl)
-1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#build)  
+
 
 #[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
 1. [개발 환경 구축](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#systems)
@@ -14,7 +14,7 @@
 1. [Exif 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#model)
 1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#efl)
-1. [빌드 및 실행](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#build)
+
 
 #[Transcoder](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder)  
 1. [Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#brief)
