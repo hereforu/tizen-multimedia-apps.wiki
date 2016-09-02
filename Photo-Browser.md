@@ -5,7 +5,6 @@
 1. [Exif 이란?](#exif)
 1. [Model 구현](#model)
 1. [Photo Browser EFL](#efl)
-1. [빌드 및 실행](#build)
 
 ## <a name="systems"></a> 개발 환경 구축  
 Tizen Native App을 개발하기 위해 가장 먼저 해야 할 일은 [Tizen SDK](https://developer.tizen.org/)를 download 받아 설치하여 개발 환경을 구축하는 것이다.  
@@ -244,15 +243,4 @@ void EXIF::build_taglist()
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-create_exif_page.png)
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-exif.png)
 ![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-slideshow_page.png)
-
-
-## <a name="build"></a> 빌드 및 실행
-
-> [tizen-multimedia-apps/phtobrowser](https://github.com/hereforu/tizen-multimedia-apps/tree/master/photobrowser)
-
-1. git을 이용하여 tizen-multimedia-apps/phtobrowser 다운로드  
-1. tizen sdk에서 tizen project 생성  
-1. 다운로드한 폴더를 import  
- :exclamation: ```.project``` 파일이 없어서 import가 되지 않는다면 기본 템플릿을 생성 후 소스코드 추가  
-1. App 실행  
 
