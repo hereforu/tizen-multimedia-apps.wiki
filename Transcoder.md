@@ -34,6 +34,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 > [OptionView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/optionview.h)
 > [OptionView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/optionview.cpp)
 
+![transcoder views](https://github.com/hereforu/tizen-multimedia-apps/raw/master/Wiki%20Images/views.png)
 
 ## <a name="engine"></a>Media Demuxer, Media Codec, Media Muxer 활용
 
