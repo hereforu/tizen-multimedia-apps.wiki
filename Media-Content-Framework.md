@@ -23,7 +23,7 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 
 
 ***
-### Pre-requisites
+### 권한 추가
 ```tizen-manifest.xml```에 권한을 추가해야한다.  
 
 ```xml
@@ -37,8 +37,8 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 
 ### 활용 예
 
->```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다.  
-
+> [mediacontentcontroller.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/mediacontentcontroller.h)
+> [mediacontentcontroller.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/common/mediacontentcontroller.cpp)
 
 #### Database 연결
 
