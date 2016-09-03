@@ -141,7 +141,7 @@ static bool app_create(void *data)
 }
 ```
 
-* MultimediaApp은 Singleton으로서, 각 View는 MultimediaApp을 통해서 Model을 얻을 수 있으며 View Navigation Interface를 제공하여 어디서든 View간 전환이 가능하도록 하였다.
+* MultimediaApp은 Singleton으로서, 각 View는 MultimediaApp을 통해서 Model을 얻을 수 있다. 또한 MOVE_NEXTVIEW, MOVE_PREVVIEW Macro를 제공하여 어디서든 View간 전환이 가능하도록 하였다.
 
 ```{.c++}
 class MultimediaApp : public TemplateSingleton<MultimediaApp>
@@ -155,6 +155,9 @@ public:
 	Model* GetModel();
         ...
 };
+
+#define MOVE_NEXTVIEW MultimediaApp::GetInstance()->MoveNextView()
+#define MOVE_PREVVIEW MultimediaApp::GetInstance()->MovePrevView()
 ```
 
 
