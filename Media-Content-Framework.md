@@ -1,0 +1,1 @@
+Tizen에서는 Media Content를 활용하여 기기에 저장되어 있는 Multimedia content에 접근할 수 있다. 개발하고자 하는 3개의 Sample App이 모두 Multimedia content를 활용한 것으로 Media Content 활용 방법을 먼저 소개하고자 한다. 
