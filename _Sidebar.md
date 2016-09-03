@@ -6,16 +6,18 @@
 
 ###[Media Content Framework](https://github.com/hereforu/tizen-multimedia-apps/wiki/Media-Content-Framework)
 
+###[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
+1. [libExif](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
+1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#model)
+1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#efl)
+
+
 ###[3D Audio Manager](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager)
 1. [OpenAL 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#model)
 1. [3D Audio Manager UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#efl)
 
 
-###[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
-1. [libExif](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
-1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#model)
-1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#efl)
 
 
 ###[Transcoder](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder)  
