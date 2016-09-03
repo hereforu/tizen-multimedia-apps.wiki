@@ -35,7 +35,7 @@ Media items(이미지, 오디오 그리고 비디오)에 대한 메타데이터 
 </privileges>
 ``` 
 
-### 소스 코드
+### 활용 예
 
 >```<mediacontentcontroller.h>```와 ```<mediacontentcontroller.cpp>```를 다룬다.  
 
