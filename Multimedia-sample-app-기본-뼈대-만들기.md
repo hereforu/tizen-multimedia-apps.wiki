@@ -125,3 +125,37 @@ int main(int argc, char *argv[])
 <img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure2.png" width="400">
 </p>
 위 그림과 같이 공통 Code는 간단한 구조를 가지고 있다. 각 Page의 화면 구성을 [View](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/view.h)에서 담당하고 View에서 보여주는 Data는 [Model](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/model.h)을 통해서 관리하고 접근할 수 있도록 한다. [Frame](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/frame.h)은 전체 Window와 View간 navigation을 담당하고, 전체 객체에 대한 관리와 System Event 처리는 [MultimediaApp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/multimediaapp.h)이 담당한다.  
+
+* Model과 View는 각 application에 따라 그 구현이 달라지므로 Model과 View class를 상속받아 각각 구현해야 한다. 구현한 class들은 app_create에서 다음과 같이 생성하여 기본 뼈대 구조와 연결한다. 아래 예제는 실제 Transcoder Application 구현 예로서 3개의 서로 다른 View를 생성하여 연결하고 있다.
+
+```{.c++}
+static bool app_create(void *data)
+{
+	MultimediaApp *app = (MultimediaApp *)data;
+	Model* model = (Model*)new TranscoderModel;
+	std::vector<View*> views;
+	views.push_back(new VideoListView);
+	views.push_back(new InfoView);
+	views.push_back(new OptionView);
+	return app->HandlerAppCreate(model, views);
+}
+```
+
+* MultimediaApp은 Singleton으로서, 각 View는 MultimediaApp을 통해서 Model을 얻을 수 있으며 View Navigation Interface를 제공하여 어디서든 View간 전환이 가능하도록 하였다.
+
+```{.c++}
+class MultimediaApp : public TemplateSingleton<MultimediaApp>
+{
+public:
+	MultimediaApp();
+	virtual ~MultimediaApp();
+	//change view
+	void MoveNextView();
+	void MovePrevView();
+	Model* GetModel();
+        ...
+};
+```
+
+
+
