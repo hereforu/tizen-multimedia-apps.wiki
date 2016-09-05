@@ -55,27 +55,6 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 | ExifLog | Log 상태 정보 |
 
 
-* 주요기능 
-
->* Loading the Exif data : JPEG 파일로부터 Exif 정보 검색, 썸네일 이미지 검색<br>
-
->* Adding Exif data : Exif 정보 저장<br>
-
->* Updating the Exif data : Exif 정보 수정 및 저장<br>
-
->* Copying the Exif data : 다른 JPEG 파일로 Exif 정보 복사
-
->
-| Interfaces | Description |
-| ---------- | ----------- |
-| _ExifManagerObject_ | Tizen 플랫폼 위에서 나타나는 인터페이스.<br>exif객체를 이용하여 JPEG파일에 있는 Exif data 접근 가능|
-| _ExifManager_ | _ExifInformation_ 객체를 검색하고, Exif data를 JPEG 파일에 저장<br> ```getExifInfo``` : _ExifInformation_ 객체를 가져와서 수정 가능<br> ```saveExifInfo``` : Exif data를 저장<br> ```getThumbnail``` : JPEG파일의 Thumbnail을 가져옴 |
-| _ExifInit_ | _ExifInformation_ 속성에 대한 상세한 정보가 담긴 Dictionary |
-| _ExifInformation_ | Exif tag에 대한 정보 |
-| _ExifInformationSuccessCallback_ | _ExifInformation_에 대한 접근이 성공했음을 알림<br>```Exif.getExifInfo()```에서 사용 |
-| _ExifThumbnailSuccessCallback_ | _ExifThumbnail_에 대한 접근이 성공했음을 알림<br>```Exif.getThumbnail()```에서 사용 |
-
-
 * EXIF Class 구현
 > libExif를 활용하여 사진으로부터 Exif 정보를 읽고 구조화하여 제공하는 Class
 
@@ -106,7 +85,9 @@ public:
 	const char* GetTagName(int index);
 	const char* GetValue(int index);
 private:	
-	...
+	ExifData* m_data;
+        std::vector<ExifTag_Value> m_supported_tag_and_values;	
+	std::vector<ExifTagCollection> m_contents;
 };
 ```
 
@@ -142,69 +123,27 @@ typedef struct _ExifTagCollection
 }ExifTagCollection;
 ```
 
- 
+>>* `exif_data_foreach_content` 함수는 등록된 callback 함수로 `ExifContent`를 전달해준다. 연쇄적으로 `exif_content_foreach_entry`함수를 통해서 `ExifContent`로부터 `ExifEntry`를 추출한다.
 
-## <a name="model"></a> Photo Browser Model 구현
-
-###Model의 역할
-1. Media Content의 함수를 호출하여 기기내의 미디어 컨텐츠의 path를 가져온다.
-1. 컨텐츠의 path를 View로 전달한다.
-
-###소스코드
-
-#### EXIF
-
-```c++
-bool EXIF::Create(const char* imagefilename)
-{
-//	AppTool::Assert(m_data == NULL);
-	m_data = exif_data_new_from_file(imagefilename);
-	if(m_data == NULL)
-	{
-		dlog_print(DLOG_DEBUG, "EXIF", "there is no exif [%s]", imagefilename);
-		return false;
-	}
-	dlog_print(DLOG_DEBUG, "EXIF", "exif_data_new_from_filep m_data[%p]", m_data);
-	build_contents_entries();
-	build_taglist();
-	return true;
-}
-```
-| Function | Description |
-| -------- | ----------- |
-| exif_data_new_from_file() | 새로운 __Exifdata__를 할당하여 Exif 정보를 파일로부터 불러옴 |
-
-```c++
+>> ```{.c++}
 void EXIF::build_contents_entries()
 {
 	exif_data_foreach_content(m_data, foreach_content_cb, (void*)this);
 }
-```
-
-```c++
 void EXIF::foreach_content(ExifContent* content)
 {
-	m_contents.push_back(ExifC(content));
+	m_contents.push_back(ExifTagCollection(content));
 	exif_content_foreach_entry(content, foreach_entry_cb, (void*)this);
-
 }
-```
-| Function | Description |
-| -------- | ----------- |
-| exif_data_foreach_content() | 각각의 IFD에 ```foreach_content_cb``` 호출 |
-| exif_content_foreach_entry() | 각각의 태그에 ```foreach_entry_cb``` 호출 |
-
-
-```c++
+void EXIF::foreach_entry(ExifEntry* entry)
+{
+	m_contents.back().entries.push_back(entry);
+}
 void EXIF::foreach_content_cb(ExifContent* content, void* data)
 {
 	EXIF* exif = (EXIF*)data;
 	exif->foreach_content(content);
 }
-
-```
-
-```c++
 void EXIF::foreach_entry_cb(ExifEntry* entry, void* data)
 {
 	EXIF* exif = (EXIF*)data;
@@ -212,24 +151,100 @@ void EXIF::foreach_entry_cb(ExifEntry* entry, void* data)
 }
 ```
 
-```c++
-void EXIF::build_taglist()
+
+
+* EXIFCreator Class 구현
+> Exif Data를 만들어 사진 파일에 삽입하는 Class
+
+> [exifcreator.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/exifcreator.h)
+> [exifcreator.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/exifcreator.cpp)
+
+>* 모든 항목에 대해서 tag를 만들 수 있으나, Sample App에서는 Resolution과 Comment만 구현되어 있다. 
+
+> ```{.c++}
+#include <libexif/exif-data.h>
+class EXIFCreator
 {
-	for(unsigned int c = 0; c < m_contents.size(); ++c)
-	{
-		ExifIfd ifdid = exif_content_get_ifd(m_contents[c].content);
-		for(unsigned int e = 0; e < m_contents[c].entries.size(); ++e)
-		{
-			m_supportedtags.push_back( ExifTagID_Name( m_contents[c].entries[e],
-					exif_tag_get_name_in_ifd(m_contents[c].entries[e]->tag, ifdid)
-			));
-		}
-	}
+public:
+	EXIFCreator();
+	~EXIFCreator();
+	bool Create(const char* jpegfilename);
+	void AddResolution(int width, int height);
+	void AddComment(const char* text);
+	void WriteExif();
+        ...
+private:
+        ExifData* m_data;
+};
+```
+
+>* `create_exifdata`를 통해 비어 있는 `ExifData`를 생성한다.
+  
+> ```{.c++}
+bool EXIFCreator::Create(const char* jpegfilename)
+{
+	if((m_data = create_exifdata())==NULL)
+		return false;
+	m_jpegfilename = jpegfilename;
+	return true;
 }
 ```
-| Function | Description |
-| -------- | ----------- |
-| exif_content_get_ifd() | 주어진 컨텐츠를 찾아 IFD를 반환한다 |
-| exif_tag_get_name_in_ifd() | 주어진 IFD의 태그 이름을 반환한다 |
+ 
+>* `WriteExif`는 원본 이미지 파일에서 jpeg data를 읽고, exif block을 구성한 후, 두 data를 결합하는 과정으로 진행된다.
+  
+> ```{.c++}
+bool EXIFCreator::WriteExif()
+{
+	...
+	try
+	{
+		readjpegfile(m_jpegfilename.c_str(), &image_data, &image_data_len);
+		getexifblock(&exif_data, &exif_data_len);
+		writejpegfile_with_exif(m_jpegfilename.c_str(), exif_data, exif_data_len, image_data, image_data_len);
+	}
+	catch(const std::runtime_error& e)
+	{
+		dlog_print(DLOG_ERROR, "EXIF", e.what());
+	        ...
+	}
+```
+
+>>* `readjpegfile` ...
+
+>> ```{.c++}
+void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_data, unsigned int* length)
+{
+	FILE* fp = fopen(jpegfilename, "rb");
+	if(fp == NULL)
+	{
+		throw std::runtime_error("fail to open a file for reading");
+	}
+	if(fseek(fp, 0, SEEK_END) != 0)
+	{
+		fclose(fp);
+		throw std::runtime_error("fail to fseek to the end ");
+	}
+	const int image_start_offset = 20; //from SOI (FF D8)!! offset is 20 generally
+	*length = ftell(fp)-image_start_offset;
+	if(fseek(fp, image_start_offset, SEEK_SET) != 0)
+	{
+		fclose(fp);
+		throw std::runtime_error("fail to fseek to the first of the file");
+	}
+	*jpeg_data = (unsigned char*)malloc(*length);
+	if(*jpeg_data == NULL)
+	{
+		fclose(fp);
+		throw std::runtime_error("out of memory to make the buffer");
+	}
+	if(fread(*jpeg_data, 1, *length, fp) != *length)
+	{
+		fclose(fp);
+		throw std::runtime_error("fail to read the content");
+	}
+	fclose(fp);
+}
+```
+
 
 
