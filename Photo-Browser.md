@@ -1,9 +1,39 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 2. Photo Browser**
 
+1. [PhotoBrowser App 개요](#brief)
+1. [화면 구성](#views)
 1. [libExif](#exif)
-1. [Model 구현](#model)
+1. [Model](#model)
 1. [Photo Browser EFL](#efl)
 
+
+## <a name="brief"></a> PhotoBrowser Application 개요
+
+PhotoBrowser Application은 단말에 저장되어 있는 JPEG사진 중 하나를 선택하면
+사진에 포함되어 있는 EXIF 정보를 분석하여 보여주는 Application이다. 만일 EXIF가 사진에 포함되어 있지 않다면 EXIF Data block을 생성하여 사진에 삽입하는 기능과 Slide Show 기능 또한 제공한다. 
+
+개발자는 PhotoBrowser Application을 통해 Tizen Native 개발 환경에서 LibExif의 활용 예를 확인할 수 있다.
+
+## <a name="views"></a> 화면 구성
+
+* ImageListView: 사진 파일 선택 화면
+
+> [ImageListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/imagelistview.h)
+> [ImageListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/imagelistview.cpp)
+
+* InfoView: 선택한 사진 파일 EXIF 정보 제공 화면
+
+> [InfoView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/infoview.h)
+> [InfoView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/infoview.cpp)
+
+
+* ImageView: Slide Show 화면
+
+> [ImageView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/imageview.h)
+> [ImageView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/imageview.cpp)
+
+
+[photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
 
 ## <a name="exif"></a> libExif
 
