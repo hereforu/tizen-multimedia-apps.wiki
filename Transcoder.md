@@ -1,18 +1,18 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 3. Transcoder**
 
-1. [Application 개요](#brief)
+1. [Transcoder Application 개요](#brief)
 1. [화면 구성](#views)
 1. [Media Demuxer, Media Codec, Media Muxer 활용](#engine)
 1. [Transcoding](#transcoding)
 
 
-## <a name="brief"></a>Application 개요
+## <a name="brief"></a>Transcoder Application 개요
 Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 선택하면 
 * video codec
 * video resolution
 * audio codec
 
-을 변경하여 새로운 동영상을 생성하여 파일로 저장하는 기능을 수행한다. 
+을 변경하여 새로운 동영상을 생성하여 파일로 저장하는 Application이다. 
 
 개발자는 Transcoder Application을 통해 Tizen 3.0에 새롭게 추가된 Media Demuxer와 Media Muxer 사용법뿐만 아니라, Tizen 2.4 feature 인 Media Codec, Media Transformer의 활용 예도 확인할 수 있다. 
 
