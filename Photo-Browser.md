@@ -2,7 +2,7 @@
 
 1. [PhotoBrowser Application 개요](#brief)
 1. [화면 구성](#views)
-1. [libExif](#exif)
+1. [libExif 활용](#exif)
 1. [Model](#model)
 
 ## <a name="brief"></a> PhotoBrowser Application 개요
@@ -34,7 +34,7 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 
 ![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
 
-## <a name="exif"></a> [libExif](http://libexif.sourceforge.net/)
+## <a name="exif"></a> [libExif 활용](http://libexif.sourceforge.net/)
 
 * EXIF의 메타데이터 : 카메라 제조사, 카메라 모델, 회전 방향, 날짜와 시간 정보, ISO, GPS 정보 등 다양한 정보를 담고 있다. 또한 디바이스 제조사에 따른 전용 정보를 담을 수 있는 MakerNote 영역도 별도로 정의되어 있다. 
 
@@ -75,6 +75,50 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 | _ExifInformationSuccessCallback_ | _ExifInformation_에 대한 접근이 성공했음을 알림<br>```Exif.getExifInfo()```에서 사용 |
 | _ExifThumbnailSuccessCallback_ | _ExifThumbnail_에 대한 접근이 성공했음을 알림<br>```Exif.getThumbnail()```에서 사용 |
 
+
+* EXIF 구현
+
+> [exif.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/exif.h)
+> [exif.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/exif.cpp)
+
+>* exif class는 image에 포함되어 있는 exif 정보를 읽어 제공하는 기능을 담당한다.
+
+> ```{.c++}
+#include <libexif/exif-data.h>
+typedef ExifEntry* TagHandle;
+typedef struct _ExifTagID_Name
+{
+	_ExifTagID_Name(TagHandle _htag, const char* _name)
+	:htag(_htag), name(_name)
+	{}
+	TagHandle htag;
+	std::string name;
+}ExifTagID_Name;
+typedef struct _ExifC
+{
+	_ExifC(ExifContent* _content)
+	:content(_content)
+	{}
+	ExifContent* content;
+	std::vector<ExifEntry*> entries;
+}ExifC;
+class EXIF
+{
+public:
+	EXIF();
+	~EXIF();
+	bool Open(const char* imagefilename);
+	void Close();
+	bool IsOpened();
+	std::vector<ExifTagID_Name>& GetSupportedTagList();
+	std::string GetValue(ExifTagID_Name& tag);
+	void UpdateValue(int tagid, const char* value);
+private:	
+	...
+};
+```
+
+>* `Demuxer::Create`에서는 `mediademuxer_create`를 통해 demuxer를 생성하고, EoS(End of Stream)와 Error Event를 받기 위한 Callback 함수를 `mediademuxer_set_eos_cb`와 `mediademuxer_set_error_cb`로 각각 등록한다. 위 과정이 성공하면 demuxing할 file을 `mediademuxer_set_data_source`를 통해 설정하고 `mediademuxer_prepare` 함수를 통해 demuxer 상태를 MEDIADEMUXER_STATE_IDLE에서 MEDIADEMUXER_STATE_READY로 변경한다.
 
 ## <a name="model"></a> Photo Browser Model 구현
 
