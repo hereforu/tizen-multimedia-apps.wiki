@@ -34,12 +34,26 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 
 ![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
 
-## <a name="exif"></a> libExif
+## <a name="exif"></a> [libExif](http://libexif.sourceforge.net/)
 
-* 자세한 내용은 [LibExif Library References](http://libexif.sourceforge.net/) 를 참고한다.
+* EXIF의 메타데이터 : 카메라 제조사, 카메라 모델, 회전 방향, 날짜와 시간 정보, ISO, GPS 정보 등 다양한 정보를 담고 있다. 또한 디바이스 제조사에 따른 전용 정보를 담을 수 있는 MakerNote 영역도 별도로 정의되어 있다. 
 
-#### 1.JPEG 파일의 Exif 정보 조작에 대한 메소드와 인터페이스를 제공한다. 파일이 변경되더라도 메타데이터를 보존한다.
-#### 2.EXIF의 메타데이터 : 카메라 제조사, 카메라 모델, 회전 방향, 날짜와 시간 정보, ISO, GPS 정보 등
+* libExif는 Image로부터 Exif 정보를 읽고 쓰는 기능을 제공하는 널리 쓰이고 있는 Open source library 이다. Tizen은 libExif를 개발자가 직적 사용하도록 노출하여 Exif 관련 기능을 쉽게 구현할 수 있도록 하고 있다.  
+
+* Primary Data Structures
+
+![exif_primary_ds](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_primary_ds.png)
+
+| 항목 | Description |
+| ---- | ----------- |
+| ExifLoader | file이나 memory 에서 불러진 파일의 상태 |
+| ExifData | 이미지 파일에 담긴 Exif data |
+| ExifContent | 하나의 IFD에 담긴 모든 Exif 태그 |
+| ExifEntry | 하나의 태그에 담긴 데이터 |
+| ExifMnoteData | MakerNote 태그에 있는 모든 data |
+| ExifLog | Log 상태 정보 |
+
+
 #### 3. 주요기능 :
 2. Loading the Exif data : JPEG 파일로부터 Exif 정보 검색, 썸네일 이미지 검색<br>
 2. Adding Exif data : Exif 정보 저장<br>
