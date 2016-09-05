@@ -110,10 +110,39 @@ private:
 };
 ```
 
+>* `EXIF::Open`에서는 Exif가 포함되어 있는 사진 파일에서 Tag와 그 값들을 추출하여 `ExifTag_Value` vector를 구축한다.  
 
->* libExif에서는 각 tag와 그 value를 ExifEntry라는 구조체에 담고 있다. 
+>> ```{.c++}
+bool EXIF::Open(const char* imagefilename)
+{
+	m_data = exif_data_new_from_file(imagefilename);
+	if(m_data == NULL)
+	{
+		dlog_print(DLOG_DEBUG, "EXIF", "there is no exif [%s]", imagefilename);
+		return false;
+	}
+	build_contents_entries();
+	build_taglist();
+	return true;
+}
+```
+ 
+>>* `exif_data_new_from_file` 함수를 통해 사진 파일에서 ExifData 구조체를 얻어낸다. ExifData 객체는 이후 ExifContent 구조체를 얻는데 사용되므로 멤버 변수로 관리한다. ExifData를 얻지 못하는 경우는 Exif가 사진 파일에 포함되어 있지 않음을 의미한다.
 
->* `EXIF::Open`에서는 Exif가 포함되어 있는 사진 파일에서 Tag와 그 값들을 추출하여 `ExifTag_Value` vector를 구축한다.   
+>>* `build_contents_entries`는 ExifData로부터 ExifContent를 얻고, ExifContent로부터 ExifEntry를 얻어 구조화하는 함수이다. ExifContent와 ExifEntry는 계층적 관계가 있으므로 ExifTagCollection과 같은 구조를 만들어 관리한다.
+
+>> ```{.c++}
+typedef struct _ExifTagCollection
+{
+	_ExifTagCollection(ExifContent* _content)
+	:content(_content)
+        {}
+	ExifContent* content;
+	std::vector<ExifEntry*> entries;
+}ExifTagCollection;
+```
+
+ 
 
 ## <a name="model"></a> Photo Browser Model 구현
 
