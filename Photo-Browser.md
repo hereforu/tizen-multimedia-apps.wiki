@@ -1,11 +1,9 @@
 # ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 2. Photo Browser**
 
-1. [PhotoBrowser App 개요](#brief)
+1. [PhotoBrowser Application 개요](#brief)
 1. [화면 구성](#views)
 1. [libExif](#exif)
 1. [Model](#model)
-1. [Photo Browser EFL](#efl)
-
 
 ## <a name="brief"></a> PhotoBrowser Application 개요
 
@@ -158,19 +156,4 @@ void EXIF::build_taglist()
 | exif_content_get_ifd() | 주어진 컨텐츠를 찾아 IFD를 반환한다 |
 | exif_tag_get_name_in_ifd() | 주어진 IFD의 태그 이름을 반환한다 |
 
-
-
-## <a name="efl"></a> Photo Browser EFL
-
-
-#### Photo Browser 기본 화면  
-> 기기에 저장된 이미지 파일을 불러 리스트로 만든다.
-
-
-
-
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-genlist_page.png)
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-create_exif_page.png)
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-exif.png)
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/photo-slideshow_page.png)
 
