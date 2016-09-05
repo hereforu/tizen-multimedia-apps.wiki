@@ -76,32 +76,26 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 | _ExifThumbnailSuccessCallback_ | _ExifThumbnail_에 대한 접근이 성공했음을 알림<br>```Exif.getThumbnail()```에서 사용 |
 
 
-* EXIF 구현
+* EXIF Class 구현
+> libExif를 활용하여 사진으로부터 Exif 정보를 읽고 구조화하여 제공하는 Class
 
 > [exif.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/exif.h)
 > [exif.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/exif.cpp)
 
->* exif class는 image에 포함되어 있는 exif 정보를 읽어 제공하는 기능을 담당한다.
+>* libExif를 사용하기 위해서는 `<libexif/exif-data.h>`를 include 해야 한다.
+
+>* libExif에서는 각 tag와 그 value를 ExifEntry라는 구조체에 담고 있다. 
 
 > ```{.c++}
-#include <libexif/exif-data.h>
-typedef ExifEntry* TagHandle;
-typedef struct _ExifTagID_Name
+typedef struct _ExifTag_Value
 {
-	_ExifTagID_Name(TagHandle _htag, const char* _name)
-	:htag(_htag), name(_name)
+	_ExifTag_Value(const char* _name, const char* _value)
+	:name(_name), value(_value)
 	{}
-	TagHandle htag;
 	std::string name;
-}ExifTagID_Name;
-typedef struct _ExifC
-{
-	_ExifC(ExifContent* _content)
-	:content(_content)
-	{}
-	ExifContent* content;
-	std::vector<ExifEntry*> entries;
-}ExifC;
+	std::string value;
+}ExifTag_Value;
+
 class EXIF
 {
 public:
@@ -110,9 +104,9 @@ public:
 	bool Open(const char* imagefilename);
 	void Close();
 	bool IsOpened();
-	std::vector<ExifTagID_Name>& GetSupportedTagList();
-	std::string GetValue(ExifTagID_Name& tag);
-	void UpdateValue(int tagid, const char* value);
+	unsigned int GetNumTags();
+	const char* GetTagName(int index);
+	const char* GetValue(int index);
 private:	
 	...
 };
