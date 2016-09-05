@@ -33,7 +33,7 @@ PhotoBrowser Application은 단말에 저장되어 있는 JPEG사진 중 하나�
 > [ImageView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/imageview.cpp)
 
 
-[photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
+[photo_views](tizen-multimedia-apps/Wiki Images/exif_views.png)
 
 ## <a name="exif"></a> libExif
 
