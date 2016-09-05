@@ -24,6 +24,6 @@
 
 ###[Transcoder](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder)  
 1. [Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#brief)
-1. [화면 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#views)
+1. [화면 구성](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#views)
 1. [Media Demuxer, Media Codec, Media Muxer 활용](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#engine)
 1. [Transcoding](https://github.com/hereforu/tizen-multimedia-apps/wiki/Transcoder#transcoding)
