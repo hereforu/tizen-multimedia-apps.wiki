@@ -12,7 +12,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 * video resolution
 * audio codec
 
-을 변경하여 새로운 동영상을 만들어 주는 기능을 수행한다. 
+을 변경하여 새로운 동영상을 생성하여 파일로 저장하는 기능을 수행한다. 
 
 개발자는 Transcoder Application을 통해 Tizen 3.0에 새롭게 추가된 Media Demuxer와 Media Muxer 사용법뿐만 아니라, Tizen 2.4 feature 인 Media Codec, Media Transformer의 활용 예도 확인할 수 있다. 
 
