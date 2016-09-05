@@ -95,7 +95,6 @@ typedef struct _ExifTag_Value
 	std::string name;
 	std::string value;
 }ExifTag_Value;
-
 class EXIF
 {
 public:
