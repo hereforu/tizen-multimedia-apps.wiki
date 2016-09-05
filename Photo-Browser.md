@@ -84,9 +84,8 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 
 >* libExif를 사용하기 위해서는 `<libexif/exif-data.h>`를 include 해야 한다.
 
->* libExif에서는 각 tag와 그 value를 ExifEntry라는 구조체에 담고 있다. 
-
 > ```{.c++}
+#include <libexif/exif-data.h>
 typedef struct _ExifTag_Value
 {
 	_ExifTag_Value(const char* _name, const char* _value)
@@ -111,7 +110,10 @@ private:
 };
 ```
 
->* `Demuxer::Create`에서는 `mediademuxer_create`를 통해 demuxer를 생성하고, EoS(End of Stream)와 Error Event를 받기 위한 Callback 함수를 `mediademuxer_set_eos_cb`와 `mediademuxer_set_error_cb`로 각각 등록한다. 위 과정이 성공하면 demuxing할 file을 `mediademuxer_set_data_source`를 통해 설정하고 `mediademuxer_prepare` 함수를 통해 demuxer 상태를 MEDIADEMUXER_STATE_IDLE에서 MEDIADEMUXER_STATE_READY로 변경한다.
+
+>* libExif에서는 각 tag와 그 value를 ExifEntry라는 구조체에 담고 있다. 
+
+>* `EXIF::Open`에서는 Exif가 포함되어 있는 사진 파일에서 Tag와 그 값들을 추출하여 `ExifTag_Value` vector를 구축한다.   
 
 ## <a name="model"></a> Photo Browser Model 구현
 
