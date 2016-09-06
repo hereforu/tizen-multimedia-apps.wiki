@@ -190,7 +190,7 @@ bool EXIFCreator::Create(const char* jpegfilename)
 }
 ```
 
->>* `create_exifdata`는 libExif 에서 제공하는 함수들을 사용하여 exif data를 생성하고, 몇 가지 option들을 설정한다. 여기에서는 JPEG 압축 이미지 Spec을 준수하고 EXIF Block의 Byte order는 Little Endian으로 설정하였다.
+>>* `create_exifdata`는 libExif 에서 제공하는 함수들을 사용하여 `ExifData`를 생성하고, 몇 가지 option들을 설정한다. 여기에서는 JPEG 압축 이미지 Spec을 준수하고 EXIF Block의 Byte order는 Little Endian으로 설정하였다.
 
 >> ```{.c++}
 ExifData* EXIFCreator::create_exifdata()
@@ -209,6 +209,71 @@ ExifData* EXIFCreator::create_exifdata()
 }
 ```
 
+>* 생성된 `ExifData`에 특정 Tag에 대한 값을 삽입하기 위해서는 Tag를 생성하고, 생성된 Tag에 값을 할당해야 한다. `AddResolution`함수는 ImageWidth, ImageLength Tag를 생성하고 실제 사진의 resolution을 설정하는 함수이다.
+
+> ```{.c++}
+void EXIFCreator::AddResolution(int width, int height)
+{
+	ExifEntry* width_entry = get_or_create_tag_ifnone(m_data, EXIF_IFD_0, EXIF_TAG_IMAGE_WIDTH);
+	setdata(width_entry->data, width_entry->format, width);
+	ExifEntry* length_entry = get_or_create_tag_ifnone(m_data, EXIF_IFD_0, EXIF_TAG_IMAGE_LENGTH);
+	setdata(length_entry->data, length_entry->format, height);
+}
+```
+
+>>* `get_or_create_tag_ifnone`은 생성된 `ExifData`에서 특정 tag를 가져오거나 삽입하는 기능을 수행한다
+
+>> ```{.c++}
+ExifEntry* EXIFCreator::get_or_create_tag_ifnone(ExifData* data, ExifIfd ifd, ExifTag tag)
+{
+	ExifEntry *entry = exif_content_get_entry(data->ifd[ifd], tag);
+	if(entry == NULL) //create one if there is no given tag
+	{
+		entry = exif_entry_new ();
+		entry->tag = tag;
+		exif_content_add_entry (data->ifd[ifd], entry);
+		exif_entry_initialize (entry, tag);
+		exif_entry_unref(entry);
+	}
+	return entry;
+}
+```
+
+>>* 값을 설정할 때는 Tag의 Type에 따라 `exif_set_short`, `exif_set_long`, `exif_set_sshort`, `exif_set_slong` 함수를 사용한다.
+
+>>* Comment와 같이 ASCII string 을 삽입해야 하는 경우엔 `entry->data`를 위한 메모리를 할당해 주어야 한다. `get_or_create_tag_with_memory_ifnone`는 메모리를 할당해야 하는 Tag를 생성해야할 경우 참고할 수 있다. 값 설정은 entry->data에 설정하고자 하는 값 배열을 직접 메모리 복사 해주면 된다. 
+
+>> ```{.c++}
+void EXIFCreator::AddComment(const char* text)
+{
+	int len = strlen(text);
+	char* mem = new char[8+len];
+	memcpy(mem, "ASCII\0\0\0", 8);
+	memcpy(mem+8, text, len);
+	ExifEntry* comment_entry = get_or_create_tag_with_memory_ifnone(m_data, EXIF_IFD_EXIF, EXIF_TAG_USER_COMMENT, 8+len);
+	memcpy(comment_entry->data, mem, 8+len);
+	delete[] mem;
+}
+
+ExifEntry* EXIFCreator::get_or_create_tag_with_memory_ifnone(ExifData* data, ExifIfd ifd, ExifTag tag, unsigned buflength)
+{
+	ExifEntry *entry = exif_content_get_entry(data->ifd[ifd], tag);
+	if(entry == NULL) //create one
+	{
+		ExifMem *mem = exif_mem_new_default();
+		entry = exif_entry_new_mem(mem);
+		entry->data = (unsigned char*)exif_mem_alloc(mem, buflength);
+		entry->size = (size_t)buflength;
+		entry->tag = tag;
+		entry->components = (size_t)buflength;
+		entry->format = EXIF_FORMAT_UNDEFINED;
+		exif_content_add_entry (data->ifd[ifd], entry);
+		exif_mem_unref(mem);
+		exif_entry_unref(entry);
+	}
+	return entry;
+}
+```
 
 >* `WriteExif`는 exif block을 구성한 후, 원본 사진의 Image 부분 앞에 두 data를 결합하는 과정으로 진행된다.
   
