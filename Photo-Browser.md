@@ -189,7 +189,7 @@ bool EXIFCreator::Create(const char* jpegfilename)
 }
 ```
  
->* `WriteExif`는 원본 이미지 파일에서 jpeg data를 읽고, exif block을 구성한 후, 두 data를 결합하는 과정으로 진행된다.
+>* `WriteExif`는 exif block을 구성한 후, 원본 사진의 Image 부분 앞에 두 data를 결합하는 과정으로 진행된다.
   
 > ```{.c++}
 bool EXIFCreator::WriteExif()
@@ -213,35 +213,20 @@ bool EXIFCreator::WriteExif()
 >> ```{.c++}
 void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_data, unsigned int* length)
 {
+	const int image_start_offset = 20; //from SOI (FF D8)!! offset is 20 generally
+	*jpeg_data = NULL;
 	FILE* fp = fopen(jpegfilename, "rb");
 	if(fp == NULL)
 	{
 		throw std::runtime_error("fail to open a file for reading");
 	}
-	if(fseek(fp, 0, SEEK_END) != 0)
-	{
-		fclose(fp);
-		throw std::runtime_error("fail to fseek to the end ");
-	}
-	const int image_start_offset = 20; //from SOI (FF D8)!! offset is 20 generally
-	*length = ftell(fp)-image_start_offset;
-	if(fseek(fp, image_start_offset, SEEK_SET) != 0)
-	{
-		fclose(fp);
-		throw std::runtime_error("fail to fseek to the first of the file");
-	}
-	*jpeg_data = (unsigned char*)malloc(*length);
-	if(*jpeg_data == NULL)
-	{
-		fclose(fp);
-		throw std::runtime_error("out of memory to make the buffer");
-	}
-	if(fread(*jpeg_data, 1, *length, fp) != *length)
-	{
-		fclose(fp);
-		throw std::runtime_error("fail to read the content");
-	}
+	int file_length = get_file_length(fp);
+	*length = read_data_from_to(fp, image_start_offset, file_length-1, jpeg_data);
 	fclose(fp);
+	if(*length == 0)
+	{
+		throw std::runtime_error("fail to readjpegfile");
+	}
 }
 ```
 
