@@ -210,6 +210,8 @@ bool EXIFCreator::WriteExif()
 
 >>* `readjpegfile` ...
 
+
+
 >> ```{.c++}
 void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_data, unsigned int* length)
 {
@@ -230,5 +232,40 @@ void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_da
 }
 ```
 
+>> ```{.c++}
+void EXIFCreator::getexifblock(unsigned char** exif_data, unsigned int* length)
+{
+	exif_data_save_data(m_data, exif_data, length);
+	if(exif_data == NULL)
+		throw std::runtime_error("fail to exif_data_save_data");
+}
+```
+
+>> ```{.c++}
+void EXIFCreator::writejpegfile_with_exif(const char* dstjpegfilename, const unsigned char* exif_data, int exif_data_length, const unsigned char* image_data, int image_data_length)
+{
+	const char exif_header[] = { //exif
+	  0xff, 0xd8, 0xff, 0xe1
+	}; 
+	std::ofstream fout;
+	try
+	{
+		fout.open(dstjpegfilename, std::ios::binary);
+		fout.write(exif_header, sizeof(exif_header));
+		//big-endian according to exif spec
+		fout.put((exif_data_length+2) >> 8);
+		fout.put((exif_data_length+2) & 0xff);
+		fout.write((const char*)exif_data, exif_data_length);
+		fout.write((const char*)image_data, image_data_length);
+		fout.close();
+	}
+	catch(std::exception& e)
+	{
+		if(fout.is_open())
+			fout.close();
+		throw std::runtime_error("fail to writejpegfile_with_exif");
+	}
+}
+```
 
 
