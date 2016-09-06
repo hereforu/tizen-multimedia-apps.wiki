@@ -241,9 +241,9 @@ ExifEntry* EXIFCreator::get_or_create_tag_ifnone(ExifData* data, ExifIfd ifd, Ex
 
 >>* 값을 설정할 때는 Tag의 Type에 따라 `exif_set_short`, `exif_set_long`, `exif_set_sshort`, `exif_set_slong` 함수를 사용한다.
 
->>* Comment와 같이 ASCII string 을 삽입해야 하는 경우엔 `entry->data`를 위한 메모리를 할당해 주어야 한다. `get_or_create_tag_with_memory_ifnone`는 메모리를 할당해야 하는 Tag를 생성해야할 경우 참고할 수 있다. 값 설정은 entry->data에 설정하고자 하는 값 배열을 직접 메모리 복사 해주면 된다. 
+>* Comment와 같이 ASCII string 을 삽입해야 하는 경우엔 `entry->data`를 위한 메모리를 할당해 주어야 한다. `get_or_create_tag_with_memory_ifnone`는 메모리를 할당해야 하는 Tag를 생성해야할 경우 참고할 수 있다. 값 설정은 entry->data에 설정하고자 하는 값 배열을 직접 메모리 복사 해주면 된다. 
 
->> ```{.c++}
+> ```{.c++}
 void EXIFCreator::AddComment(const char* text)
 {
 	int len = strlen(text);
@@ -254,7 +254,6 @@ void EXIFCreator::AddComment(const char* text)
 	memcpy(comment_entry->data, mem, 8+len);
 	delete[] mem;
 }
-
 ExifEntry* EXIFCreator::get_or_create_tag_with_memory_ifnone(ExifData* data, ExifIfd ifd, ExifTag tag, unsigned buflength)
 {
 	ExifEntry *entry = exif_content_get_entry(data->ifd[ifd], tag);
