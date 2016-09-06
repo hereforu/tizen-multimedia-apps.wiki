@@ -10,32 +10,25 @@
 
 ## <a name="brief"></a> PhotoBrowser Application 개요
 
-3D Audio Manager Application은 단말에 저장되어 있는 WAV 파일들(최대 5개)을 공간에 
-사진에 포함되어 있는 EXIF 정보를 분석하여 보여주는 Application이다. 만일 EXIF가 사진에 포함되어 있지 않다면 EXIF Data block을 생성하여 사진에 삽입하는 기능과 Slide Show 기능 또한 제공한다. 
+3D Audio Manager Application은 Listener와 단말에 저장되어 있는 WAV 파일들(최대 5개)을 공간에 배치하고, 그 위치를 반영하여 Sound를 재생할 수 있는 application이다. 
 
-개발자는 PhotoBrowser Application을 통해 Tizen Native 개발 환경에서 LibExif의 활용 예를 확인할 수 있다.
+개발자는 3D Audio Manager Application을 통해 Tizen Native 개발 환경에서 OpenAL의 활용 예를 확인할 수 있다.
 
 ## <a name="views"></a> 화면 구성
 
-* ImageListView: 사진 파일 선택 화면
+* MainView: Listener와 Sources 공간 배치 및 재생
 
-> [ImageListView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/imagelistview.h)
-> [ImageListView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/imagelistview.cpp)
+> [mainview.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/inc/mainview.h)
+> [mainview.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/src/mainview.cpp)
 
-* InfoView: 선택한 사진 파일 EXIF 정보 제공 화면
+* SrcSelectionView: Source로 사용할 Wave 파일 선택
+> [srcselectionview.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/inc/srcselectionview.h)
+> [srcselectionview.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/src/srcselectionview.cpp)
 
-> [InfoView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/infoview.h)
-> [InfoView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/infoview.cpp)
 
+...ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되어 있다면 InfoView로 바로 진행하고, 그렇지 않다면 새로운 Exif를 생성할 것인지 물어본다. 사용자가 OK를 선택하면 InfoView로 전환해 새롭게 생성된 Exif 정보를 보여준다.
 
-* ImageView: Slide Show 화면
-
-> [ImageView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/imageview.h)
-> [ImageView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/src/imageview.cpp)
-
-ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되어 있다면 InfoView로 바로 진행하고, 그렇지 않다면 새로운 Exif를 생성할 것인지 물어본다. 사용자가 OK를 선택하면 InfoView로 전환해 새롭게 생성된 Exif 정보를 보여준다.
-
-![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
+![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/audio_views.png)
 
 
 ## <a name="openal"></a>OpenAL
