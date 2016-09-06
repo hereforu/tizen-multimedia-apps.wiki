@@ -22,11 +22,12 @@
 > [mainview.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/src/mainview.cpp)
 
 * SrcSelectionView: Source로 사용할 Wave 파일 선택
+
 > [srcselectionview.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/inc/srcselectionview.h)
 > [srcselectionview.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/src/srcselectionview.cpp)
 
 
-...ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되어 있다면 InfoView로 바로 진행하고, 그렇지 않다면 새로운 Exif를 생성할 것인지 물어본다. 사용자가 OK를 선택하면 InfoView로 전환해 새롭게 생성된 Exif 정보를 보여준다.
+MainView 하단 + 버튼을 누르면 단말에 들어 있는 Wav 파일들을 source로 선택할 수 있다. 선택 후, 다시 MainView로 돌아오면 각 Source 들에 대한 button이 생성된다. 사용자는 이 버튼을 사용하여 source를 room에 배치하거나 뺄 수 있다. icon drag를 통해서 soruce와 listener의 위치를 바꾸어가며 재생할 수 있다.  
 
 ![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/audio_views.png)
 
