@@ -9,9 +9,9 @@
 ###[Media Content Framework](https://github.com/hereforu/tizen-multimedia-apps/wiki/Media-Content-Framework)
 
 ###[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
-1. [libExif](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
-1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#model)
-1. [Photo Browser UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#efl)
+1. [PhotoBrowser Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#brief)
+1. [화면 구성](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#views)
+1. [libExif 활용](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
 
 
 ###[3D Audio Manager](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager)
