@@ -3,7 +3,6 @@
 1. [PhotoBrowser Application 개요](#brief)
 1. [화면 구성](#views)
 1. [libExif 활용](#exif)
-1. [Model](#model)
 
 ## <a name="brief"></a> PhotoBrowser Application 개요
 
