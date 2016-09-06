@@ -15,7 +15,9 @@
 
 
 ###[3D Audio Manager](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager)
-1. [OpenAL 이란?](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
+1. [Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#brief)
+1. [화면 구성](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#views)
+1. [OpenAL](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#openal)
 1. [Model 구현](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#model)
 1. [3D Audio Manager UI(EFL)](https://github.com/hereforu/tizen-multimedia-apps/wiki/3D-Audio-Manager#efl)
 
