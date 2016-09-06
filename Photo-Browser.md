@@ -55,6 +55,7 @@ ImageListView 화면에서 사진을 선택하고 Exif가 사진속에 포함되
 
 
 * EXIF Class 구현
+
 > libExif를 활용하여 사진으로부터 Exif 정보를 읽고 구조화하여 제공하는 Class
 
 > [exif.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/photobrowser/inc/exif.h)
@@ -188,7 +189,27 @@ bool EXIFCreator::Create(const char* jpegfilename)
 	return true;
 }
 ```
- 
+
+>>* `create_exifdata`는 libExif 에서 제공하는 함수들을 사용하여 exif data를 생성하고, 몇 가지 option들을 설정한다. 여기에서는 JPEG 압축 이미지 Spec을 준수하고 EXIF Block의 Byte order는 Little Endian으로 설정하였다.
+
+>> ```{.c++}
+ExifData* EXIFCreator::create_exifdata()
+{
+	ExifData *data = exif_data_new();
+	if(data == NULL)
+	{
+		dlog_print(DLOG_DEBUG, "EXIFCreator", "fail to exif_data_new");
+		return NULL;
+	}
+	exif_data_set_option(data, EXIF_DATA_OPTION_FOLLOW_SPECIFICATION);
+	exif_data_set_data_type(data, EXIF_DATA_TYPE_COMPRESSED);
+	exif_data_set_byte_order(data, EXIF_BYTE_ORDER_INTEL); 
+	exif_data_fix(data);
+	return data;
+}
+```
+
+
 >* `WriteExif`는 exif block을 구성한 후, 원본 사진의 Image 부분 앞에 두 data를 결합하는 과정으로 진행된다.
   
 > ```{.c++}
