@@ -9,7 +9,7 @@
 ###[Media Content Framework](https://github.com/hereforu/tizen-multimedia-apps/wiki/Media-Content-Framework)
 
 ###[Photo Browser](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser)
-1. [PhotoBrowser Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#brief)
+1. [Application 개요](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#brief)
 1. [화면 구성](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#views)
 1. [libExif 활용](https://github.com/hereforu/tizen-multimedia-apps/wiki/Photo-Browser#exif)
 
