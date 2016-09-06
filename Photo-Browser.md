@@ -208,9 +208,7 @@ bool EXIFCreator::WriteExif()
 	}
 ```
 
->>* `readjpegfile` ...
-
-
+>>* `readjpegfile`은 JPEG 파일을 열어서 Start of Image(SOI) 부분부터 읽어 들여 `jpeg_data`에 저장하여 넘겨준다.
 
 >> ```{.c++}
 void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_data, unsigned int* length)
@@ -232,6 +230,8 @@ void EXIFCreator::readjpegfile(const char* jpegfilename, unsigned char** jpeg_da
 }
 ```
 
+>>* `getexifblock`은 libExif의 `exif_data_save_data` 함수를 통해서 jpeg 파일에 write할 수 있는 형태의 data chunk를 구성한다.
+
 >> ```{.c++}
 void EXIFCreator::getexifblock(unsigned char** exif_data, unsigned int* length)
 {
@@ -240,6 +240,8 @@ void EXIFCreator::getexifblock(unsigned char** exif_data, unsigned int* length)
 		throw std::runtime_error("fail to exif_data_save_data");
 }
 ```
+
+>>* exif heaer, exif data length, exif data, 그리고 원본 파일에서 읽어 놓은 jpeg data를 순서대로 write하여 결과 파일을 만들어낸다.
 
 >> ```{.c++}
 void EXIFCreator::writejpegfile_with_exif(const char* dstjpegfilename, const unsigned char* exif_data, int exif_data_length, const unsigned char* image_data, int image_data_length)
