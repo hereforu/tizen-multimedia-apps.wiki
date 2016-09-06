@@ -33,7 +33,7 @@ MainView 하단 + 버튼을 누르면 단말에 들어 있는 Wav 파일들을 s
 
 
 ## <a name="openal"></a>OpenAL
-####1. 3D 사운드를 위한 GPL 기반 cross-platform 사운드 라이브러리
+####1. OpenAL은 다양한 audio application에서 사용할 수 있는 3D 사운드를 위한 cross-platform 사운드 라이브러리이다.
 ####2. 세 가지 기본 객체를 사용
   1. Buffers, Sources, and a Listener
     * Buffer
