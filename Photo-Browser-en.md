@@ -1,6 +1,6 @@
 # <img src="https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png" width="50%">
 
-##Making A Multimedia Native App - 1. PhotoBrowser**
+##Making A Multimedia Native App - 1. PhotoBrowser
 
 
 1. [PhotoBrowser Application Overview](#brief)
