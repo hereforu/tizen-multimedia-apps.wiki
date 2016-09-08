@@ -1,4 +1,6 @@
-# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 2. Photo Browser**
+# <img src="https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png" width="50%">
+
+##Multimedia Native App 만들기 - 1. PhotoBrowser**
 
 1. [PhotoBrowser Application 개요](#brief)
 1. [화면 구성](#views)
