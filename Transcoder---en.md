@@ -1,4 +1,6 @@
-# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Making Multimedia Native App - 3. Transcoder**
+# <img src="https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png" width="50%">
+
+##Making A Multimedia Native App - 3. Transcoder
 
 1. [Overview of Transcoder Application](#brief)
 1. [Views](#views)
