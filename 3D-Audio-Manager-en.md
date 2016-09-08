@@ -1,6 +1,6 @@
 # <img src="https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png" width="50%">
 
-##Making A Multimedia Native App - 1. 3D Audio Manager**
+##Making A Multimedia Native App - 2. 3D Audio Manager**
 
 1. [Application Overview](#brief)
 1. [Views](#views)
