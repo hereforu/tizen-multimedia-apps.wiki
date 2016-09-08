@@ -1,4 +1,6 @@
-# ![](https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png) **Multimedia Native App 만들기 - 3. Transcoder**
+# <img src="https://download.tizen.org/misc/Tizen-Brand/01-Primary-Assets/Lockup/On-Light/01-RGB/Tizen-Lockup-On-Light-RGB.png" width="50%">
+
+##Multimedia Native App 만들기 - 1. Transcoder**
 
 1. [Transcoder Application 개요](#brief)
 1. [화면 구성](#views)
