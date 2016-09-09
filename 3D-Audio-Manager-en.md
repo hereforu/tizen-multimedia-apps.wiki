@@ -136,7 +136,7 @@ bool Buffer::parseWave(SUB_FORMAT_INFO* formatInfo, const char* wavefilepath)
 }
 ```
 
->>>* `readRiffHeader` verifies if the file content starts with a "RIFFWAVE" tag.
+>>>* `readRiffHeader` verifies if the file content starts with a `RIFFWAVE` tag.
 
 >>> ```{.c++}
 bool Buffer::readRiffHeader(FILE* waveFile)
