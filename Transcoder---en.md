@@ -104,7 +104,7 @@ void Demuxer::Create(const char* srcfilename)
 	}\
 ```
 
->* Once the demuxer state is set to _MEDIADEMUXER_STATE_READY_, information on the tracks of the media file can be fetched. The number of tracks can be obtained with `mediademuxer_get_track_count`  and media format for each track (as media_format_h) with `mediademuxer_get_track_info`.  The fetched variable medai_format_h has to be processed with `media_format_unref` to maintain reduced reference count.
+>* Once the demuxer state is set to _MEDIADEMUXER_STATE_READY_, information on the tracks of the media file can be fetched. The number of tracks can be obtained with `mediademuxer_get_track_count`  and media format for each track (as media_format_h) with `mediademuxer_get_track_info`.  The fetched variable media_format_h has to be processed with `media_format_unref` to maintain reduced reference count.
 
 
 
