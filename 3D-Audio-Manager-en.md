@@ -210,7 +210,7 @@ int Buffer::readwavedatainfo_and_get_wavefilesize(int subChunkSize, FILE* waveFi
 
 >>* The function 'readPCM' reads PCM data by the amount of data chunk size and stores it in 'm_waveBuf'.
 
->>*'alGenBuffers' creates a Buffer object and creates 'alBufferData', which is  an access link to the PCM data stored in 'm_waveBuf'.
+>>* `alGenBuffers` creates a Buffer object and creates 'alBufferData', which is  an access link to the PCM data stored in 'm_waveBuf'.
 
 * Implementing Source
 
