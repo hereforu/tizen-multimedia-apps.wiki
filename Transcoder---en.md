@@ -69,7 +69,7 @@ private:
 };
 ```
 
->* `Demuxer::Create` constructs a demuxer using `mediademuxer_create` and registers callback functions that take EoS(End of Stream) and Error Events as `mediademuxer_set_eos_cb` and `mediademuxer_set_error_cb`, respectively. Afterwards, demuxed files are specified through `mediademuxer_set_data_source` and the state of the demuxer is changed from MEDIADEMUXER_STATE_IDLE to MEDIADEMUXER_STATE_READY using the `mediademuxer_prepare` function.
+>* `Demuxer::Create` constructs a demuxer using `mediademuxer_create` and registers callback functions that take EoS(End of Stream) and Error Events as `mediademuxer_set_eos_cb` and `mediademuxer_set_error_cb`, respectively. Afterwards,the source file is specified through `mediademuxer_set_data_source` and the state of the demuxer is changed from MEDIADEMUXER_STATE_IDLE to MEDIADEMUXER_STATE_READY using the `mediademuxer_prepare` function.
 
 
 > ```{.c++}
