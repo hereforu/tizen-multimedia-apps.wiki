@@ -361,7 +361,9 @@ void Context::SetListenerPos(float x, float y, float z)
 }
 ```
 
->* The function `Play` reflects the relative placement of each Source object within the given Context during playback. Source ID array is sent to `alSourcePlayv` function; the function `convertVecToArr` takes the ID of each managed Source object and produces an array of Source object IDs. The funciton `Stop` can be implemented in a similar fashion.
+>* The function `Play` reflects the relative placement of each Source object within the given Context during playback. Source ID array is sent to `alSourcePlayv` function
+
+>* The function `convertVecToArr` takes the ID of each managed Source object and produces an array of Source object IDs. The funciton `Stop` can be implemented in a similar fashion.
 
 >```c++
 void Context::Play()
