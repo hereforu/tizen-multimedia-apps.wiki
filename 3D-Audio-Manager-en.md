@@ -498,7 +498,8 @@ void AudioRoom::Create(Evas_Object* box)
 ***
 
 #### 3D Audio Manager Application Main View
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/main_page.png)
+
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/main_page.png" width="50%">
 
 >A Listener object is placed above the Room object.
 At the lower screen there is the playback, stop, add, finish buttons.
@@ -552,7 +553,8 @@ Each button makes calls to callback functions in the following order:
 
 > Up to five sources can be selected at a time.
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/genlist_page.png)
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/genlist_page.png" width="50%">
+
 
 ```c++
 Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, void *data)
@@ -589,7 +591,8 @@ Clicking on the 'Add' button places the specified Source object in Room.  :arrow
 
 Clicking the button again puts the Source object out of Room. :arrow_right: ```void ObjectinRoom::Hide()```
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/selected_source_page.png)
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/selected_source_page.png" width="50%">
+
 
 ```c++
 void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
@@ -639,7 +642,8 @@ void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
 
 > Operation of OpenAL can be verified by freely moving Listener and Source objects within Room.
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/position_page.png)
+
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/position_page.png" width="50%">
 
 ```c++
 void MainView::locateobjects()
