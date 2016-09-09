@@ -275,6 +275,7 @@ void Source::SetSourcePos(float x, float y, float z)
 ```
 
 * Implementing Context
+
 > The Context class places Listener and Source objects within the given 3D space room and mixes audio sources that reflect their relative locations.
 
 > [context.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/audiomanager/inc/context.h)
@@ -302,7 +303,7 @@ private:
 ```
 
 
->* The function 'Create' generates a Device object and a Context object for initializing OpenAL.
+>* The function `Create` generates a Device object and a Context object for initializing OpenAL.
 
 >```c++
 void Context::Create()
@@ -325,7 +326,7 @@ void Context::Create()
 | alcMakeContextCurrent() | This activates the created Context object. |
 
 
->* Source objects are managed through list, so 'Push' and 'Pop' functions are available for use.
+>* Source objects are managed through list, so `Push` and `Pop` functions are available for use.
 
 >```c++
 void Context::Push(Source* source)
@@ -345,7 +346,7 @@ void Context::Pop(Source* source)
 }
 ```
 
->* The function `SetListenerPos' is called when specifying the location of a given Listener object in the 3D space room.  'alListener3f' is exploited to accomplish this.
+>* The function `SetListenerPos` is called when specifying the location of a given Listener object in the 3D space room.  `alListener3f` is exploited to accomplish this.
 
 >```c++
 void Context::SetListenerPos(float x, float y, float z)
@@ -360,7 +361,7 @@ void Context::SetListenerPos(float x, float y, float z)
 }
 ```
 
->* The function 'Play' reflects the relative placement of each Source object within the given Context during playback. Source ID array is sent to 'alSourcePlayv' function; the function 'convertVecToArr' takes the ID of each managed Source object and produces an array of Source object IDs. The funciton 'Stop' can be implemented in a similar fashion.
+>* The function `Play` reflects the relative placement of each Source object within the given Context during playback. Source ID array is sent to `alSourcePlayv` function; the function `convertVecToArr` takes the ID of each managed Source object and produces an array of Source object IDs. The funciton `Stop` can be implemented in a similar fashion.
 
 >```c++
 void Context::Play()
