@@ -296,7 +296,7 @@ void Muxer::Start()
 }
 ```
 
->* If the muxer is in the state _MEDIA_MUXER_RUNNING_STATE_, then packets can be written. A muxer does not encode video/audio but performs only multiplexing while not changing anything about the container formats. A muxer only inserts encoded packets using Media Codec.
+>* If the muxer is in the state _MEDIA_MUXER_RUNNING_STATE_, then packets can be written. A muxer does not encode video/audio but performs only multiplexing complying to the container format. A muxer can get encoded packets using Media Codec.
 
 
 > ```{.c++}
