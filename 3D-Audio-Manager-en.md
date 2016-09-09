@@ -237,7 +237,7 @@ private:
 };
 ```
 
->>* `GenerateSource' creates Source objects through 'algenSources' and links them to Buffer objects. It also determines a few basic properties used in Application.  'AL_MAX_DISTANCE' is set for distance normalization within the 3D space room; 'AL_LOOPING' is determined for manipulated playback so that audio effects can be created.
+>>* `GenerateSource` creates Source objects through `algenSources` and links them to Buffer objects. It also determines a few basic properties used in Application.  `AL_MAX_DISTANCE` is set for distance normalization within the 3D space room
 
 
 >>```{.c++}
@@ -259,7 +259,7 @@ void Source::GenerateSource(ALuint buffer)
 }
 ```
 
->>* The function 'SetSourcePos' is used to specify the location of a Source object within the given 3D space. It uses 'AL_POSITION' of 'alSource3f' in OpenAL to achieve this goal.
+>>* The function `SetSourcePos` is used to specify the location of a Source object within the given 3D space. It uses `AL_POSITION` of `alSource3f` in OpenAL to achieve this goal.
 
 >>```{.c++}
 void Source::SetSourcePos(float x, float y, float z)
