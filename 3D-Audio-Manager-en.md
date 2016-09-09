@@ -448,7 +448,6 @@ void AudioRoom::Create(Evas_Object* box)
 	evas_object_color_set(m_eventrect, 255, 255, 255, 255);
 	evas_object_repeat_events_set(m_eventrect, EINA_TRUE);
 	elm_box_pack_end(box, m_eventrect);
-
 	m_gesturelayer = elm_gesture_layer_add(box);
 	if(m_gesturelayer == NULL)
 	{
@@ -456,14 +455,11 @@ void AudioRoom::Create(Evas_Object* box)
 	}
 	elm_gesture_layer_attach(m_gesturelayer, m_eventrect);
 	evas_object_show(m_eventrect);
-
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_DOWN, mousedown_cb, this);
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_MOVE, mousemove_cb, this);
 	evas_object_event_callback_add(box, EVAS_CALLBACK_MOUSE_UP, mouseup_cb, this);
-
 	elm_gesture_layer_cb_set(m_gesturelayer, ELM_GESTURE_N_DOUBLE_TAPS, ELM_GESTURE_STATE_END,
 			dbclick_cb, this);
-
 	//TODO: remove all constants
 	for(int i = 0; i < ROOM_SOURCE_MAX; ++i)
 	{
