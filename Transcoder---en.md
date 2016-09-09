@@ -227,7 +227,7 @@ private:
 };
 ```
 
->* Using a muxer starts with creating a muxer object. At `Muxer::Create`, a muxer can be created by calling `mediamuxer_create` and the output file format and name are specified with `mediamuxer_set_data_sink`. Note that the file name must not be stored in the local memory because the platform does not permit allocation of additional memory for this purpose. Under Tizen 3.0, the following formats are supported.
+>* Using a muxer starts with creating a muxer object. At `Muxer::Create`, a muxer can be created by calling `mediamuxer_create` and the output file format and name are specified with `mediamuxer_set_data_sink`. Note that the file name must not be stored as the local variable because the platform does not allocate additional memory for this purpose. Under Tizen 3.0, the following formats are supported.
 
 > ```{.c++}
 typedef enum {
