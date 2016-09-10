@@ -6,7 +6,7 @@
 1. [Views](#views)
 1. [OpenAL](#openal)
 1. [Application of OpenAL](#model)
-1. [3D Audio Manager UI (EFL)](#efl)
+1. [3D Audio Manager UI Implementation](#efl)
 
 ## <a name="brief"></a> Overview of 3D Audio Manager Application 
 
@@ -390,7 +390,7 @@ void Context::Stop()
 }
 ```
 
-## <a name="efl"></a>3D Audio Manager EFL
+## <a name="efl"></a>3D Audio Manager UI Implementation
 
 ***
 
