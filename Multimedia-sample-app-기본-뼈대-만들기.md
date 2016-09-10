@@ -2,7 +2,7 @@
 1. [Model-View 구조 생성](https://github.com/hereforu/tizen-multimedia-apps/wiki/Multimedia-sample-app-기본-뼈대-만들기#skeleton)
 
 ## <a name="basic_ui"></a>Tizen Native Application Project **Basic UI** template
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/basic_ui.png" width="500">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/basic_ui.png" width="500">
 
 
 
@@ -122,7 +122,7 @@ int main(int argc, char *argv[])
 
 ## <a name="skeleton"></a>Model-View 구조 생성
 <p align="center">
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure2.png" width="400">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/app_basic_structure2.png" width="400">
 </p>
 위 그림과 같이 공통 Code는 간단한 구조를 가지고 있다. 각 Page의 화면 구성을 [View](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/view.h)에서 담당하고 View에서 보여주는 Data는 [Model](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/model.h)을 통해서 관리하고 접근할 수 있도록 한다. [Frame](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/frame.h)은 전체 Window와 View간 navigation을 담당하고, 전체 객체에 대한 관리와 System Event 처리는 [MultimediaApp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/multimediaapp.h)이 담당한다.  
 
