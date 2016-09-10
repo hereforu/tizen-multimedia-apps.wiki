@@ -38,7 +38,7 @@ Through Transcoder Application, developers can view usage examples of Media Demu
 > [OptionView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/optionview.h)
 > [OptionView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/optionview.cpp)
 
-![transcoder views](https://github.com/hereforu/tizen-multimedia-apps/raw/master/Wiki%20Images/views.png)
+![transcoder views](https://github.com/hereforu/tizen-multimedia-apps/raw/master/Wiki_Images/views.png)
 
 ## <a name="engine"></a>Application of Media Demuxer, Media Codec, Media Muxer
 
@@ -334,7 +334,7 @@ bool Muxer::WriteSample(int track_index, media_packet_h sample)
 
 >* The codec has been implemented based on [tizen media codec](https://developer.tizen.org/development/api-references/native-application?redirect=/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CODEC__MODULE.html). The video/audio encoder/decoder was implemented with CodecBase as base class as illustrated below.
 
-> ![codec structure](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/codec_structure.png)
+> ![codec structure](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/codec_structure.png)
 
 > ```{.c++}
 class CodecBase
