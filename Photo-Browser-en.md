@@ -33,7 +33,7 @@ PhotoBrowser Application demonstrates how LibExif is manipulated in the native T
 
 After selecting an image in ImageListView, EXIF data is searched for. If found, the screen displays InfoView, otherwise, the user is asked whether to add EXIF data to the image. If the user presses OK, the screen displays InfoView and the newly created EXIF data is shown.
 
-![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_views.png)
+![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/exif_views.png)
 
 ## <a name="exif"></a> [libExif Application](http://libexif.sourceforge.net/)
 
@@ -43,7 +43,7 @@ After selecting an image in ImageListView, EXIF data is searched for. If found, 
 * LibExif is an open-source library that allows writing and reading EXIF data for images. The Tizen Platform uses libExif, which many developers find familiar to exploit.
 * Primary Data Structures
 
-> <img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/exif_primary_ds.png" width="50%">
+> <img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/exif_primary_ds.png" width="50%">
 
 >
 | Item | Description |
