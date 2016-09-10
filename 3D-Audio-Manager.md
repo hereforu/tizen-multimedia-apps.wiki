@@ -29,7 +29,7 @@
 
 MainView 하단 + 버튼을 누르면 단말에 들어 있는 Wav 파일들을 source로 선택할 수 있다. 선택 후, 다시 MainView로 돌아오면 각 Source 들에 대한 button이 생성된다. 사용자는 이 버튼을 사용하여 source를 room에 배치하거나 뺄 수 있다. icon drag를 통해서 soruce와 listener의 위치를 바꾸어가며 재생할 수 있다.
 
-![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/audio_views.png)
+![photo_views](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/audio_views.png)
 
 
 ## <a name="openal"></a>OpenAL
@@ -53,7 +53,7 @@ MainView 하단 + 버튼을 누르면 단말에 들어 있는 Wav 파일들을 s
   4. 한 소스에는 최소 한 개 이상의 버퍼가 연결되어야함
   5. Buffer는 Context에 속하지 않으며, 모든 Context들에 의해 공유됨
 
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/openal.png" width="60%">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/openal.png" width="60%">
 
 
 OpenAL에 대한 자세한 내용은 아래 참고
@@ -493,7 +493,7 @@ void AudioRoom::Create(Evas_Object* box)
 ***
 
 #### 3D Audio Manager 어플리케이션 기본 화면
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/main_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/main_page.png)
 
 >Room 객체 위에 Listener 객체가 있다.
 화면 하단에 재생, 정지, 추가, 종료 버튼이 있다.
@@ -548,7 +548,7 @@ void MainView::add_defaultbtns()
 
 > 소스는 최대 5개까지 선택 가능하다.
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/genlist_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/genlist_page.png)
 
 ```c++
 Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, void *data)
@@ -583,7 +583,7 @@ Evas_Object* SrcSelectionView::get_genlist_content(int idx, Evas_Object *obj, vo
 추가된 버튼을 눌러주면 Room 안에 들어가게 된다. :arrow_right:  ```void ObjectinRoom::Show()```
 다시 버튼을 눌러주면 Room 안에서 나오게 된다. :arrow_right: ```void ObjectinRoom::Hide()```
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/selected_source_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/selected_source_page.png)
 
 ```c++
 void MainView::add_sourcebtns(const std::vector<RoomSourceProperty>& sources)
@@ -633,7 +633,7 @@ void ObjectinRoom::create(Evas_Coord x, Evas_Coord y, Evas_Object* parent)
 
 > Listener와 Source 객체를 Room 안 에서 자유자재로 움직여 OpenAL 적용을 확인해 볼 수 있다.
 
-![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/position_page.png)
+![](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/position_page.png)
 
 ```c++
 void MainView::locateobjects()
