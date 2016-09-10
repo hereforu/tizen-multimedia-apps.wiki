@@ -36,7 +36,7 @@ Transcoder Application은 단말에 저장되어 있는 동영상 중 하나를 
 > [OptionView.h](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/optionview.h)
 > [OptionView.cpp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/src/optionview.cpp)
 
-![transcoder views](https://github.com/hereforu/tizen-multimedia-apps/raw/master/Wiki%20Images/views.png)
+![transcoder views](https://github.com/hereforu/tizen-multimedia-apps/raw/master/Wiki_Images/views.png)
 
 ## <a name="engine"></a>Media Demuxer, Media Codec, Media Muxer 활용
 
@@ -324,7 +324,7 @@ bool Muxer::WriteSample(int track_index, media_packet_h sample)
 
 >* Codec은 [tizen media codec](https://developer.tizen.org/development/api-references/native-application?redirect=/dev-guide/2.3.1/org.tizen.native.mobile.apireference/group__CAPI__MEDIA__CODEC__MODULE.html)을 활용하여 구현되었으며 아래 그림과 같이 CodecBase를 base class로 하여 video/audio encoder/decoder를 만드는 구조로 구현하였다.
 
-> ![codec structure](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/codec_structure.png)
+> ![codec structure](https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/codec_structure.png)
 
 > ```{.c++}
 class CodecBase
