@@ -2,7 +2,7 @@
 1. [Making Model-View Struct ](#skeleton)
 
 ## <a name="basic_ui"></a>Tizen Native Application Project **Basic UI** template
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/basic_ui.png" width="500">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/basic_ui.png" width="500">
 
 
 
@@ -122,7 +122,7 @@ The common code has been designed with the following considerations:
 
 ## <a name="skeleton"></a>Model-View Struct Creation
 <p align="center">
-<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki%20Images/app_basic_structure2.png" width="400">
+<img src="https://github.com/hereforu/tizen-multimedia-apps/blob/master/Wiki_Images/app_basic_structure2.png" width="400">
 </p>
 The common code has a simple structure as shown above. The design of each page is handled by [View](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/view.h), and the data rendered in each View is managed and accessed through [Model](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/model.h). [Frame](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/frame.h) is responsible for navigation between the App Window each View. [MultimediaApp](https://github.com/hereforu/tizen-multimedia-apps/blob/master/transcoder/inc/common/multimediaapp.h) is responsible for managing each object and handling system events.  
 
